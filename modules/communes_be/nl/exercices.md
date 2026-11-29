@@ -1231,7 +1231,7 @@ vrouwen = ok[ok["geslacht"] == "V"].groupby("provincie")["bevolking"].sum()
 indic["aandeel_vrouwen"] = (vrouwen / indic["bevolking"] * 100).round(1)
 
 geconsolideerd.drop(columns="_merge").to_parquet("uitvoer/bevolking_geconsolideerd.parquet", index=False)
-totaal_sql = duckdb.sql("SELECT SUM(bevolking) AS b FROM 'uitvoer/bevolking_geconsolideerd.parquet'").fetchone()[0]
+totaal_sql = duckdb.sql("SELECT SUM(bevolking) AS b FROM 'uitvoer/bevolking_geconsolideerd.parquet'").fetchall()[0][0]
 assert totaal_sql == geconsolideerd["bevolking"].sum()
 indic
 ```

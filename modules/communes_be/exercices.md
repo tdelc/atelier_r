@@ -1231,7 +1231,7 @@ femmes = ok[ok["sexe"] == "F"].groupby("province")["population"].sum()
 indic["part_femmes"] = (femmes / indic["population"] * 100).round(1)
 
 consolide.drop(columns="_merge").to_parquet("sortie/population_consolidee.parquet", index=False)
-total_sql = duckdb.sql("SELECT SUM(population) AS p FROM 'sortie/population_consolidee.parquet'").fetchone()[0]
+total_sql = duckdb.sql("SELECT SUM(population) AS p FROM 'sortie/population_consolidee.parquet'").fetchall()[0][0]
 assert total_sql == consolide["population"].sum()
 indic
 ```
