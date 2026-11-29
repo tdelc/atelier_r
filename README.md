@@ -42,7 +42,7 @@ content/
   tour_fr.md                               la visite guidée
 ```
 
-- **Leçons.** Le texte est en markdown. Les blocs de code s'écrivent ```` ```r ```` (exécuté et affiché), ```` ```r norun ```` (affiché seulement, par exemple pour `setwd`) ou ```` ```r setup ```` (exécuté sans être affiché). Les encadrés du mémo s'écrivent `::: usage`, `::: piege`, `::: note` ou `::: etape`, et se ferment par `:::`. Les cartes d'une leçon s'exécutent dans l'ordre : une variable créée dans une carte est disponible dans les suivantes.
+- **Leçons.** Le texte est en markdown. Les blocs de code s'écrivent ```` ```r ```` (exécuté et affiché), ```` ```r norun ```` (affiché seulement, par exemple pour `setwd`) ou ```` ```r setup ```` (exécuté sans être affiché). Les encadrés du mémo s'écrivent `::: usage`, `::: piege`, `::: note` ou `::: etape`, et se ferment par `:::`. Les cartes d'une leçon s'exécutent dans l'ordre : une variable créée dans une carte est disponible dans les suivantes. Une carte peut aussi être un **diaporama** : `format: slide` sous son titre, une ligne `---` entre deux diapositives (voir le guide, « Des cartes en diapositives »).
 - **Exercices.** Chaque exercice commence par des métadonnées (`niveau: 1` à 5, `theme:`, et `verif: aucune` pour un graphique), puis comporte les sous-sections `## Énoncé`, `## Indice`, `## Code de départ` (facultatif), `## Préparation` (facultatif, exécutée avant le code de l'étudiant), `## Correction` et `## Commentaire`.
 - Le format est décrit en détail en tête de `R/content.R`.
 

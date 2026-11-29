@@ -4,6 +4,60 @@ resume: Charger les données, afficher la base, comprendre ce qu'est une ligne e
 partie: Les bases
 ---
 
+# Bienvenue dans l'atelier
+format: slide
+
+## Ce que vous allez apprendre
+
+::: incremental
+- **Lire** une base de données : ses lignes, ses colonnes, ses types
+- **Filtrer**, **compter**, **résumer** avec quelques verbes du tidyverse
+- **Croiser** et **représenter** les résultats
+- **Interpréter**, et dire les limites de ce qu'on trouve
+:::
+
+---
+
+## Une base, de vraies questions
+
+Tout le cours travaille sur `BDD_NAIS` : les naissances en France en 2021.
+
+::: centre
+Combien d'enfants sont nés dans le Nord ? À quel âge les mères accouchent-elles ? Septembre est-il vraiment le mois des naissances ?
+:::
+
+---
+
+## Comment se présente une leçon
+
+::: colonnes
+### Des cartes
+
+Chaque carte présente une notion : une explication, **le code**, son **résultat** réellement calculé, puis un commentaire.
+
+|||
+
+### Des diapositives
+
+Certaines cartes, comme celle-ci, sont des **diaporamas** : avancez avec **→**, revenez avec **←**, et passez en plein écran avec **F**.
+:::
+
+::: notes
+Pour l'animateur : les notes de l'orateur apparaissent avec la touche N ou le bouton « Notes ». Elles sont masquées par défaut pour les participants.
+:::
+
+---
+
+## À vous de jouer
+
+1. Lisez la carte, puis **exécutez** le code dans **Découverte** (bouton sous la carte).
+2. Modifiez-le : changez une valeur, une colonne.
+3. Vérifiez vos acquis dans **Exercices**.
+
+::: centre
+Une erreur n'est pas un échec : c'est R qui vous parle. Lisez le message.
+:::
+
 # La base des naissances : BDD_NAIS
 
 Chaque ligne de `BDD_NAIS` est **une naissance** en France en 2021 (source : INSEE, fichier détail de l'état civil). Il y en a un peu plus de 740 000.

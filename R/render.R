@@ -116,6 +116,23 @@ prefix_lines <- function(x) {
 #   ::: usage   (À quoi ça sert ?)     ::: piege  (attention)
 #   ::: note    (lecture / conseil)    ::: etape  (démarche)
 
+#
+# Pour les diapositives (voir slide_frames() dans mod_cours.R) :
+#   ::: incremental   les éléments de la liste apparaissent un à un
+#   ::: colonnes      deux colonnes (ou plus), séparées par une ligne |||
+#   ::: centre        une phrase-clé, en grand, au centre
+#   ::: notes         notes de l'orateur, masquées (touche N ou bouton Notes)
+
+md_box <- function(box, box_buf, render) {
+  if (identical(box, "colonnes")) {
+    sep <- grepl("^\\|\\|\\|\\s*$", box_buf)
+    grp <- cumsum(sep)
+    cols <- lapply(split(box_buf[!sep], grp[!sep]), function(x) sprintf('<div class="col-diapo">%s</div>', render(x)))
+    return(sprintf('<div class="colonnes">%s</div>', paste(cols, collapse = "")))
+  }
+  sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf))
+}
+
 md_to_html <- function(text) {
   if (is.null(text) || !nzchar(trimws(text))) return(htmltools::HTML(""))
   lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
@@ -127,7 +144,7 @@ md_to_html <- function(text) {
       out <- c(out, render(buf)); buf <- character()
       box <- sub("^:::\\s*([a-z]+).*$", "\\1", l)
     } else if (!is.null(box) && grepl("^:::\\s*$", l)) {
-      out <- c(out, sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf)))
+      out <- c(out, md_box(box, box_buf, render))
       box <- NULL; box_buf <- character()
     } else if (!is.null(box)) {
       box_buf <- c(box_buf, l)
@@ -135,7 +152,7 @@ md_to_html <- function(text) {
       buf <- c(buf, l)
     }
   }
-  if (!is.null(box)) out <- c(out, sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf)))
+  if (!is.null(box)) out <- c(out, md_box(box, box_buf, render))
   out <- c(out, render(buf))
   htmltools::HTML(paste(out, collapse = "\n"))
 }

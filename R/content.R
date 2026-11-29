@@ -18,6 +18,10 @@
 #   ```
 #   Commentaire après le résultat… (encadrés ::: usage / piege / note / etape)
 #
+#   Une carte en DIAPOSITIVES : « format: slide » sous son titre (ou
+#   « format: slides » dans l'en-tête pour toute la leçon) ; une ligne « --- »
+#   sépare deux diapositives, « ## » titre une diapositive.
+#
 #   Blocs de code :  ```r         exécuté et affiché
 #                    ```r norun   affiché, non exécuté (ex. setwd)
 #                    ```r setup   exécuté, non affiché
@@ -121,6 +125,7 @@ read_lesson <- function(path) {
        titre = fm$meta$titre %||% id,
        resume = fm$meta$resume %||% "",
        partie = fm$meta$partie %||% "",
+       format = fm$meta$format,
        cards = cards)
 }
 

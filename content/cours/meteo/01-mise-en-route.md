@@ -4,6 +4,60 @@ resume: Charger les données, afficher la base, comprendre ce qu'est une ligne e
 partie: Les bases
 ---
 
+# Bienvenue dans l'atelier
+format: slide
+
+## Ce que vous allez apprendre
+
+::: incremental
+- **Lire** une base de données : ses lignes, ses colonnes, ses types
+- **Filtrer**, **compter**, **résumer** avec quelques verbes du tidyverse
+- **Croiser** et **représenter** les résultats
+- **Interpréter**, et dire les limites de ce qu'on trouve
+:::
+
+---
+
+## Une base, de vraies questions
+
+Tout le cours travaille sur `BDD_METEO` : la météo quotidienne de 13 villes françaises depuis 2010.
+
+::: centre
+Quelle ville est la plus ensoleillée ? Les étés sont-ils plus chauds qu'il y a quinze ans ? Combien de jours de pluie à Brest ?
+:::
+
+---
+
+## Comment se présente une leçon
+
+::: colonnes
+### Des cartes
+
+Chaque carte présente une notion : une explication, **le code**, son **résultat** réellement calculé, puis un commentaire.
+
+|||
+
+### Des diapositives
+
+Certaines cartes, comme celle-ci, sont des **diaporamas** : avancez avec **→**, revenez avec **←**, et passez en plein écran avec **F**.
+:::
+
+::: notes
+Pour l'animateur : les notes de l'orateur apparaissent avec la touche N ou le bouton « Notes ». Elles sont masquées par défaut pour les participants.
+:::
+
+---
+
+## À vous de jouer
+
+1. Lisez la carte, puis **exécutez** le code dans **Découverte** (bouton sous la carte).
+2. Modifiez-le : changez une valeur, une colonne.
+3. Vérifiez vos acquis dans **Exercices**.
+
+::: centre
+Une erreur n'est pas un échec : c'est R qui vous parle. Lisez le message.
+:::
+
 # La base météo : BDD_METEO
 
 Relevés météo **quotidiens** de 13 stations françaises, du 1er janvier 2010 au 8 septembre 2026 (source : meteostat.net).

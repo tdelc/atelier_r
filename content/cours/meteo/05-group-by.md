@@ -4,6 +4,69 @@ resume: Découper la base par ville, par année, par mois avec group_by().
 partie: Les bases
 ---
 
+# Découper, calculer, rassembler
+format: slide
+
+## Une question « par groupe »
+
+On veut la température moyenne, **pour chaque ville**.
+
+::: incremental
+- **Découper** la base en groupes : une sous-table par modalité de `name`
+- **Calculer** dans chaque groupe : un `summarise()`
+- **Rassembler** les résultats : **une ligne par groupe**
+:::
+
+---
+
+## Avant, après
+
+::: colonnes
+### La base : une ligne par observation
+
+| name | temp |
+|---|---|
+| Brest | 12 |
+| Nice | 18 |
+| Brest | 14 |
+| Nice | 20 |
+
+|||
+
+### Le résultat : une ligne par groupe
+
+| name | TEMP_MOY |
+|---|---|
+| Brest | 13 |
+| Nice | 19 |
+:::
+
+::: note
+Chiffres inventés, pour l'illustration : le vrai calcul est sur la diapositive suivante.
+:::
+
+---
+
+## En R : group_by() puis summarise()
+
+```r
+BDD_METEO |>
+  group_by(name) |>
+  summarise(NB_JOURS = n(), TEMP_MOY = mean(temp, na.rm = TRUE))
+```
+
+---
+
+## À retenir
+
+::: centre
+`group_by()` ne calcule rien : il **prépare** le découpage. C'est le verbe suivant qui calcule, dans chaque groupe.
+:::
+
+::: notes
+Faire deviner le nombre de lignes du résultat avant d'exécuter : autant de lignes que de modalités de la variable de regroupement.
+:::
+
 # group_by() : calculer dans chaque groupe
 
 ::: usage
