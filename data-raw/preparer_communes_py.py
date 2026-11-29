@@ -1,5 +1,5 @@
 # ============================================================================
-# preparer_communes_py.py — fichiers de la base « communes_py » (cours Python
+# preparer_communes_py.py — fichiers du module « communes_py » (cours Python
 # « par la table »). À lancer depuis le dossier de l'application, APRÈS
 # data-raw/preparer_communes_be.py (on réutilise ses fichiers) :
 #   python data-raw/preparer_communes_py.py
@@ -10,14 +10,14 @@
 #   pop_sexe  la même chose en format long : une ligne par commune et par sexe
 # Fichiers à lire dans les leçons « Importer » et suivantes : les fichiers
 # Statbel d'origine et les trois livraisons régionales (avec anomalies) de la
-# base communes_be.
+# module communes_be.
 # ============================================================================
 
 import shutil
 import pandas as pd
 
-SRC = "bases/communes_be/fichiers/"
-D = "bases/communes_py/fichiers/"
+SRC = "modules/communes_be/fichiers/"
+D = "modules/communes_py/fichiers/"
 
 pop = pd.read_csv(SRC + "donnees/population_communes_2026.csv", sep=";", dtype={"code_ins": str})
 ref = pd.read_csv(SRC + "referentiels/nuts_lau_2027.txt", sep="|", encoding="cp1252", dtype=str)

@@ -1,4 +1,4 @@
-# Nederlandse versie van de databank (alleen de vertaalde sleutels).
+# Nederlandse versie van de module (alleen de vertaalde sleutels).
 
 objet: bevolking
 fichier: fichiers/gegevens/bevolking_gemeenten_2026.csv

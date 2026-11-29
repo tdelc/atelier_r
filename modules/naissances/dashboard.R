@@ -1,15 +1,7 @@
 # ============================================================================
-# dashboard.R — le tableau de bord de la base NAISSANCES
-#
-# Ce fichier est chargé au démarrage (voir load_dashboards() dans R/data.R),
-# dans un environnement propre à la base. Il doit définir :
-#   dashboard_ui(id)      l'interface
-#   dashboard_server(id)  la logique serveur
-# BASE désigne la description de la base : BASE$data = BDD_NAIS.
-#
-# Le code de chaque graphique est écrit sous forme de texte (DASH_CODE) : il
-# est EXÉCUTÉ pour produire le graphique ET AFFICHÉ tel quel quand l'étudiant
-# clique sur « Voir le code ». Ce qu'il lit est donc exactement ce qui tourne.
+# dashboard.R — tableau de bord du module NAISSANCES (MODULE$data = BDD_NAIS).
+# Le code de chaque graphique (DASH_CODE) est exécuté ET affiché par
+# « Voir le code ».
 #
 # Objets disponibles dans ce code : donnees (BDD_NAIS filtrée sur le
 # territoire), BDD_NAIS, departements (contours GeoJSON), indicateur
@@ -184,7 +176,7 @@ dashboard_server <- function(id) {
     carte_ok <- reactiveVal(FALSE)   # la carte doit être dessinée avant d'écouter ses clics
     donnees <- reactive({
       t <- input$territoire; req(t)
-      B <- BASE$data
+      B <- MODULE$data
       if (identical(t, "FR")) return(B)
       if (startsWith(t, "R:")) {
         codes <- DEPARTEMENTS$code[DEPARTEMENTS$region == sub("^R:", "", t)]
@@ -199,7 +191,7 @@ dashboard_server <- function(id) {
       d <- DEPARTEMENTS[DEPARTEMENTS$code == sub("^D:", "", t), ]
       paste(d$code, "-", d$nom)
     })
-    objets <- reactive(list(donnees = donnees(), BDD_NAIS = BASE$data,
+    objets <- reactive(list(donnees = donnees(), BDD_NAIS = MODULE$data,
                             departements = GEO_DEPARTEMENTS,
                             indicateur = input$indicateur))
 

@@ -1,32 +1,14 @@
 # ============================================================================
-# i18n.R — langues de l'atelier (français, néerlandais, anglais)
-#
-# Deux sortes de textes :
-#
-# 1. L'INTERFACE (boutons, menus, messages) : un seul fichier,
-#    i18n/interface.csv, une ligne par texte, une colonne par langue :
-#        cle,fr,nl,en
-#        cours.suivante,Suivante,Volgende,Next
-#    Dans le code : tr("cours.suivante"). Variables : tr("cours.n_cartes", n = 12)
-#    remplace {n} dans le texte. Un texte non traduit s'affiche en français.
-#
-# 2. LE CONTENU des bases (leçons, exercices, pistes, dictionnaire) : des
-#    fichiers parallèles dans un sous-dossier par langue, avec les mêmes noms
-#    (bases/<base>/nl/cours/01-mise-en-route.md…). Ce qui manque retombe sur
-#    le français (voir data.R et content.R).
-#
-# La langue est choisie par l'adresse : …/?lang=nl. Elle vaut pour toute la
-# session (changer de langue recharge la page).
-#
-# Le test tests/test_traductions.py signale les textes non traduits, les
-# fichiers manquants et les traductions périmées.
+# i18n.R — langues de l'interface (i18n/interface.csv : cle,fr,nl,en).
+# tr("cours.n_cartes", n = 3) remplace {n} ; un texte manquant s'affiche en français.
+# La langue vient de l'adresse (?lang=nl). Contenus traduits : voir data.R.
 # ============================================================================
 
 LANGUES <- c(fr = "Français", nl = "Nederlands", en = "English")
 LANGUE_SOURCE <- "fr"
 
 .i18n <- new.env()
-.i18n$lang <- LANGUE_SOURCE        # langue pendant la construction de l'interface
+.i18n$lang <- LANGUE_SOURCE        # langue de l'interface en construction
 .i18n$table <- NULL
 
 load_i18n <- function(path = "i18n/interface.csv") {
@@ -39,26 +21,23 @@ load_i18n <- function(path = "i18n/interface.csv") {
   invisible(t)
 }
 
-# Langue valide à partir d'un texte (« nl », « NL », NULL…)
 langue_valide <- function(x) {
   x <- tolower(x %||% "")
   if (length(x) && x %in% names(LANGUES)) x else LANGUE_SOURCE
 }
 
-# Langue d'une requête HTTP (ui) ou d'une adresse (« ?lang=nl »)
+# Langue d'une adresse (« ?lang=nl »)
 langue_requete <- function(query_string) {
   langue_valide(shiny::parseQueryString(query_string %||% "")$lang)
 }
 
-# Langue courante : celle de la session Shiny si on est dans le serveur,
-# sinon celle de l'interface en cours de construction
+# Langue de la session, sinon de l'interface en construction
 langue <- function() {
   s <- shiny::getDefaultReactiveDomain()
   l <- if (!is.null(s)) s$userData$lang else NULL
   l %||% .i18n$lang
 }
 
-# Construit l'interface dans une langue donnée
 avec_langue <- function(lang, expr) {
   ancien <- .i18n$lang
   .i18n$lang <- lang
@@ -66,8 +45,7 @@ avec_langue <- function(lang, expr) {
   force(expr)
 }
 
-# Le texte d'une clé dans la langue courante ; {nom} est remplacé par la
-# valeur de l'argument nom
+# Texte d'une clé ; {nom} est remplacé par l'argument nom
 tr <- function(cle, ..., lang = langue()) {
   if (is.null(.i18n$table)) load_i18n()
   txt <- .i18n$table[[lang]][cle]
@@ -81,8 +59,7 @@ tr <- function(cle, ..., lang = langue()) {
   unname(txt)
 }
 
-# Toutes les clés qui commencent par un préfixe, pour le navigateur
-# (JavaScript, moteur Python) : liste nommée cle = texte
+# Textes des clés « js.* » ou « py.* », envoyés au navigateur
 tr_prefixe <- function(prefixe, lang = langue()) {
   if (is.null(.i18n$table)) load_i18n()
   cles <- names(.i18n$table[[LANGUE_SOURCE]])
@@ -90,7 +67,7 @@ tr_prefixe <- function(prefixe, lang = langue()) {
   stats::setNames(lapply(cles, tr, lang = lang), cles)
 }
 
-# Le sélecteur de langue de la barre du haut : des liens « ?lang=xx »
+# Liens « ?lang=xx » de la barre du haut
 langue_selecteur <- function(lang = langue()) {
   htmltools::div(
     class = "lang-select",

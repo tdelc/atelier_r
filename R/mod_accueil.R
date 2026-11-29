@@ -36,9 +36,9 @@ mod_accueil_ui <- function(id) {
             if (a_des_dashboards())
               volet("dashboard", "chart-line", tr("onglet.dashboard"), tr("accueil.volet_dashboard"))),
 
-        h3(class = "section-title", nombre_bases_titre()),
-        p(class = "text-muted", tr("accueil.choisir_base")),
-        uiOutput(ns("bases")),
+        h3(class = "section-title", nombre_modules_titre()),
+        p(class = "text-muted", tr("accueil.choisir_module")),
+        uiOutput(ns("modules")),
 
         h3(class = "section-title", tr("accueil.bon_a_savoir")),
         div(class = "savoir",
@@ -53,45 +53,44 @@ mod_accueil_ui <- function(id) {
   )
 }
 
-mod_accueil_server <- function(id, main_session, base_input_id = "base") {
+mod_accueil_server <- function(id, main_session, module_input_id = "module") {
   moduleServer(id, function(input, output, session) {
     observeEvent(input$aller, bslib::nav_select("onglets", input$aller, session = main_session))
     observeEvent(input$go_cours, bslib::nav_select("onglets", "cours", session = main_session))
 
-    output$bases <- renderUI({
-      cur <- main_session$input[[base_input_id]]
-      carte_base <- function(b) {
+    output$modules <- renderUI({
+      cur <- main_session$input[[module_input_id]]
+      carte_module <- function(b) {
         B <- info(b); D <- B$data
         chiffres <- c(stats::setNames(list(format(nrow(D), big.mark = " ")), B$nom_lignes),
                       stats::setNames(list(ncol(D)), tr("accueil.variables")),
                       lapply(B$compter, function(col)
                         if (col %in% names(D)) dplyr::n_distinct(D[[col]]) else "?"))
         tags$button(
-          type = "button", class = paste("base-card", if (identical(cur, b)) "active"),
+          type = "button", class = paste("module-card", if (identical(cur, b)) "active"),
           onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'})", session$ns("choisir"), b),
-          div(class = "base-head", icon(B$icone), span(B$titre)),
-          div(class = "base-meta", tags$code(B$objet), " · ", tr("accueil.une_ligne"), " ", B$ligne),
-          if (nzchar(B$description)) div(class = "base-desc", B$description),
-          div(class = "base-chiffres",
+          div(class = "module-head", icon(B$icone), span(B$titre)),
+          div(class = "module-meta", tags$code(B$objet), " · ", tr("accueil.une_ligne"), " ", B$ligne),
+          if (nzchar(B$description)) div(class = "module-desc", B$description),
+          div(class = "module-chiffres",
               lapply(names(chiffres), function(n) div(div(class = "bc-val", chiffres[[n]]),
                                                      div(class = "bc-lab", n)))),
-          if (nzchar(B$source)) div(class = "base-source", tr("accueil.source"), " ", B$source),
-          if (identical(cur, b)) div(class = "base-active", icon("check"), " ", tr("accueil.selectionnee"))
+          if (nzchar(B$source)) div(class = "module-source", tr("accueil.source"), " ", B$source),
+          if (identical(cur, b)) div(class = "module-active", icon("check"), " ", tr("accueil.selectionnee"))
         )
       }
-      div(class = "bases", lapply(names(BASES), carte_base))
+      div(class = "modules", lapply(names(MODULES), carte_module))
     })
     observeEvent(input$choisir, {
-      if (length(BASES) <= 3)
-        updateRadioButtons(main_session, base_input_id, selected = input$choisir)
+      if (length(MODULES) <= 3)
+        updateRadioButtons(main_session, module_input_id, selected = input$choisir)
       else
-        updateSelectInput(main_session, base_input_id, selected = input$choisir)
+        updateSelectInput(main_session, module_input_id, selected = input$choisir)
     })
     reactive(input$tour)
   })
 }
 
-# « Deux bases de données », « Trois bases de données »…
-nombre_bases_titre <- function(n = length(BASES)) {
-  if (n >= 1 && n <= 10) tr(paste0("accueil.bases", n)) else tr("accueil.basesN", n = n)
+nombre_modules_titre <- function(n = length(MODULES)) {
+  if (n == 1) tr("accueil.modules1") else tr("accueil.modulesN", n = n)
 }

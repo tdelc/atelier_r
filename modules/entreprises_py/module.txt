@@ -1,5 +1,5 @@
 # ============================================================================
-# Base « entreprises_py » : le cours Python « par la table », côté
+# Module « entreprises_py » : le cours Python « par la table », côté
 # ENTREPRISES : chiffre d'affaires, emploi, secteur (NACE), région.
 # Les entreprises sont FICTIVES (simulées pour l'atelier, voir
 # data-raw/preparer_entreprises_py.py) ; les communes, la nomenclature NUTS et

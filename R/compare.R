@@ -1,16 +1,10 @@
 # ============================================================================
 # compare.R — vérification automatique des exercices
 #
-# On compare le résultat de la dernière commande de l'étudiant à celui de la
-# correction, avec tolérance :
-#  - les noms de colonnes peuvent différer (AGE_MOYEN ou mean(AGEMERE)…) ;
-#  - l'ordre des lignes et des colonnes aussi ;
-#  - un tableau d'une case équivaut à un nombre (summarise() ou mean(BDD$X)) ;
-#  - table() équivaut à count() ;
-#  - les colonnes en plus chez l'étudiant sont acceptées ;
-#  - un tableau gt est comparé par les données qu'il présente.
-# Chaque colonne de la correction doit retrouver une colonne de l'étudiant
-# avec exactement les mêmes valeurs (à 1e-6 près pour les nombres).
+# Chaque colonne de la correction doit se retrouver, avec les mêmes valeurs
+# (à 1e-6 près), dans le résultat de l'étudiant. Noms de colonnes, ordre des
+# lignes et colonnes en plus sont libres ; un tableau d'une case vaut un
+# nombre, table() vaut count(), un tableau gt est comparé par ses données.
 # ============================================================================
 
 as_comparable <- function(x) {

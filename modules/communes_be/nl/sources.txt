@@ -1,6 +1,5 @@
 # Empreinte du fichier français au moment de la traduction (ne pas modifier :
-# python tests/test_traductions.py --marquer <langue> <base> <fichier>)
-base.txt: 06ebec065d0e
+# python tests/test_traductions.py --marquer <langue> <module> <fichier>)
 cours/01-types-operateurs.md: f8f41a15cd74
 cours/02-structures.md: d34707ccf55f
 cours/03-lire-exporter-fichiers.md: 1002c3dcf905
@@ -16,3 +15,4 @@ cours/12-consolider-duckdb.md: 6cad7c947e5f
 decouverte.md: a76ceb3cc1f7
 dictionnaire.csv: 488b23a8212e
 exercices.md: b20ec3bd096d
+module.txt: b208c48d52d8

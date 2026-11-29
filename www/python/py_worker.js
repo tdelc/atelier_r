@@ -1,14 +1,12 @@
 // ===========================================================================
 // py_worker.js — Python (Pyodide) dans un Web Worker
 //
-// Le code des étudiants s'exécute ici, dans LEUR navigateur, à part de la
-// page : un calcul long ne fige pas l'interface. Rien n'est exécuté sur le
-// serveur. Pyodide et ses paquets (NumPy, pandas, PyArrow, DuckDB,
-// Matplotlib) viennent du CDN jsdelivr ; Seaborn et openpyxl (Excel) sont
+// Le code s'exécute dans le navigateur de l'étudiant, à part de la page.
+// Pyodide et ses paquets viennent du CDN jsdelivr ; Seaborn et openpyxl sont
 // fournis par l'application (www/python/wheels/).
 //
 // Messages reçus : {id, cmd, ...}
-//   init    {files: [{path, url}]}   charge Python et copie les fichiers
+//   init    {files, demarrage, textes}  charge Python et copie les fichiers
 //   run     {ns, code}               exécute une cellule
 //   reset   {ns}                     efface un espace de noms
 //   objects {ns}                     objets créés
@@ -16,15 +14,14 @@
 // Réponse : {id, ok, result | error}
 // ===========================================================================
 
-// Worker de type « module » (new Worker(url, {type: "module"})) : la
-// version de Pyodide est fixée ici et dans l'URL de l'import ci-dessous.
+// Version de Pyodide : dans l'import et dans PYODIDE_URL
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 
 let py = null;
 let runner = null;
 let ready = null;
-const base = self.location.href.replace(/py_worker\.js.*$/, "");
+const dossier = self.location.href.replace(/py_worker\.js.*$/, "");
 
 function status(text) { self.postMessage({ status: text }); }
 
@@ -34,7 +31,7 @@ async function init(files, demarrage, textes) {
   status("js.py_paquets");
   await py.loadPackage(["numpy", "pandas", "pyarrow", "matplotlib", "micropip"]);
   const wheels = ["seaborn-0.13.2-py3-none-any.whl", "openpyxl-3.1.5-py2.py3-none-any.whl",
-                  "et_xmlfile-2.0.0-py3-none-any.whl"].map(w => base + "wheels/" + w);
+                  "et_xmlfile-2.0.0-py3-none-any.whl"].map(w => dossier + "wheels/" + w);
   py.globals.set("_wheels", py.toPy(wheels));
   await py.runPythonAsync("import micropip\nawait micropip.install(_wheels)\ndel _wheels");
   status("js.py_fichiers");
@@ -51,7 +48,7 @@ async function init(files, demarrage, textes) {
   }
   for (const d of ["sortie", "uitvoer", "output"]) { try { py.FS.mkdir(home + "/" + d); } catch (e) {} }
   py.FS.chdir(home);
-  const src = await (await fetch(base + "runner.py")).text();
+  const src = await (await fetch(dossier + "runner.py")).text();
   py.FS.writeFile("/tmp/atelier_runner.py", src);
   await py.runPythonAsync(
     "import sys, os, matplotlib\nmatplotlib.use('Agg')\nsys.path.insert(0, '/tmp')\nsys.path.insert(0, '/home/pyodide')\nimport atelier_runner\nos.environ['MPLBACKEND'] = 'Agg'");
@@ -61,7 +58,7 @@ async function init(files, demarrage, textes) {
   status("");
 }
 
-// Charge à la demande les paquets importés par le code (duckdb…)
+// Paquets importés par le code (duckdb…), chargés à la demande
 async function prepare(code) {
   if (code) await py.loadPackagesFromImports(code);
 }

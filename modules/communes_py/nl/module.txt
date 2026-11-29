@@ -1,5 +1,5 @@
-# Nederlandse versie van de databank (alleen de vertaalde sleutels).
-# De rest van base.txt komt uit de Franse versie.
+# Nederlandse versie van de module (alleen de vertaalde sleutels).
+# De rest komt uit de Franse module.txt.
 
 objet: gemeenten
 fichier: fichiers/gegevens/gemeenten_2026.csv

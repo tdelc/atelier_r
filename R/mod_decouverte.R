@@ -1,31 +1,27 @@
 # ============================================================================
-# mod_decouverte.R — volet DÉCOUVERTE : modifier le code et tester
-#
-# Des pistes (bases/<base>/decouverte.md) proposent un code de départ et des
-# idées à tester. L'étudiant modifie le code dans un éditeur et l'exécute dans
-# le bac à sable. Chaque session a son propre environnement de travail : les
-# objets créés (BDD_NAIS_NORD <- …) restent disponibles d'une exécution à
-# l'autre, jusqu'à la réinitialisation.
+# mod_decouverte.R — volet DÉCOUVERTE : pistes guidées et bac à sable libre.
+# Chaque session garde son environnement (les objets créés restent
+# disponibles) jusqu'à « Nouvel environnement ».
 # ============================================================================
 
 PISTES <- new.env()
 
-# Les pistes d'une base dans une langue (decouverte.md traduit, sinon français)
-pistes_de <- function(base, lang = langue()) {
-  key <- paste(base, lang)
+# Pistes d'un module dans une langue (decouverte.md traduit, sinon français)
+pistes_de <- function(module, lang = langue()) {
+  key <- paste(module, lang)
   if (is.null(PISTES[[key]])) {
-    f <- content_file(base, "decouverte.md", lang)
+    f <- content_file(module, "decouverte.md", lang)
     PISTES[[key]] <- if (file.exists(f$path)) read_pistes(f$path) else list()
   }
   PISTES[[key]]
 }
 
 load_pistes <- function() {
-  for (b in names(BASES)) for (l in names(LANGUES)) pistes_de(b, l)
+  for (b in names(MODULES)) for (l in names(LANGUES)) pistes_de(b, l)
 }
 
-libre_code <- function(base)
-  paste0("# ", tr("dec.libre_commentaire"), "\n", info(base)$code_libre, "\n")
+libre_code <- function(module)
+  paste0("# ", tr("dec.libre_commentaire"), "\n", info(module)$code_libre, "\n")
 
 mod_decouverte_ui <- function(id) {
   ns <- NS(id)
@@ -93,23 +89,22 @@ mod_decouverte_ui <- function(id) {
   )
 }
 
-mod_decouverte_server <- function(id, base, bus, main_session) {
+mod_decouverte_server <- function(id, module, bus, main_session) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
     rv <- reactiveValues(piste = "1", env = NULL, run = NULL, from_cours = NULL,
                          env_version = 0, notice = NULL, py_ran = FALSE, py_sec = NULL)
 
-    pistes <- reactive(pistes_de(base()))
+    pistes <- reactive(pistes_de(module()))
 
     new_env <- function(setup = "") {
-      if (est_python(base())) {
-        # Python : l'environnement vit dans le navigateur
+      if (est_python(module())) {
         main_session$sendCustomMessage("py_reset", list(
-          base = base(), ns = "decouverte", setup = setup, objets = ns("objets_py")))
+          module = module(), ns = "decouverte", setup = setup, objets = ns("objets_py")))
         rv$env <- NULL; rv$py_ran <- FALSE
         return(invisible())
       }
-      env <- sandbox_new_env(base_datasets(base()))
+      env <- sandbox_new_env(module_datasets(module()))
       if (nzchar(setup)) sandbox_run(setup, env)
       rv$env <- env
       rv$env_version <- rv$env_version + 1
@@ -121,19 +116,19 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
                     description = tr("dec.depuis_cours_texte"),
                     code = rv$from_cours$code, setup = rv$from_cours$setup, idees = ""))
       }
-      if (identical(rv$piste, "libre") && est_python(base()))
+      if (identical(rv$piste, "libre") && est_python(module()))
         return(list(title = tr("dec.libre"),
                     description = tr("dec.libre_python"),
-                    code = libre_code(base()), setup = "", idees = ""))
+                    code = libre_code(module()), setup = "", idees = ""))
       if (identical(rv$piste, "libre"))
         return(list(title = tr("dec.libre"),
-                    description = tr("dec.libre_r", objet = info(base())$objet),
-                    code = libre_code(base()), setup = "", idees = ""))
+                    description = tr("dec.libre_r", objet = info(module())$objet),
+                    code = libre_code(module()), setup = "", idees = ""))
       i <- suppressWarnings(as.integer(rv$piste))
       if (!length(pistes())) {
         return(list(title = tr("dec.libre"),
-                    description = tr("dec.libre_court", objet = info(base())$objet),
-                    code = libre_code(base()), setup = "", idees = ""))
+                    description = tr("dec.libre_court", objet = info(module())$objet),
+                    code = libre_code(module()), setup = "", idees = ""))
       }
       if (is.na(i) || i > length(pistes())) i <- 1
       pistes()[[i]]
@@ -147,9 +142,9 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
       main_session$sendCustomMessage("py_clear", list(ns("pyres"), ns("objets_py")))
     }
 
-    observeEvent(base(), {
-      shinyAce::updateAceEditor(session, "code", mode = base_lang(base()),
-                                tabSize = if (est_python(base())) 4 else 2)
+    observeEvent(module(), {
+      shinyAce::updateAceEditor(session, "code", mode = module_lang(module()),
+                                tabSize = if (est_python(module())) 4 else 2)
       rv$piste <- if (length(pistes())) "1" else "libre"; rv$from_cours <- NULL
       load_piste()
     })
@@ -183,14 +178,14 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
     output$head <- renderUI({
       p <- current()
       div(class = "lesson-head",
-          div(class = "lesson-kicker", paste(tr("onglet.decouverte"), "·", base_kicker(base()))),
+          div(class = "lesson-kicker", paste(tr("onglet.decouverte"), "·", module_kicker(module()))),
           h2(p$title),
           div(class = "lead-sub", md_to_html(p$description)))
     })
 
     output$idees <- renderUI({
       p <- current()
-      # le titre « ## À essayer » (ou sa traduction) est remplacé par l'en-tête
+      # « ## À essayer » devient l'en-tête de la carte
       txt <- sub("^\\s*##[^\n]*\n", "", p$idees)
       if (!nzchar(trimws(txt))) return(NULL)
       bslib::card(
@@ -201,9 +196,9 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
     })
 
     do_run <- function(code) {
-      if (est_python(base())) {
+      if (est_python(module())) {
         main_session$sendCustomMessage("py_run", list(
-          base = base(), ns = "decouverte", code = code, target = ns("pyres"),
+          module = module(), ns = "decouverte", code = code, target = ns("pyres"),
           objets = ns("objets_py"), reply = ns("py_done")))
         return(invisible())
       }
@@ -225,7 +220,7 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
     })
 
     output$timing <- renderUI({
-      if (est_python(base())) {
+      if (est_python(module())) {
         if (!rv$py_ran || is.null(rv$py_sec)) return(NULL)
         return(span(class = "text-muted small ms-2", sprintf("(%.2f s)", rv$py_sec)))
       }
@@ -236,7 +231,7 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
 
     output$result <- renderUI({
       r <- rv$run
-      if (est_python(base()))
+      if (est_python(module()))
         return(if (!rv$py_ran) div(class = "empty-result", icon("play"),
                                    " ", tr("dec.cliquez_python")))
       if (is.null(r))
@@ -248,13 +243,13 @@ mod_decouverte_server <- function(id, base, bus, main_session) {
     })
 
     output$objets <- renderUI({
-      if (est_python(base())) return(NULL)
+      if (est_python(module())) return(NULL)
       rv$env_version
       req(rv$env)
       env_objects_ui(rv$env)
     })
 
-    observeEvent(input$dico, showModal(dico_modal(base())))
-    observeEvent(input$fonctions, showModal(if (est_python(base())) python_modal() else fonctions_modal()))
+    observeEvent(input$dico, showModal(dico_modal(module())))
+    observeEvent(input$fonctions, showModal(if (est_python(module())) python_modal() else fonctions_modal()))
   })
 }

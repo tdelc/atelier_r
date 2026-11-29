@@ -1,5 +1,5 @@
 # ============================================================================
-# Base « citoyens_py » : le cours Python « par la table », côté CITOYENS :
+# Module « citoyens_py » : le cours Python « par la table », côté CITOYENS :
 # pauvreté, chômage, revenus, par région, classe d'âge et type de ménage.
 # Les personnes sont FICTIVES (échantillon d'enquête simulé pour l'atelier,
 # voir data-raw/preparer_citoyens_py.py) ; les communes, la nomenclature NUTS

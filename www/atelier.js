@@ -1,16 +1,12 @@
 // ===========================================================================
-// atelier.js — petits comportements côté navigateur
-//  - boutons « Copier » des blocs de code
-//  - flèches du clavier dans le cours, et diapositives
-//  - progression des exercices gardée dans le navigateur (localStorage)
-//  - hauteur des cadres du Viewer (tableaux gt)
+// atelier.js — comportements côté navigateur : Viewer, « Copier », éditeur,
+// diapositives et flèches du cours, progression (localStorage), langue
 // ===========================================================================
 
 (function () {
   var KEY = "atelierR_progression_v1";
 
-  // --- Viewer : le cadre prend la hauteur du tableau ------------------------
-  // (l'événement load ne remonte pas : on l'écoute en phase de capture)
+  // --- Viewer : le cadre prend la hauteur du tableau (load : phase de capture)
   function fitViewer(f) {
     try {
       var d = f.contentDocument;
@@ -67,11 +63,8 @@
     if (b) { e.preventDefault(); e.stopPropagation(); sendAce(b); }
   }, true);
 
-  // --- Diapositives (cartes « format: slide ») ----------------------------------
-  // Une carte en diaporama contient plusieurs <section class="slide-frame">.
-  // Les éléments d'une liste « ::: incremental » apparaissent un à un.
-  // Les flèches parcourent d'abord les diapositives, puis passent à la carte
-  // suivante ou précédente.
+  // --- Diapositives : les flèches parcourent les éléments « incremental », puis
+  // les diapositives, puis les cartes
   function fragments(frame) {
     return frame ? frame.querySelectorAll(".callout-incremental li, .fragment") : [];
   }
@@ -111,7 +104,6 @@
     if (document.fullscreenElement) document.exitFullscreen();
     else if (deck.requestFullscreen) { deck.requestFullscreen(); deck.focus(); }
   }
-  window.AtelierSlides = { next: deckNext, prev: deckPrev, show: deckShow };
 
   $(document).on("click", "[data-slide]", function () {
     var deck = this.closest(".slide-deck"), a = this.getAttribute("data-slide");
@@ -120,8 +112,7 @@
     else if (a === "notes") { deck.classList.toggle("show-notes"); this.classList.toggle("active"); }
     else if (a === "plein") deckFullscreen(deck);
   });
-  // initialiser chaque diaporama dès qu'il s'affiche ; en revenant en arrière
-  // depuis la carte suivante, on arrive sur sa dernière diapositive
+  // à l'affichage : première diapositive, ou dernière en revenant en arrière
   var depuisLaFin = false;
   $(document).on("click", "#cours-prev", function () { depuisLaFin = true; });
   $(document).on("shiny:value", function (e) {

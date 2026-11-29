@@ -1,12 +1,7 @@
 # ============================================================================
-# mod_dashboard.R — volet DASHBOARD : ce que R et Shiny permettent de faire
-#
-# Un tableau de bord interactif par base (fichier bases/<base>/dashboard.R,
-# facultatif, chargé par load_dashboards() dans R/data.R). Chaque graphique a
-# un bouton « Voir le code » : le code affiché est celui qui produit le
-# graphique. Ce fichier contient les outils communs à tous les tableaux de
-# bord (dash_card, code_modal, run_dash_code). Objectif pédagogique : montrer qu'avec les verbes du
-# cours, ggplot2 et quelques lignes de Shiny, on construit une application.
+# mod_dashboard.R — volet DASHBOARD : un tableau de bord par module
+# (modules/<id>/dashboard.R, chargé par load_dashboards()) et les outils
+# communs : dash_card(), code_modal(), run_dash_code().
 # ============================================================================
 
 dash_card <- function(ns, id, titre, sous_titre = NULL, height = "340px") {
@@ -45,34 +40,33 @@ run_dash_code <- function(code, objets) {
     plotly::layout(separators = ", ", font = list(family = "system-ui, sans-serif"))
 }
 
-# Onglet : un tableau de bord par base
 mod_dashboard_ui <- function(id) {
   ns <- NS(id)
   bslib::nav_panel(
     title = tagList(icon("chart-line"), tr("onglet.dashboard")), value = "dashboard",
     div(class = "dash-intro",
         uiOutput(ns("intro"))),
-    lapply(names(BASES), function(b) {
-      D <- BASES[[b]]$dash_env
+    lapply(names(MODULES), function(b) {
+      D <- MODULES[[b]]$dash_env
       if (is.null(D)) return(NULL)
-      conditionalPanel(sprintf("input.base == '%s'", b), D$dashboard_ui(ns(b)))
+      conditionalPanel(sprintf("input.module == '%s'", b), D$dashboard_ui(ns(b)))
     })
   )
 }
 
-mod_dashboard_server <- function(id, base) {
+mod_dashboard_server <- function(id, module) {
   moduleServer(id, function(input, output, session) {
     output$intro <- renderUI({
-      B <- info(base())
+      B <- info(module())
       if (is.null(B$dash_env))
         return(aucun_contenu(tr("dash.vide_titre"),
-                             tr("dash.vide_texte", fichier = base_path(base(), "dashboard.R"))))
+                             tr("dash.vide_texte", fichier = module_path(module(), "dashboard.R"))))
       div(class = "lesson-head",
           div(class = "lesson-kicker", paste(tr("onglet.dashboard"), "·", B$objet)),
           h2(B$dashboard_titre),
           p(class = "lead-sub", tr("dash.intro")))
     })
-    for (b in names(BASES))
-      if (!is.null(BASES[[b]]$dash_env)) BASES[[b]]$dash_env$dashboard_server(b)
+    for (b in names(MODULES))
+      if (!is.null(MODULES[[b]]$dash_env)) MODULES[[b]]$dash_env$dashboard_server(b)
   })
 }

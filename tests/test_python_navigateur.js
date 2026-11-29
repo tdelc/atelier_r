@@ -1,5 +1,5 @@
 // ===========================================================================
-// Exécute TOUT le contenu des bases en Python dans un vrai navigateur, avec
+// Exécute TOUT le contenu des modules Python dans un vrai navigateur, avec
 // Pyodide : la version de Python, pandas, DuckDB… qu'utilisent les étudiants.
 // Ce test a trouvé des différences que le Python du poste ne montre pas.
 //
@@ -24,17 +24,17 @@ const contenu = JSON.parse(execFileSync(python,
   const navigateur = await chromium.launch();
   let echecs = 0;
   for (const B of contenu) {
-    // une page par base et par langue : les tables préchargées dépendent de la langue
+    // une page par module et par langue : les tables préchargées dépendent de la langue
     const page = await navigateur.newPage();
     await page.goto(url + "/?lang=" + B.lang);
     await page.waitForFunction(() => window.AtelierPy, null, { timeout: 60000 });
     const res = await page.evaluate(async (B) => {
       const out = []; let n = 0; const t0 = performance.now();
       for (const lecon of B.lecons) {
-        await AtelierPy.call(B.base, "reset", { ns: "test" });
+        await AtelierPy.call(B.module, "reset", { ns: "test" });
         for (const c of lecon) {
           n++;
-          const r = await AtelierPy.call(B.base, "run", { ns: "test", code: c.code });
+          const r = await AtelierPy.call(B.module, "run", { ns: "test", code: c.code });
           const err = r.items.filter((i) => i.type === "error").map((i) => i.text);
           if ((c.mode === "erreur") !== (err.length > 0))
             out.push("✗ [cours] " + c.where + " : " + (err[0] || "une erreur volontaire était attendue"));
@@ -42,7 +42,7 @@ const contenu = JSON.parse(execFileSync(python,
       }
       for (const e of B.exercices) {
         n++;
-        const r = await AtelierPy.call(B.base, "check", { key: "test/" + e.id, prep: e.prep,
+        const r = await AtelierPy.call(B.module, "check", { key: "test/" + e.id, prep: e.prep,
                                                           correction: e.correction, code: e.correction });
         const err = r.items.filter((i) => i.type === "error").map((i) => i.text);
         if (err.length || (e.verif === "valeur" && r.feedback.status !== "ok"))
@@ -51,7 +51,7 @@ const contenu = JSON.parse(execFileSync(python,
       return { out, n, s: ((performance.now() - t0) / 1000).toFixed(1) };
     }, B);
     await page.close();
-    console.log(`========== Base : ${B.base} (${B.lang}) ==========`);
+    console.log(`========== Module : ${B.module} (${B.lang}) ==========`);
     res.out.forEach((l) => console.log(l));
     console.log(`${res.n} exécutions dans le navigateur, ${res.out.length} échecs, ${res.s} s`);
     echecs += res.out.length;

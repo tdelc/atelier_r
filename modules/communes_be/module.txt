@@ -1,12 +1,12 @@
 # ============================================================================
-# Base « Communes belges » : un cours en PYTHON.
-# Voir docs/GUIDE_CONTENUS.md, sections A et « Une base en Python ».
+# Module « communes_be » : le support Python d'origine, en cinq demi-journées
+# (clés : docs/GUIDE_CONTENUS.md, section A).
 # ============================================================================
 
 # Langage du cours : r (par défaut) ou python
 langage: python
 
-# Table affichée sur l'accueil et dans le dictionnaire (côté R)
+# Table de l'accueil et du dictionnaire
 objet: population
 fichier: fichiers/donnees/population_communes_2026.csv
 separateur: ;
@@ -20,9 +20,7 @@ icone: python
 ordre: 7
 nom_lignes: communes
 
-# Python : le dossier fichiers/ est copié dans le dossier de travail de
-# l'étudiant (donnees/, referentiels/…). Les fichiers qu'il écrit vont dans
-# sortie/, en mémoire, dans son navigateur.
+# Dossier copié dans le dossier de travail Python (donnees/, referentiels/…)
 dossier_python: fichiers
 
 # Code proposé dans le bac à sable libre (\n = retour à la ligne)

@@ -1,11 +1,7 @@
-# ============================================================================
-# Description de la base. Une ligne = « clé: valeur ».
-# Les lignes qui commencent par # sont des commentaires.
-# Le nom du dossier (ici « naissances ») est l'identifiant de la base.
-# Voir docs/GUIDE_CONTENUS.md, section « Ajouter une base ».
-# ============================================================================
+# Description du module (clés : docs/GUIDE_CONTENUS.md, section A).
+# Le nom du dossier est l'identifiant du module.
 
-# Base désactivée sur cette branche (Python) : « actif: oui » pour la remettre.
+# Module désactivé : « actif: oui » pour le réactiver.
 actif: non
 
 # Nom de l'objet R dans le code des étudiants, et fichier de données

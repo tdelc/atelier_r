@@ -1,16 +1,16 @@
 # ============================================================================
-# preparer_communes_be.py — fichiers de la base « Communes belges » (Python)
+# preparer_communes_be.py — fichiers du module « Communes belges » (Python)
 #
 # À lancer depuis le dossier de l'application :
 #   python data-raw/preparer_communes_be.py
 #
 # Fichiers d'origine (Statbel), copiés TELS QUELS, avec leurs particularités
 # qui servent au cours (encodage, séparateurs, lignes vides…) :
-#   bases/communes_be/fichiers/donnees/population_2026.txt
+#   modules/communes_be/fichiers/donnees/population_2026.txt
 #       « Population par commune au 1er janvier 2026 » : texte tabulé, UTF-8,
 #       points comme séparateurs des milliers, deux lignes vides après les
 #       en-têtes, communes mélangées aux régions, provinces et arrondissements.
-#   bases/communes_be/fichiers/referentiels/nuts_lau_2027.txt
+#   modules/communes_be/fichiers/referentiels/nuts_lau_2027.txt
 #       Correspondance codes NUTS 2027 / LAU 2025 : séparateur « | »,
 #       encodage latin-1, fins de ligne Windows, historique des communes.
 #
@@ -22,7 +22,7 @@
 
 import pandas as pd
 
-D = "bases/communes_be/fichiers/"
+D = "modules/communes_be/fichiers/"
 
 brut = pd.read_csv(D + "donnees/population_2026.txt", sep="\t", thousands=".",
                    dtype={" Code INS": str}).dropna(how="all")

@@ -1,35 +1,37 @@
-# Guide : ajouter du contenu à l'Atelier R
+# Guide : ajouter du contenu à l'atelier
 
-Ce guide explique comment ajouter une **base de données**, puis comment ajouter ou modifier une leçon, une piste de découverte, un exercice ou un graphique du dashboard. Pour tout sauf le dashboard, **aucune ligne de R n'est à écrire** : tout se passe dans le dossier de la base, `bases/<base>/` (un fichier texte de description et des fichiers markdown).
+Ce guide explique comment ajouter un **module** (des données et leurs quatre volets), puis comment ajouter ou modifier une leçon, une piste de découverte, un exercice ou un graphique du dashboard. Pour tout sauf le dashboard, **aucune ligne de code n'est à écrire** : tout se passe dans le dossier du module, `modules/<id>/` (un fichier texte de description et des fichiers markdown).
 
 ```
-bases/
+modules/
   naissances/
-    base.txt          description de la base (obligatoire)
+    module.txt        description du module (obligatoire)
     BDD_NAIS.rds      les données (.rds ou .csv)
     dictionnaire.csv  dictionnaire des variables (facultatif)
     cours/            une leçon par fichier .md (facultatif)
     decouverte.md     les pistes de découverte (facultatif)
     exercices.md      les exercices (facultatif)
     dashboard.R       le tableau de bord (facultatif)
+    nl/               les traductions (facultatif, §9)
   meteo/
     …
-data/                 tables partagées entre plusieurs bases (CARTE_DEP…)
-content/tour_fr.md    la visite guidée
+data/                 tables partagées entre modules (CARTE_DEP…)
+content/tour_*.md     la visite guidée
+atelier.txt           titre et icône de l'application
 ```
 
 ---
 
 ## 0. Le cycle de travail
 
-1. Modifiez ou ajoutez un fichier dans `bases/<base>/`.
+1. Modifiez ou ajoutez un fichier dans `modules/<id>/`.
 2. Lancez le test qui exécute **tout** le contenu dans le bac à sable :
 
    ```
    Rscript tests/test_contenus.R            # résumé : 0 échec attendu
    Rscript tests/test_contenus.R --verbose  # détail carte par carte, avec la durée
-   Rscript tests/test_contenus.R meteo      # une seule base
-   Rscript tests/test_bases.R               # description des bases et dashboards
+   Rscript tests/test_contenus.R meteo      # un seul module
+   Rscript tests/test_modules.R             # description des modules et dashboards
    ```
 
    Chaque ligne `✗` est une carte, une piste ou une correction qui afficherait une erreur à l'étudiant. Le message dit laquelle et pourquoi (fonction non autorisée, colonne inconnue…).
@@ -41,9 +43,9 @@ Pour voir le résultat du code d'une leçon sans lancer l'application :
 ```r
 for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
 library(dplyr); library(tidyr); library(ggplot2); library(lubridate)
-sandbox_init(); load_bases()
-L <- read_course("bases/naissances/cours")[["07-pourcentages-tableaux-croises"]]
-env <- sandbox_new_env(base_datasets("naissances"))
+sandbox_init(); load_modules()
+L <- read_course("modules/naissances/cours")[["07-pourcentages-tableaux-croises"]]
+env <- sandbox_new_env(module_datasets("naissances"))
 for (carte in L$cards) for (s in carte$segments)
   if (s$type == "code" && s$mode != "norun") {
     r <- sandbox_run(s$code, env)
@@ -53,19 +55,19 @@ for (carte in L$cards) for (s in carte$segments)
 
 ---
 
-## A. Ajouter une base de données
+## A. Ajouter un module
 
-Une base = **un dossier** dans `bases/`. Le nom du dossier est l'identifiant de la base (lettres minuscules, chiffres et `_`, sans accent ni espace : `chomage`, `elections_2024`…). Aucune ligne de code de l'application n'est à modifier : au démarrage, l'application lit tous les dossiers de `bases/` qui contiennent un fichier `base.txt`.
+Un module = **un dossier** dans `modules/`. Le nom du dossier est l'identifiant du module (lettres minuscules, chiffres et `_`, sans accent ni espace : `chomage`, `elections_2024`…). Aucune ligne de code de l'application n'est à modifier : au démarrage, l'application lit tous les dossiers de `modules/` qui contiennent un fichier `module.txt`.
 
 ### Le minimum : deux fichiers
 
 ```
-bases/chomage/
-  base.txt
+modules/chomage/
+  module.txt
   chomage.csv
 ```
 
-`base.txt` :
+`module.txt` :
 
 ```
 objet: BDD_CHOMAGE
@@ -74,42 +76,42 @@ libelle: Chômage
 titre: Taux de chômage par région, 2000-2024
 ```
 
-C'est tout : relancez l'application, la base apparaît sur la page d'accueil et dans le sélecteur du haut. Les étudiants peuvent l'utiliser dans le **bac à sable libre** (volet Découverte) ; les autres volets affichent « Pas encore de … pour cette base » tant que vous n'avez pas ajouté de contenu.
+C'est tout : relancez l'application, le module apparaît sur la page d'accueil et dans le sélecteur du haut. Les étudiants peuvent l'utiliser dans le **bac à sable libre** (volet Découverte) ; les autres volets affichent « Pas encore de … dans ce module » tant que vous n'avez pas ajouté de contenu.
 
-### Toutes les clés de `base.txt`
+### Toutes les clés de `module.txt`
 
 Une ligne = `clé: valeur`. Les lignes qui commencent par `#` sont des commentaires. Seule `objet` est vraiment utile : toutes les autres ont une valeur par défaut.
 
 | Clé | Rôle | Par défaut |
 |---|---|---|
 | `objet` | nom de l'objet R dans le code des étudiants (`BDD_CHOMAGE`) | `BDD_` + nom du dossier en majuscules |
-| `fichier` | fichier de données, dans le dossier de la base (ou dans `data/`) : `.rds` ou `.csv` | `<objet>.rds` |
+| `fichier` | fichier de données, dans le dossier du module (ou dans `data/`) : `.rds` ou `.csv` | `<objet>.rds` |
 | `separateur` | séparateur d'un CSV : `;` (lu avec `read_csv2()`, virgule décimale) ou `,` (`read_csv()`) | détecté sur la première ligne |
-| `actif` | `non` pour désactiver la base sans supprimer ses fichiers (elle n'est ni chargée ni proposée) | `oui` |
+| `actif` | `non` pour désactiver le module sans supprimer ses fichiers (il n'est ni chargé ni proposé) | `oui` |
 | `libelle` | nom court, dans le sélecteur du haut | nom du dossier |
 | `titre` | titre complet (accueil, dictionnaire, visite) | `libelle` |
 | `description` | une phrase de présentation sur la page d'accueil | aucune |
 | `source` | source des données | aucune |
 | `ligne` | ce que représente une ligne (« une naissance ») | « une observation » |
 | `icone` | icône [Font Awesome](https://fontawesome.com/search?o=r&m=free) (`baby`, `cloud-sun`, `briefcase`…) | `database` |
-| `ordre` | position dans le sélecteur et sur l'accueil (1, 2, 3…) | ordre alphabétique, après les bases numérotées |
+| `ordre` | position dans le sélecteur et sur l'accueil (1, 2, 3…) | ordre alphabétique, après les modules numérotés |
 | `nom_lignes` | libellé du nombre de lignes sur l'accueil (« naissances ») | « lignes » |
 | `compter` | chiffres clés de l'accueil : nombre de valeurs distinctes d'une colonne, `libellé = COLONNE`, séparés par des virgules | aucun |
 | `extras` | tables complémentaires disponibles dans le bac à sable (§6), séparées par des virgules | aucune |
 | `code_libre` | code proposé dans le bac à sable libre ; `\n` = retour à la ligne | `<objet> \|> glimpse()` |
 | `dashboard_titre` | titre du tableau de bord | `titre` |
-| `langage` | `r` ou `python` (voir « Une base en Python ») | `r` |
-| `dossier_python` | base Python : dossier copié dans le dossier de travail de l'étudiant | `fichiers` |
-| `demarrage_python` | base Python : fichier `.py` (dans `dossier_python`) exécuté en silence au début de chaque leçon, piste et exercice, pour précharger les tables | aucun |
+| `langage` | `r` ou `python` (voir « Un module Python ») | `r` |
+| `dossier_python` | module Python : dossier copié dans le dossier de travail de l'étudiant | `fichiers` |
+| `demarrage_python` | module Python : fichier `.py` (dans `dossier_python`) exécuté en silence au début de chaque leçon, piste et exercice, pour précharger les tables | aucun |
 
-Exemple complet : `bases/naissances/base.txt`.
+Exemple complet : `modules/naissances/module.txt`.
 
 ### Les données : `.rds` ou `.csv` ?
 
 - **`.csv`** : le plus simple, l'application le lit au démarrage avec `read_csv2()` ou `read_csv()`, exactement comme les étudiants dans RStudio.
-- **`.rds`** : plus rapide à charger pour une grosse base (plusieurs centaines de milliers de lignes). Préparez-le une fois avec `saveRDS(BDD, "bases/chomage/BDD_CHOMAGE.rds")`, et gardez le script de préparation dans `data-raw/`.
+- **`.rds`** : plus rapide à charger pour de grosses données (plusieurs centaines de milliers de lignes). Préparez-le une fois avec `saveRDS(BDD, "modules/chomage/BDD_CHOMAGE.rds")`, et gardez le script de préparation dans `data-raw/`.
 
-Pensez à la mémoire : chaque base est chargée une fois, pour tous les étudiants.
+Pensez à la mémoire : les données de chaque module sont chargées une fois, pour tous les étudiants.
 
 ### Puis, au fil de l'eau
 
@@ -121,23 +123,23 @@ Pensez à la mémoire : chaque base est chargée une fois, pour tous les étudia
 | `exercices.md` | les exercices | §3 |
 | `dashboard.R` | le tableau de bord | §4 |
 
-Le plus simple est de copier les fichiers d'une base existante et de les adapter. Lancez ensuite `Rscript tests/test_bases.R` et `Rscript tests/test_contenus.R chomage`.
+Le plus simple est de copier les fichiers d'un module existant et de les adapter. Lancez ensuite `Rscript tests/test_modules.R` et `Rscript tests/test_contenus.R chomage`.
 
-### Une base en Python
+### Un module Python
 
-Une base peut avoir un cours en **Python** plutôt qu'en R : ajoutez `langage: python` dans son `base.txt` (exemple complet : `bases/communes_be/`).
+Un module peut avoir un cours en **Python** plutôt qu'en R : ajoutez `langage: python` dans son `module.txt` (exemple complet : `modules/communes_be/`).
 
 - **Où s'exécute le code ?** Dans le **navigateur** de l'étudiant, avec [Pyodide](https://pyodide.org) (Python compilé pour le web), et non sur le serveur. Il n'y a donc pas de liste de fonctions autorisées : tout Python est disponible. Paquets : pandas, NumPy, PyArrow, DuckDB, Matplotlib (chargés depuis le CDN jsdelivr), Seaborn et openpyxl (fournis dans `www/python/wheels/`). Le premier chargement prend une dizaine de secondes.
-- **Les tables préchargées** : avec `demarrage_python: demarrage.py`, ce fichier (imports, `pd.read_parquet(...)`) s'exécute en silence au début de chaque leçon, piste et exercice. Les tables sont alors prêtes, comme `BDD_NAIS` dans les bases R : c'est ce qui permet de partir tout de suite de la table (exemple : `bases/communes_py/`).
-- **Les fichiers** : le dossier `fichiers/` de la base (clé `dossier_python`) est copié dans le dossier de travail Python de l'étudiant. On y range `donnees/`, `referentiels/`… ; l'étudiant écrit dans `sortie/`, en mémoire dans son navigateur.
+- **Les tables préchargées** : avec `demarrage_python: demarrage.py`, ce fichier (imports, `pd.read_parquet(...)`) s'exécute en silence au début de chaque leçon, piste et exercice. Les tables sont alors prêtes, comme `BDD_NAIS` dans les modules R : c'est ce qui permet de partir tout de suite de la table (exemple : `modules/communes_py/`).
+- **Les fichiers** : le dossier `fichiers/` du module (clé `dossier_python`) est copié dans le dossier de travail Python de l'étudiant. On y range `donnees/`, `referentiels/`… ; l'étudiant écrit dans `sortie/`, en mémoire dans son navigateur.
 - **Les blocs de code** s'écrivent ```` ```python ````, avec les mêmes options : ```` ```python norun ````, ```` ```python setup ````, et ```` ```python erreur ```` pour une **erreur volontaire** (le bloc s'affiche normalement ; le test vérifie qu'il produit bien une erreur). Comme dans un notebook, la dernière ligne d'un bloc s'affiche sans `print()`, et les tableaux pandas s'affichent en tableau.
 - **Les encadrés** `::: sas` affichent une « Passerelle SAS ».
 - **Les exercices** ont le même format. La vérification compare la **valeur de la dernière ligne** à celle de la correction (nombre, texte, liste, tuple, ensemble, dictionnaire, Series ou DataFrame), avec les mêmes tolérances qu'en R. La clé `groupe:` remplace le titre de niveau dans la liste (« Atelier 1 · … »).
 - **Les tests** : `python tests/test_python.py` exécute tout le contenu Python avec le Python de votre poste (il faut les mêmes paquets), avec le même moteur que dans le navigateur (`www/python/runner.py`). Puis, l'application lancée, `node tests/test_python_navigateur.js` rejoue le même contenu dans un vrai navigateur, avec Pyodide : c'est le test qui fait foi, car Pyodide se comporte parfois autrement (une jointure sur une clé qui contient des valeurs manquantes y provoque une erreur, par exemple).
 - **Un défaut de pandas 3.0** : avec les types PyArrow, `serie.str[:4]` provoque une erreur `AttributeError`. Écrivez `serie.str.slice(0, 4)`.
-- **Pas de dashboard** pour l'instant dans une base Python, ni de boucle infinie à exécuter : une boucle qui ne s'arrête pas bloque Python dans le navigateur (l'étudiant doit recharger la page). Montrez-la en ```` ```python norun ````.
+- **Pas de dashboard** pour l'instant dans un module Python, ni de boucle infinie à exécuter : une boucle qui ne s'arrête pas bloque Python dans le navigateur (l'étudiant doit recharger la page). Montrez-la en ```` ```python norun ````.
 
-### Avec plus de trois bases
+### Avec plus de trois modules
 
 Le sélecteur du haut passe automatiquement de boutons à une liste déroulante.
 
@@ -147,9 +149,9 @@ Le sélecteur du haut passe automatiquement de boutons à une liste déroulante.
 
 ### Où ?
 
-Un fichier par leçon, dans le dossier `cours/` de la base : `bases/naissances/cours/`, `bases/meteo/cours/`… L'ordre des leçons est l'**ordre alphabétique des noms de fichiers** : préfixez-les par un numéro (`17-ma-lecon.md`). Pour insérer une leçon entre deux autres sans tout renuméroter, réutilisez le numéro de la précédente avec un nom qui vient après dans l'alphabet (par exemple `07-pourcentages…` après `07-mettre-en-forme…`).
+Un fichier par leçon, dans le dossier `cours/` du module : `modules/naissances/cours/`, `modules/meteo/cours/`… L'ordre des leçons est l'**ordre alphabétique des noms de fichiers** : préfixez-les par un numéro (`17-ma-lecon.md`). Pour insérer une leçon entre deux autres sans tout renuméroter, réutilisez le numéro de la précédente avec un nom qui vient après dans l'alphabet (par exemple `07-pourcentages…` après `07-mettre-en-forme…`).
 
-Pour qu'une leçon existe pour les deux bases, créez deux fichiers, un dans chaque dossier (même nom conseillé), chacun avec le code de sa base.
+Pour qu'une leçon existe dans deux modules, créez deux fichiers, un dans chaque dossier (même nom conseillé), chacun avec le code de son module.
 
 ### Le format
 
@@ -192,7 +194,7 @@ Commentaire affiché sous le résultat.
 
 Points importants :
 
-- **Les cartes d'une leçon s'exécutent dans l'ordre, dans le même environnement** : une variable créée dans la carte 3 existe dans la carte 4. Chaque leçon repart, elle, de la base d'origine.
+- **Les cartes d'une leçon s'exécutent dans l'ordre, dans le même environnement** : une variable créée dans la carte 3 existe dans la carte 4. Chaque leçon repart, elle, des données d'origine.
 - Le bouton « Modifier ce code dans Découverte » rejoue en silence le code des cartes précédentes : l'étudiant retrouve le même état.
 - Une carte peut contenir plusieurs blocs de code, entrecoupés de texte.
 - Gardez un temps de calcul raisonnable : chaque bloc est interrompu au-delà de **15 secondes**.
@@ -285,7 +287,7 @@ Faire deviner le nombre de lignes du résultat avant d'exécuter.
 
 - **Navigation** : → et ← parcourent les éléments, puis les diapositives, puis passent à la carte suivante ou précédente (en revenant en arrière, on arrive sur la dernière diapositive). **F** ou le bouton ⛶ passe en plein écran, pour projeter ; Espace et Page suivante avancent aussi en plein écran.
 - La diapositive garde le format 16:9 et le texte s'agrandit avec elle : prévoyez **peu de texte** par diapositive (un titre, trois à cinq points, ou un bloc de code court). Si le contenu déborde, la diapositive défile.
-- Exemples : la première carte de « Mise en route » et de « Calculer par groupe », pour les deux bases.
+- Exemples : la première carte de « Mise en route » et de « Calculer par groupe », pour les deux modules R.
 
 ---
 
@@ -293,7 +295,7 @@ Faire deviner le nombre de lignes du résultat avant d'exécuter.
 
 ### Où ?
 
-Un fichier par base : `bases/<base>/decouverte.md`. Une piste par titre `#`, dans l'ordre du fichier.
+Un fichier par module : `modules/<id>/decouverte.md`. Une piste par titre `#`, dans l'ordre du fichier.
 
 ### Le format
 
@@ -328,7 +330,7 @@ BDD_NAIS |> count(MARIES)
 
 ### Où ?
 
-Un fichier par base : `bases/<base>/exercices.md`. Un exercice par titre `#`.
+Un fichier par module : `modules/<id>/exercices.md`. Un exercice par titre `#`.
 
 > **Important.** La progression des étudiants est enregistrée dans leur navigateur **selon la position** de l'exercice (le 1er, le 2e…). **Ajoutez les nouveaux exercices à la fin du fichier** : si vous en insérez un au milieu, les coches « réussi » se décalent.
 
@@ -404,11 +406,11 @@ Conséquences pour la rédaction :
 
 ## 4. Le Dashboard
 
-Le dashboard est le seul volet qui demande d'écrire du R. Chaque base a le sien, dans **`bases/<base>/dashboard.R`** (facultatif : sans ce fichier, l'onglet affiche « Pas de tableau de bord pour cette base »).
+Le dashboard est le seul volet qui demande d'écrire du R. Chaque module peut avoir le sien, dans **`modules/<id>/dashboard.R`** (facultatif : quand aucun module actif n'en a, l'onglet disparaît).
 
 ### Le principe du fichier `dashboard.R`
 
-Il est chargé au démarrage, dans un environnement propre à la base (deux bases peuvent donc utiliser les mêmes noms). Il doit définir **deux fonctions** :
+Il est chargé au démarrage, dans un environnement propre au module (deux modules peuvent donc utiliser les mêmes noms). Il doit définir **deux fonctions** :
 
 ```r
 dashboard_ui <- function(id) {        # l'interface : filtres, graphiques
@@ -420,7 +422,7 @@ dashboard_server <- function(id) {    # la logique serveur
 }
 ```
 
-Dans ce fichier, `BASE` désigne la base : `BASE$data` (les données), `BASE$objet`, `BASE$dir` (le dossier)… Les outils communs sont disponibles : `dash_card()`, `code_modal()`, `run_dash_code()`, `fmt_num()` (voir `R/mod_dashboard.R`). Les chemins de fichiers s'écrivent depuis la racine de l'application (`"data/departements.csv"`, ou `file.path(BASE$dir, "mon_fichier.csv")`).
+Dans ce fichier, `MODULE` désigne le module : `MODULE$data` (les données), `MODULE$objet`, `MODULE$dir` (le dossier)… Les outils communs sont disponibles : `dash_card()`, `code_modal()`, `run_dash_code()`, `fmt_num()` (voir `R/mod_dashboard.R`). Les chemins de fichiers s'écrivent depuis la racine de l'application (`"data/departements.csv"`, ou `file.path(MODULE$dir, "mon_fichier.csv")`).
 
 Pour démarrer un nouveau dashboard, **copiez celui de la météo** (le plus simple) et adaptez-le.
 
@@ -472,9 +474,10 @@ dash_card(ns, "jumeaux", "Les naissances multiples", "Selon l'âge de la mère")
 ```r
 for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
 library(shiny); library(dplyr); library(ggplot2); library(plotly); library(lubridate)
-sandbox_init(); load_bases(); load_dashboards()
-D <- BASES$naissances$dash_env
-B <- BASES$naissances$data
+options(atelier.tous_modules = TRUE)   # naissances est désactivé
+sandbox_init(); load_modules(); load_dashboards()
+D <- MODULES$naissances$dash_env
+B <- MODULES$naissances$data
 run_dash_code(D$DASH_CODE$jumeaux, list(donnees = B, BDD_NAIS = B))
 ```
 
@@ -503,16 +506,16 @@ Les fonctions de ggplot2 dont le nom commence par `geom_`, `stat_`, `scale_`, `t
 
 Pour rendre une nouvelle table disponible dans le bac à sable (comme `INFO_DEPARTEMENTS` ou `CARTE_DEP`) :
 
-1. Enregistrez-la en `.rds` (ou `.csv`) dans le dossier de la base, ou dans `data/` si elle sert à plusieurs bases (ajoutez le code de préparation à `data-raw/preparer_donnees.R`, pour garder la trace) ;
-2. Déclarez-la dans le `base.txt` de la base concernée, à la ligne `extras` :
+1. Enregistrez-la en `.rds` (ou `.csv`) dans le dossier du module, ou dans `data/` si elle sert à plusieurs modules (ajoutez le code de préparation à `data-raw/preparer_donnees.R`, pour garder la trace) ;
+2. Déclarez-la dans le `module.txt` du module concerné, à la ligne `extras` :
 
    ```
    extras: INFO_DEPARTEMENTS, CARTE_DEP, MA_TABLE
    ```
 
-   Le fichier `MA_TABLE.rds` (ou `MA_TABLE.csv`) est cherché dans le dossier de la base, puis dans `data/`. Pour donner un autre nom à l'objet : `extras: MA_TABLE = mon_fichier.csv`.
+   Le fichier `MA_TABLE.rds` (ou `MA_TABLE.csv`) est cherché dans le dossier du module, puis dans `data/`. Pour donner un autre nom à l'objet : `extras: MA_TABLE = mon_fichier.csv`.
 
-3. Elle apparaît alors sous le nom `MA_TABLE` dans toutes les leçons, pistes et exercices de cette base, et dans « Objets disponibles ».
+3. Elle apparaît alors sous le nom `MA_TABLE` dans toutes les leçons, pistes et exercices de ce module, et dans « Objets disponibles ».
 
 Pensez à la mémoire : chaque table est chargée une fois pour tous les étudiants.
 
@@ -544,8 +547,8 @@ EXPORT1 |>
 
 ## 8. Le dictionnaire et la visite guidée
 
-- **Dictionnaire** : `bases/<base>/dictionnaire.csv`, quatre colonnes (`variable,libelle,type,modalites`). Les valeurs contenant une virgule s'écrivent entre guillemets.
-- **Visite guidée** : `content/tour_fr.md`. Une étape par titre `#`, avec `tab:` (l'onglet à ouvrir : `accueil`, `cours`, `decouverte`, `exercices`, `dashboard`) et `target:` (un sélecteur CSS de l'élément à entourer, facultatif). Dans le texte, `{base}`, `{titre_base}`, `{liste_bases}` et `{nb_bases}` sont remplacés par la base choisie, son titre, la liste et le nombre des bases. Le fichier est relu à chaque lancement de la visite : pas besoin de redémarrer.
+- **Dictionnaire** : `modules/<id>/dictionnaire.csv`, quatre colonnes (`variable,libelle,type,modalites`). Les valeurs contenant une virgule s'écrivent entre guillemets.
+- **Visite guidée** : `content/tour_fr.md` (et `tour_nl.md`, `tour_en.md`). Une étape par titre `#`, avec `tab:` (l'onglet à ouvrir : `accueil`, `cours`, `decouverte`, `exercices`, `dashboard`) et `target:` (un sélecteur CSS de l'élément à entourer, facultatif ; si l'élément n'est pas visible, la bulle s'affiche au centre). `##` donne le titre de la bulle, le reste est du markdown. Dans le texte, `{module}`, `{titre_module}`, `{liste_modules}`, `{nb_modules}` et `{titre_app}` sont remplacés par le module choisi, son titre, la liste et le nombre des modules, et le nom de l'atelier. L'étape dont `tab:` est `dashboard` est sautée quand il n'y a pas de tableau de bord. Le fichier est relu à chaque lancement de la visite : pas besoin de redémarrer.
 
 ---
 
@@ -557,13 +560,13 @@ Deux choses se traduisent séparément.
 
 **1. L'interface** (boutons, onglets, messages) : un seul fichier, `i18n/interface.csv`, une ligne par texte et une colonne par langue (`cle,fr,nl,en`). Une cellule vide affiche le français. Dans le code R, un texte s'écrit `tr("cle")`, avec des variables entre accolades : `tr("cours.n_cartes", n = 5)` pour « {n} cartes ». Les textes JavaScript (clés `js.…`) et ceux du moteur Python (clés `py.…`) sont dans le même fichier.
 
-**2. Le contenu d'une base** : un dossier par langue, à côté du français, avec **les mêmes noms de fichiers** :
+**2. Le contenu d'un module** : un dossier par langue, à côté du français, avec **les mêmes noms de fichiers** :
 
 ```
-bases/communes_py/
-  base.txt  dictionnaire.csv  cours/01-mise-en-route.md …   ← français (référence)
+modules/communes_py/
+  module.txt  dictionnaire.csv  cours/01-mise-en-route.md …   ← français (référence)
   nl/
-    base.txt            ← seulement les clés traduites (titre, description, fichier…)
+    module.txt            ← seulement les clés traduites (titre, description, fichier…)
     dictionnaire.csv
     cours/01-mise-en-route.md …
     exercices.md  decouverte.md
@@ -571,7 +574,7 @@ bases/communes_py/
 ```
 
 - **Tout fichier absent est pris en français.** On peut donc traduire progressivement ; un bandeau prévient l'étudiant quand une leçon n'est pas encore traduite.
-- Dans `nl/base.txt`, seules ces clés sont lues : `objet`, `libelle`, `titre`, `source`, `ligne`, `description`, `nom_lignes`, `compter`, `code_libre`, `dashboard_titre`, `demarrage_python`, `fichier`, `separateur`. Une base peut ainsi utiliser une **table traduite** (colonnes et modalités en néerlandais) et un script de démarrage Python propre à la langue (`demarrage_nl.py`).
+- Dans `nl/module.txt`, seules ces clés sont lues : `objet`, `libelle`, `titre`, `source`, `ligne`, `description`, `nom_lignes`, `compter`, `code_libre`, `dashboard_titre`, `demarrage_python`, `fichier`, `separateur`. Un module peut ainsi utiliser une **table traduite** (colonnes et modalités en néerlandais) et un script de démarrage Python propre à la langue (`demarrage_nl.py`).
 - **Ne traduisez pas la structure** : les marqueurs `::: usage`, `::: piege`, `::: note`, `::: etape`, `::: sas`, les modes de code (```` ```python erreur ````, `norun`, `setup`) et les métadonnées des exercices (`niveau:`, `theme:`, `groupe:`, `verif:`) restent tels quels. Les sous-titres des exercices peuvent être traduits (`## Opgave`, `## Hint`, `## Voorbereiding`, `## Startcode`, `## Oplossing`, `## Commentaar` ; en anglais `## Question`, `## Hint`, `## Preparation`, `## Starting code`, `## Solution`, `## Comment`).
 - **Les exercices gardent le même ordre** dans toutes les langues : la progression de l'étudiant est commune.
 - **Visite guidée** : `content/tour_nl.md`, `content/tour_en.md` (à défaut, `tour_fr.md`).
@@ -581,8 +584,8 @@ bases/communes_py/
 
 ```
 python tests/test_traductions.py                                    # bilan
-python tests/test_traductions.py --marquer nl bases/communes_py cours/03-calculer-compter.md
-python tests/test_traductions.py --marquer nl bases/communes_py --tout
+python tests/test_traductions.py --marquer nl modules/communes_py cours/03-calculer-compter.md
+python tests/test_traductions.py --marquer nl modules/communes_py --tout
 ```
 
 Après avoir mis à jour une traduction, `--marquer` enregistre que le fichier est à jour (dans `nl/sources.txt`). Le contenu Python traduit est exécuté par `tests/test_python.py` comme le français.

@@ -7,4 +7,6 @@
 .claude/
 
 # sorties des tests Python
-bases/*/fichiers/sortie/
+modules/*/fichiers/sortie/
+__pycache__/
+*.pyc

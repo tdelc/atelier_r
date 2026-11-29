@@ -2,16 +2,16 @@
 # État des traductions de l'atelier
 #
 #   python tests/test_traductions.py              rapport complet
-#   python tests/test_traductions.py --marquer nl bases/communes_py cours/05-par-groupe.md
+#   python tests/test_traductions.py --marquer nl modules/communes_py cours/05-par-groupe.md
 #        enregistre qu'un fichier traduit est à jour avec sa source française
 #        (après une traduction ou une relecture)
-#   python tests/test_traductions.py --marquer nl bases/communes_py --tout
-#        idem pour tous les fichiers traduits de la base
+#   python tests/test_traductions.py --marquer nl modules/communes_py --tout
+#        idem pour tous les fichiers traduits du module
 #
 # Ce qui est contrôlé :
 #  1. L'interface (i18n/interface.csv) : textes non traduits ; clés utilisées
 #     dans le code (tr("…"), T("…")) mais absentes du fichier.
-#  2. Le contenu de chaque base (bases/<base>/<langue>/) :
+#  2. Le contenu de chaque module (modules/<module>/<langue>/) :
 #     - les fichiers pas encore traduits (ils s'affichent en français) ;
 #     - la STRUCTURE : même nombre de cartes, mêmes blocs de code (et mêmes
 #       options : norun, setup, erreur), même nombre d'exercices, mêmes
@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(APP, "tests"))
 from test_python import sections, code_blocks, read, sous_sections  # noqa: E402
 
 LANGUES = ["nl", "en"]
-CONTENUS = ["base.txt", "dictionnaire.csv", "decouverte.md", "exercices.md"]
+CONTENUS = ["module.txt", "dictionnaire.csv", "decouverte.md", "exercices.md"]
 
 
 def empreinte(path):
@@ -54,14 +54,14 @@ def lire_sources(d):
 def ecrire_sources(d, sources):
     with open(os.path.join(d, "sources.txt"), "w", encoding="utf-8") as f:
         f.write("# Empreinte du fichier français au moment de la traduction (ne pas modifier :\n"
-                "# python tests/test_traductions.py --marquer <langue> <base> <fichier>)\n")
+                "# python tests/test_traductions.py --marquer <langue> <module> <fichier>)\n")
         for k in sorted(sources):
             f.write(f"{k}: {sources[k]}\n")
 
 
-def fichiers_source(base):
-    rel = [c for c in CONTENUS if os.path.exists(os.path.join(base, c))]
-    rel += [os.path.relpath(p, base) for p in sorted(glob.glob(os.path.join(base, "cours", "*.md")))]
+def fichiers_source(module):
+    rel = [c for c in CONTENUS if os.path.exists(os.path.join(module, c))]
+    rel += [os.path.relpath(p, module) for p in sorted(glob.glob(os.path.join(module, "cours", "*.md")))]
     return rel
 
 
@@ -83,9 +83,9 @@ def meta_exercice(lines):
     return m
 
 
-def comparer(base, lang, rel, erreurs):
-    fr, tr_ = os.path.join(base, rel), os.path.join(base, lang, rel)
-    nom = f"{os.path.basename(base)}/{lang}/{rel}"
+def comparer(module, lang, rel, erreurs):
+    fr, tr_ = os.path.join(module, rel), os.path.join(module, lang, rel)
+    nom = f"{os.path.basename(module)}/{lang}/{rel}"
     if rel.startswith("cours/"):
         a, b = structure_lecon(fr), structure_lecon(tr_)
         if len(a) != len(b):
@@ -129,7 +129,7 @@ def interface(erreurs, avertissements):
     for f in glob.glob(os.path.join(APP, "www", "**", "*.js"), recursive=True):
         utilisees |= set(re.findall(r'\bT\(\s*["\']([\w.]+)["\']\)', open(f, encoding="utf-8").read()))
         utilisees |= set(re.findall(r'status\("([\w.]+)"\)', open(f, encoding="utf-8").read()))
-    dyn = {"ex.niveau", "accueil.bases"}           # clés construites (ex.niveau1…)
+    dyn = {"ex.niveau", "accueil.modules"}           # clés construites (ex.niveau1…)
     absentes = sorted(c for c in utilisees if c not in cles and c not in dyn)
     for c in absentes:
         erreurs.append(f"interface : la clé « {c} » est utilisée dans le code mais absente de i18n/interface.csv")
@@ -139,13 +139,13 @@ def interface(erreurs, avertissements):
 def main():
     args = sys.argv[1:]
     if args and args[0] == "--marquer":
-        lang, base = args[1], os.path.join(APP, args[2]) if not os.path.isabs(args[2]) else args[2]
-        d = os.path.join(base, lang)
+        lang, module = args[1], os.path.join(APP, args[2]) if not os.path.isabs(args[2]) else args[2]
+        d = os.path.join(module, lang)
         sources = lire_sources(d)
-        rels = fichiers_source(base) if "--tout" in args else args[3:]
+        rels = fichiers_source(module) if "--tout" in args else args[3:]
         for rel in rels:
             if os.path.exists(os.path.join(d, rel)):
-                sources[rel] = empreinte(os.path.join(base, rel))
+                sources[rel] = empreinte(os.path.join(module, rel))
                 print("à jour :", rel)
         ecrire_sources(d, sources)
         return
@@ -153,30 +153,30 @@ def main():
     erreurs, avertissements = [], []
     n = interface(erreurs, avertissements)
     print(f"Interface : {n} textes")
-    for base in sorted(glob.glob(os.path.join(APP, "bases", "*"))):
-        if not os.path.exists(os.path.join(base, "base.txt")):
+    for module in sorted(glob.glob(os.path.join(APP, "modules", "*"))):
+        if not os.path.exists(os.path.join(module, "module.txt")):
             continue
         for lang in LANGUES:
-            d = os.path.join(base, lang)
+            d = os.path.join(module, lang)
             if not os.path.isdir(d):
                 continue
             sources = lire_sources(d)
-            rels = fichiers_source(base)
+            rels = fichiers_source(module)
             trad = [r for r in rels if os.path.exists(os.path.join(d, r))]
             non = [r for r in rels if r not in trad]
-            perimes = [r for r in trad if sources.get(r) != empreinte(os.path.join(base, r))]
+            perimes = [r for r in trad if sources.get(r) != empreinte(os.path.join(module, r))]
             for r in trad:
-                comparer(base, lang, r, erreurs)
+                comparer(module, lang, r, erreurs)
             orphelins = [os.path.relpath(p, d) for p in glob.glob(os.path.join(d, "cours", "*.md"))
-                         if not os.path.exists(os.path.join(base, os.path.relpath(p, d)))]
-            print(f"{os.path.basename(base)} ({lang}) : {len(trad)}/{len(rels)} fichiers traduits")
+                         if not os.path.exists(os.path.join(module, os.path.relpath(p, d)))]
+            print(f"{os.path.basename(module)} ({lang}) : {len(trad)}/{len(rels)} fichiers traduits")
             if non:
-                avertissements.append(f"{os.path.basename(base)} ({lang}) non traduits : {', '.join(non)}")
+                avertissements.append(f"{os.path.basename(module)} ({lang}) non traduits : {', '.join(non)}")
             if perimes:
-                avertissements.append(f"{os.path.basename(base)} ({lang}) à revoir (le français a changé "
+                avertissements.append(f"{os.path.basename(module)} ({lang}) à revoir (le français a changé "
                                       f"depuis la traduction) : {', '.join(perimes)}")
             for o in orphelins:
-                erreurs.append(f"{os.path.basename(base)} ({lang}) : {o} n'a pas de leçon française du même nom")
+                erreurs.append(f"{os.path.basename(module)} ({lang}) : {o} n'a pas de leçon française du même nom")
 
     for a in avertissements:
         print("⚠", a)

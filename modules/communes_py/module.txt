@@ -1,12 +1,11 @@
 # ============================================================================
-# Base « communes_py » : un cours de Python « par la table », pour passer de
-# SAS à Python sans être programmeur. On part tout de suite des tableaux
-# (pandas), comme le cours R part du tidyverse. Voir docs/GUIDE_CONTENUS.md.
+# Module « communes_py » : Python « par la table », pour passer de SAS à
+# Python sans être programmeur (clés : docs/GUIDE_CONTENUS.md, section A).
 # ============================================================================
 
 langage: python
 
-# Table affichée sur l'accueil et dans le dictionnaire
+# Table de l'accueil et du dictionnaire
 objet: communes
 fichier: fichiers/donnees/communes_2026.csv
 separateur: ;
@@ -21,8 +20,7 @@ ordre: 3
 nom_lignes: communes
 compter: provinces = province, arrondissements = arrondissement
 
-# Python : dossier copié dans le dossier de travail de l'étudiant, et code
-# exécuté en silence au début de chaque exercice ou leçon (tables préchargées)
+# Dossier copié dans le dossier de travail Python, et script de démarrage
 dossier_python: fichiers
 demarrage_python: demarrage.py
 

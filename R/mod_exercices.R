@@ -1,24 +1,21 @@
 # ============================================================================
 # mod_exercices.R — volet EXERCICES : questions graduées, vérification, corrigé
 #
-# Chaque exécution part d'un environnement neuf (base d'origine + éventuelle
-# préparation) : le résultat ne dépend que du code de l'exercice. Le bouton
-# « Vérifier » compare le résultat de la dernière ligne à celui de la
-# correction (voir compare.R). La progression est gardée dans le navigateur
-# de l'étudiant (localStorage) : rien n'est stocké sur le serveur.
+# Chaque exécution part d'un environnement neuf (données + préparation).
+# « Vérifier » compare la dernière valeur à celle de la correction (compare.R).
+# La progression reste dans le navigateur (localStorage).
 # ============================================================================
 
 EXERCICES <- new.env()
 SOLUTIONS_CACHE <- new.env()
 
-# Les exercices d'une base dans une langue (exercices.md traduit, sinon
-# français). Les identifiants (ex01, ex02…) suivent l'ordre du fichier : une
-# traduction garde le même ordre, et la progression vaut pour toutes les
-# langues.
-exercices_de <- function(base, lang = langue()) {
-  key <- paste(base, lang)
+# Exercices d'un module dans une langue (exercices.md traduit, sinon
+# français). Les identifiants suivent l'ordre du fichier : la progression vaut
+# pour toutes les langues.
+exercices_de <- function(module, lang = langue()) {
+  key <- paste(module, lang)
   if (is.null(EXERCICES[[key]])) {
-    f <- content_file(base, "exercices.md", lang)
+    f <- content_file(module, "exercices.md", lang)
     E <- if (file.exists(f$path)) read_exercises(f$path) else list()
     for (i in seq_along(E)) E[[i]]$traduit <- f$traduit
     EXERCICES[[key]] <- E
@@ -27,16 +24,15 @@ exercices_de <- function(base, lang = langue()) {
 }
 
 load_exercices <- function() {
-  for (b in names(BASES)) for (l in names(LANGUES)) exercices_de(b, l)
+  for (b in names(MODULES)) for (l in names(LANGUES)) exercices_de(b, l)
 }
 
-# Titre d'un niveau dans la liste des exercices
 niveau_titre <- function(n) tr(paste0("ex.niveau", n))
 
-solution_of <- function(base, ex, lang = langue()) {
-  key <- paste(lang, base, ex$id, sep = "/")
+solution_of <- function(module, ex, lang = langue()) {
+  key <- paste(lang, module, ex$id, sep = "/")
   if (is.null(SOLUTIONS_CACHE[[key]])) {
-    env <- sandbox_new_env(base_datasets(base))
+    env <- sandbox_new_env(module_datasets(module))
     if (nzchar(ex$preparation)) sandbox_run(ex$preparation, env)
     SOLUTIONS_CACHE[[key]] <- sandbox_run(ex$correction, env)
   }
@@ -86,18 +82,18 @@ mod_exercices_ui <- function(id) {
   )
 }
 
-mod_exercices_server <- function(id, base, main_session) {
+mod_exercices_server <- function(id, module, main_session) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
     rv <- reactiveValues(i = 1, run = NULL, feedback = NULL, show_hint = FALSE,
                          show_corr = FALSE, progress = list())
 
-    exs <- reactive(exercices_de(base()))
+    exs <- reactive(exercices_de(module()))
     ex <- reactive({
       req(length(exs()) > 0)
       i <- min(rv$i, length(exs())); exs()[[i]]
     })
-    pkey <- function(e = ex()) paste(base(), e$id, sep = "/")
+    pkey <- function(e = ex()) paste(module(), e$id, sep = "/")
 
     # --- progression (localStorage via atelier.js) ---
     observeEvent(main_session$input$progress_init, {
@@ -122,9 +118,9 @@ mod_exercices_server <- function(id, base, main_session) {
       rv$run <- NULL; rv$feedback <- NULL; rv$show_hint <- FALSE; rv$show_corr <- FALSE
       main_session$sendCustomMessage("py_clear", ns("pyres"))
     }
-    observeEvent(base(), {
-      shinyAce::updateAceEditor(session, "code", mode = base_lang(base()),
-                                tabSize = if (est_python(base())) 4 else 2)
+    observeEvent(module(), {
+      shinyAce::updateAceEditor(session, "code", mode = module_lang(module()),
+                                tabSize = if (est_python(module())) 4 else 2)
       main_session$sendCustomMessage("py_clear", ns("pyres"))
       rv$i <- 1
       if (length(exs())) reset_view()
@@ -138,20 +134,19 @@ mod_exercices_server <- function(id, base, main_session) {
     run_student <- function(code) {
       req(length(exs()) > 0)
       e <- ex()
-      env <- sandbox_new_env(base_datasets(base()))
+      env <- sandbox_new_env(module_datasets(module()))
       if (nzchar(e$preparation)) sandbox_run(e$preparation, env)
       sandbox_run(code %||% "", env)
     }
-    # Python : exécution dans le navigateur (www/python/atelier_py.js)
     py_run_student <- function(code) {
       e <- ex()
       main_session$sendCustomMessage("py_run", list(
-        base = base(), ns = "exercice", code = code %||% "", fresh = TRUE,
+        module = module(), ns = "exercice", code = code %||% "", fresh = TRUE,
         setup = e$preparation, target = ns("pyres")))
     }
     observeEvent(input$run, {
       rv$feedback <- NULL; set_status("tente")
-      if (est_python(base())) return(py_run_student(input$run$code))
+      if (est_python(module())) return(py_run_student(input$run$code))
       rv$run <- run_student(input$run$code)
     })
     observeEvent(input$py_fb, {
@@ -161,14 +156,14 @@ mod_exercices_server <- function(id, base, main_session) {
 
     observeEvent(input$check, {
       e <- ex()
-      if (est_python(base())) {
+      if (est_python(module())) {
         if (e$verif == "aucune") {
           py_run_student(input$check$code)
           rv$feedback <- list(status = "na", message = tr("ex.pas_de_verif"))
           return(set_status("tente"))
         }
         main_session$sendCustomMessage("py_check", list(
-          base = base(), key = pkey(), prep = e$preparation, correction = e$correction,
+          module = module(), key = pkey(), prep = e$preparation, correction = e$correction,
           code = input$check$code %||% "", target = ns("pyres"), reply = ns("py_fb")))
         return(invisible())
       }
@@ -178,7 +173,7 @@ mod_exercices_server <- function(id, base, main_session) {
       } else if (e$verif == "aucune") {
         rv$feedback <- list(status = "na", message = tr("ex.pas_de_verif"))
       } else {
-        rv$feedback <- compare_results(r$value, solution_of(base(), e)$value)
+        rv$feedback <- compare_results(r$value, solution_of(module(), e)$value)
       }
       set_status(if (identical(rv$feedback$status, "ok")) "reussi" else "tente")
     })
@@ -219,7 +214,7 @@ mod_exercices_server <- function(id, base, main_session) {
     output$enonce <- renderUI({
       if (!length(exs()))
         return(aucun_contenu(tr("ex.vide_titre"),
-                             tr("ex.vide_texte", fichier = base_path(base(), "exercices.md"))))
+                             tr("ex.vide_texte", fichier = module_path(module(), "exercices.md"))))
       e <- ex(); n <- length(exs())
       bslib::card(
         class = "enonce-card",
@@ -237,7 +232,7 @@ mod_exercices_server <- function(id, base, main_session) {
           if (nzchar(e$preparation))
             tags$details(class = "prep",
                          tags$summary(tr("ex.preparation")),
-                         code_block(e$preparation, copy = FALSE, lang = base_lang(base()))),
+                         code_block(e$preparation, copy = FALSE, lang = module_lang(module()))),
           div(class = "d-flex flex-wrap gap-2 mt-2",
               actionButton(ns("hint"), tagList(icon("lightbulb"),
                                                if (rv$show_hint) tr("ex.masquer_indice") else tr("ex.indice")),
@@ -275,17 +270,17 @@ mod_exercices_server <- function(id, base, main_session) {
     output$correction <- renderUI({
       if (!rv$show_corr) return(NULL)
       e <- ex()
-      if (est_python(base())) {
+      if (est_python(module())) {
         key <- paste("correction", pkey(), sep = "/")
         main_session$sendCustomMessage("py_chunks", list(
-          base = base(), key = key,
+          module = module(), key = key,
           chunks = list(list(code = e$preparation, mode = "setup"),
                         list(code = e$correction, mode = "run"))))
         corps <- div(class = "run-output",
                      code_block(e$correction, copy = TRUE, lang = "python"),
                      div(class = "py-out", `data-key` = key, `data-idx` = 1))
       } else {
-        corps <- div(class = "run-output", render_run(solution_of(base(), e), show_source = TRUE, copy = TRUE))
+        corps <- div(class = "run-output", render_run(solution_of(module(), e), show_source = TRUE, copy = TRUE))
       }
       bslib::card(
         class = "correction-card",

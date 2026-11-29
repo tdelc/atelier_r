@@ -1,5 +1,5 @@
 # ============================================================================
-# preparer_citoyens_py.py — fichiers de la base « citoyens_py » (cours Python
+# preparer_citoyens_py.py — fichiers du module « citoyens_py » (cours Python
 # « par la table », côté citoyens). À lancer depuis le dossier de
 # l'application, après preparer_communes_py.py :
 #   python data-raw/preparer_citoyens_py.py
@@ -12,7 +12,7 @@
 # réel : les communes (Statbel), la nomenclature NUTS et les fusions de
 # communes du 1er janvier 2025.
 #
-# Fichiers produits (bases/citoyens_py/fichiers/) :
+# Fichiers produits (modules/citoyens_py/fichiers/) :
 #   donnees/personnes_2025.parquet / .csv   une ligne par personne de
 #           l'échantillon (table préchargée « personnes »), avec sa pondération
 #   donnees/registre_national_2026.csv     extrait pseudonymisé du Registre
@@ -31,8 +31,8 @@ import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(2026)
-D = "bases/citoyens_py/fichiers/"
-communes = pd.read_parquet("bases/communes_py/fichiers/donnees/communes_2026.parquet")
+D = "modules/citoyens_py/fichiers/"
+communes = pd.read_parquet("modules/communes_py/fichiers/donnees/communes_2026.parquet")
 POP = communes.groupby("region")["total"].sum()          # vraies populations régionales
 
 # --- Ménages ---------------------------------------------------------------
@@ -233,7 +233,7 @@ with pd.ExcelWriter(D + "donnees/ris_2025_flandre.xlsx") as w:
     ris[ris["region"] == "Flandre"].drop(columns="region").to_excel(w, index=False)
 ris[ris["region"] == "Wallonie"].drop(columns="region").to_csv(D + "donnees/ris_2025_wallonie.txt", sep="\t", index=False)
 
-shutil.copyfile("bases/communes_py/fichiers/referentiels/nuts_lau_2027.txt", D + "referentiels/nuts_lau_2027.txt")
+shutil.copyfile("modules/communes_py/fichiers/referentiels/nuts_lau_2027.txt", D + "referentiels/nuts_lau_2027.txt")
 personnes.to_parquet(D + "donnees/personnes_2025.parquet", index=False)
 personnes.to_csv(D + "donnees/personnes_2025.csv", sep=";", index=False, encoding="utf-8")
 

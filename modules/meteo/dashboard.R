@@ -1,15 +1,7 @@
 # ============================================================================
-# dashboard.R — le tableau de bord de la base MÉTÉO
-#
-# Ce fichier est chargé au démarrage (voir load_dashboards() dans R/data.R),
-# dans un environnement propre à la base. Il doit définir :
-#   dashboard_ui(id)      l'interface
-#   dashboard_server(id)  la logique serveur
-# BASE désigne la description de la base : BASE$data = BDD_METEO.
-#
-# Le code de chaque graphique est écrit sous forme de texte (DASH_CODE) : il
-# est EXÉCUTÉ pour produire le graphique ET AFFICHÉ tel quel quand l'étudiant
-# clique sur « Voir le code ». Ce qu'il lit est donc exactement ce qui tourne.
+# dashboard.R — tableau de bord du module MÉTÉO (MODULE$data = BDD_METEO).
+# Le code de chaque graphique (DASH_CODE) est exécuté ET affiché par
+# « Voir le code ».
 #
 # Objets disponibles dans ce code : donnees (BDD_METEO filtrée sur les années
 # choisies), ville, ville2 (comparaison, "" si aucune), annee_coupure
@@ -140,7 +132,7 @@ plot_ly(stations, type = "scattergeo", mode = "markers+text",
 
 dashboard_ui <- function(id) {
   ns <- NS(id)
-  villes <- sort(unique(BASE$data$name))
+  villes <- sort(unique(MODULE$data$name))
   bslib::layout_sidebar(
     fillable = FALSE,
     sidebar = bslib::sidebar(
@@ -179,7 +171,7 @@ dashboard_server <- function(id) {
     carte_ok <- reactiveVal(FALSE)   # la carte doit être dessinée avant d'écouter ses clics
     data_annees <- reactive({
       req(input$annees)
-      BASE$data |>
+      MODULE$data |>
         dplyr::filter(lubridate::year(date) >= input$annees[1],
                       lubridate::year(date) <= input$annees[2])
     })
@@ -241,7 +233,7 @@ dashboard_server <- function(id) {
     })
     observeEvent(clic_carte(), {
       v <- clic_carte()$customdata
-      if (!is.null(v) && length(v) && v %in% BASE$data$name)
+      if (!is.null(v) && length(v) && v %in% MODULE$data$name)
         updateSelectInput(session, "ville", selected = v)
     }, ignoreNULL = TRUE)
   })

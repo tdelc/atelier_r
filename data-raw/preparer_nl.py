@@ -23,8 +23,8 @@ import sys
 import pandas as pd
 
 SRC_NL = sys.argv[1] if len(sys.argv) > 1 else "Bevolking_per_gemeente_2026.txt"
-BE = "bases/communes_be/fichiers/"
-PY = "bases/communes_py/fichiers/"
+BE = "modules/communes_be/fichiers/"
+PY = "modules/communes_py/fichiers/"
 
 # --- Le fichier Statbel néerlandais, tel que publié ---------------------------
 for d in (BE, PY):

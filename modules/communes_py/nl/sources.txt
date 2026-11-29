@@ -1,6 +1,5 @@
 # Empreinte du fichier français au moment de la traduction (ne pas modifier :
-# python tests/test_traductions.py --marquer <langue> <base> <fichier>)
-base.txt: 4db38cea6762
+# python tests/test_traductions.py --marquer <langue> <module> <fichier>)
 cours/01-mise-en-route.md: 7f7ebfd0f283
 cours/02-filtrer-selectionner.md: 51e4911cbcb9
 cours/03-calculer-compter.md: b26b31da96f1
@@ -20,3 +19,4 @@ cours/16-boucles-fonctions.md: 36328111e9ea
 decouverte.md: dc964a22ce08
 dictionnaire.csv: 3bb56b8e49d0
 exercices.md: 8569415ab63f
+module.txt: ff6135c1078a

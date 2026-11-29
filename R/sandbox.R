@@ -1,27 +1,12 @@
 # ============================================================================
-# sandbox.R — exécution sécurisée du code écrit par les étudiants
+# sandbox.R — exécution sécurisée du code R des étudiants
 #
-# Le code tapé dans les volets « Découverte » et « Exercices » est exécuté sur
-# le serveur. Pour qu'aucun étudiant ne puisse lire des fichiers, lancer une
-# commande système, voir le travail des autres ou bloquer l'application, on
-# empile quatre protections :
-#
-#  1. LISTE BLANCHE — le code est analysé AVANT d'être exécuté. Chaque appel de
-#     fonction doit figurer dans la liste des fonctions autorisées (verbes du
-#     tidyverse, fonctions de calcul, ggplot2…). Tout le reste est refusé :
-#     system(), file(), readRDS(), eval(), get(), library(), `::`, `<<-`…
-#  2. ENVIRONNEMENT ISOLÉ — le code tourne dans un environnement dont le parent
-#     est vide (emptyenv) : il ne « voit » que les fonctions autorisées et les
-#     bases de données. Même une fonction oubliée par la liste blanche serait
-#     introuvable.
-#  3. GARDE-FOUS DE TAILLE ET DE TEMPS — longueur du code, nombre de
-#     commandes, grands nombres, temps de calcul (15 s), taille de l'affichage.
-#  4. ÉCHAPPEMENT HTML — tout ce qui est affiché est échappé (pas d'injection
-#     de HTML ou de JavaScript dans la page).
-#
-# Pour autoriser une nouvelle fonction : l'ajouter dans SANDBOX_ALLOWED.
-# Recommandation de déploiement : faire tourner le serveur Shiny sous un
-# utilisateur sans droits et avec une limite de mémoire (voir README).
+# 1. liste blanche, vérifiée avant l'exécution (SANDBOX_ALLOWED) ;
+# 2. environnement dont le parent est vide : seules les fonctions autorisées
+#    et les données sont visibles ;
+# 3. limites de taille et de temps (SANDBOX_LIMITS) ;
+# 4. affichage échappé (render.R).
+# Détails et déploiement : README, section « Sécurité du code exécuté ».
 # ============================================================================
 
 SANDBOX_LIMITS <- list(
@@ -38,9 +23,8 @@ SANDBOX_LIMITS <- list(
   max_html_chars  = 400000  # taille du HTML d'un résultat du Viewer
 )
 
-# --- 1. Les fonctions autorisées ---------------------------------------------
-# L'ordre des paquets compte : `filter` et `lag` doivent venir de dplyr et non
-# de stats.
+# --- 1. Fonctions autorisées -----------------------------------------------------
+# Le premier paquet l'emporte : `filter` et `lag` viennent de dplyr, pas de stats.
 
 SANDBOX_ALLOWED <- list(
   dplyr = c(
@@ -96,8 +80,7 @@ SANDBOX_ALLOWED <- list(
   utils    = c("head", "tail", "str"),
   graphics = c("hist", "barplot", "boxplot", "plot", "pie", "abline", "lines",
                "points", "legend", "title", "text", "par"),
-  # tableaux de rapport, affichés dans le Viewer (voir viewer.R). Pas de
-  # gtsave() (écrit un fichier), ni html(), web_image(), local_image().
+  # affichés dans le Viewer ; ni gtsave() (fichier), ni html(), web_image(), local_image()
   gt       = c("gt", "tab_header", "tab_spanner", "tab_footnote",
                "tab_source_note", "tab_stubhead", "tab_row_group",
                "tab_options", "tab_style", "cols_label", "cols_align",
@@ -113,7 +96,7 @@ SANDBOX_ALLOWED <- list(
   eurostat = c("search_eurostat", "label_eurostat", "get_eurostat")
 )
 
-# ggplot2 : on prend les fonctions exportées qui suivent ces motifs…
+# ggplot2 : les fonctions exportées qui suivent ces motifs…
 SANDBOX_GGPLOT_PATTERN <- paste0(
   "^(ggplot|aes|after_stat|after_scale|vars|labs|xlab|ylab|ggtitle|lims|",
   "xlim|ylim|annotate|margin|guides|geom_[a-z0-9_]+|stat_[a-z0-9_]+|",
@@ -124,9 +107,7 @@ SANDBOX_GGPLOT_PATTERN <- paste0(
 SANDBOX_GGPLOT_EXCLUDE <- c("ggsave", "theme_set", "theme_update",
                             "theme_replace", "theme_get")
 
-# Jointures : versions protégées. La base de droite est limitée en taille et
-# doit avoir une seule ligne par clé (relationship = "many-to-one"), ce qui
-# empêche d'exploser la mémoire en joignant une grande base à elle-même.
+# Jointures protégées : table de droite limitée en taille, une ligne par clé
 sandbox_join <- function(fun, mutating = TRUE) {
   force(fun)
   function(x, y, ...) {
@@ -147,9 +128,8 @@ SANDBOX_WRAPPERS <- list(
   anti_join  = sandbox_join(dplyr::anti_join, mutating = FALSE)
 )
 
-# Fonctions présentes dans l'environnement isolé pour le fonctionnement
-# interne de R (ex. t.test() reconstruit un appel à stats::model.frame), mais
-# que l'étudiant ne peut pas appeler lui-même.
+# Présentes pour le fonctionnement interne de R (t.test() appelle
+# stats::model.frame), mais refusées dans le code de l'étudiant
 SANDBOX_INTERNAL <- c("::")
 
 # Valeurs disponibles (pas des fonctions)
@@ -157,13 +137,11 @@ SANDBOX_VALUES <- list(T = TRUE, F = FALSE, pi = pi, LETTERS = LETTERS,
                        letters = letters, month.name = month.name,
                        month.abb = month.abb)
 
-# Textes refusés quand ils désignent une fonction R non autorisée : certaines
-# fonctions acceptent un nom de fonction sous forme de texte
-# (ex. stat_summary(fun = "…")).
+# Un texte qui nomme une fonction non autorisée est refusé
+# (stat_summary(fun = "system") appellerait la fonction)
 SANDBOX_STRING_NAMESPACES <- c("base", "utils", "stats", "methods", "tools",
                                "parallel", "grDevices")
-# … sauf ces mots, qui sont des valeurs courantes d'arguments (position =
-# "stack", method = "lm", colour = "gray"…)
+# … sauf ces valeurs courantes d'arguments (position = "stack", method = "lm"…)
 SANDBOX_BENIGN_STRINGS <- c(
   "identity", "date", "t", "c", "stack", "jitter", "density", "smooth", "lm",
   "loess", "glm", "mode", "rank", "order", "sort", "rev", "scale", "split",
@@ -180,8 +158,7 @@ SANDBOX_BENIGN_STRINGS <- c(
   "polygon", "segments", "arrows", "rect", "symbols", "grid", "axis",
   "barplot", "boxplot", "hist", "pie", "cm"
 )
-# … mais ceux-là sont TOUJOURS refusés (même s'ils sont dans la liste
-# ci-dessus ou n'existent pas dans les espaces de noms analysés)
+# … et ceux-là sont toujours refusés
 SANDBOX_FORBIDDEN_STRINGS <- c(
   "system", "system2", "shell", "shell.exec", "eval", "evalq", "parse",
   "deparse", "get", "get0", "mget", "assign", "source", "sys.source",
@@ -201,24 +178,25 @@ SANDBOX_FORBIDDEN_STRINGS <- c(
   "makeActiveBinding", "ggsave", "theme_set", "theme_update"
 )
 
-# --- Construction de l'environnement isolé (une fois, partagé, verrouillé) ----
+# --- Environnement des fonctions (construit une fois, verrouillé) ------------------
+
+sandbox_ggplot_names <- function() {
+  gg <- getNamespaceExports("ggplot2")
+  setdiff(gg[grepl(SANDBOX_GGPLOT_PATTERN, gg)], SANDBOX_GGPLOT_EXCLUDE)
+}
 
 sandbox_function_names <- function() {
-  gg <- getNamespaceExports("ggplot2")
-  gg <- setdiff(gg[grepl(SANDBOX_GGPLOT_PATTERN, gg)], SANDBOX_GGPLOT_EXCLUDE)
-  sort(unique(c(unlist(SANDBOX_ALLOWED, use.names = FALSE), gg,
+  sort(unique(c(unlist(SANDBOX_ALLOWED, use.names = FALSE), sandbox_ggplot_names(),
                 names(SANDBOX_WRAPPERS))))
 }
 
 sandbox_build_funs_env <- function() {
   env <- new.env(parent = emptyenv())
-  gg <- getNamespaceExports("ggplot2")
-  gg <- setdiff(gg[grepl(SANDBOX_GGPLOT_PATTERN, gg)], SANDBOX_GGPLOT_EXCLUDE)
-  lst <- c(SANDBOX_ALLOWED, list(ggplot2 = gg))
+  lst <- c(SANDBOX_ALLOWED, list(ggplot2 = sandbox_ggplot_names()))
 
   for (pkg in names(lst)) {
     for (fn in lst[[pkg]]) {
-      if (exists(fn, envir = env, inherits = FALSE)) next   # 1er paquet gagne
+      if (exists(fn, envir = env, inherits = FALSE)) next
       obj <- tryCatch(getExportedValue(pkg, fn), error = function(e) NULL)
       if (is.null(obj) && pkg == "base") obj <- get0(fn, envir = baseenv())
       if (is.null(obj)) {
@@ -236,7 +214,7 @@ sandbox_build_funs_env <- function() {
   env
 }
 
-# Noms de fonctions R dont un texte est suspect (calculé une fois)
+# Noms de fonctions dont l'apparition dans un texte est refusée
 sandbox_suspicious_strings <- function(allowed) {
   nms <- unlist(lapply(SANDBOX_STRING_NAMESPACES, function(ns) {
     e <- asNamespace(ns)
@@ -257,9 +235,8 @@ sandbox_init <- function() {
 
 # --- 2. Analyse du code avant exécution ---------------------------------------
 
-# Fonctions créées par l'étudiant : `nom <- function(...)` dans le code, ou
-# fonctions déjà créées dans son environnement de travail. Elles peuvent être
-# appelées ; leur corps est lui-même contrôlé par la liste blanche.
+# Fonctions créées par l'étudiant (dans le code ou déjà dans son
+# environnement) : autorisées, leur corps étant lui-même contrôlé
 sandbox_user_functions <- function(exprs, env = NULL) {
   found <- character()
   look <- function(e) {
@@ -281,9 +258,8 @@ sandbox_user_functions <- function(exprs, env = NULL) {
   unique(found)
 }
 
-# Récursion (une fonction qui s'appelle elle-même, directement ou via une
-# autre) : refusée, car une récursion infinie fait planter l'affichage des
-# erreurs. Renvoie le nom d'une fonction récursive, ou NULL.
+# Nom d'une fonction récursive (directement ou non), ou NULL : une récursion
+# infinie ferait planter l'affichage des erreurs
 sandbox_recursive <- function(exprs, env = NULL) {
   bodies <- list()
   grab <- function(e) {
@@ -315,7 +291,7 @@ sandbox_recursive <- function(exprs, env = NULL) {
   NULL
 }
 
-# Renvoie un vecteur de messages d'erreur (vide = code accepté)
+# Messages de refus (vide : code accepté)
 sandbox_check <- function(code, env = NULL) {
   lim <- SANDBOX_LIMITS
   if (!is.character(code) || length(code) != 1) return("Code invalide.")
@@ -350,8 +326,8 @@ sandbox_check <- function(code, env = NULL) {
         } else if (fn %in% c("library", "require", "install.packages")) {
           add(sprintf("%s() n'est pas nécessaire ici : tous les paquets du cours (tidyverse, ggplot2) sont déjà chargés.", fn))
         } else if (fn %in% c("setwd", "read_csv", "read_csv2", "read.csv", "read_delim")) {
-          add(sprintf("%s() n'est pas utilisable dans l'atelier : les bases (%s) sont déjà chargées.", fn,
-                      if (exists("BASES") && length(BASES)) paste(bases_objets(), collapse = ", ") else "BDD_…"))
+          add(sprintf("%s() n'est pas utilisable dans l'atelier : les données (%s) sont déjà chargées.", fn,
+                      if (exists("MODULES") && length(MODULES)) paste(modules_objets(), collapse = ", ") else "BDD_…"))
         } else if (fn %in% c("while", "repeat")) {
           add(sprintf("La boucle %s n'est pas autorisée dans l'atelier : utilisez une boucle for, dont le nombre de tours est connu.", fn))
         } else if (!fn %in% allowed) {
@@ -415,7 +391,7 @@ sandbox_syntax_message <- function(err) {
 
 # --- 3. Exécution ---------------------------------------------------------------
 
-# Nouvel environnement de travail : contient les bases demandées
+# Nouvel environnement de travail, avec les données demandées
 sandbox_new_env <- function(datasets = list()) {
   env <- new.env(parent = SANDBOX$funs_env)
   for (nm in names(datasets)) assign(nm, datasets[[nm]], envir = env)
@@ -458,17 +434,13 @@ clip_text <- function(x, max_lines, max_chars) {
   list(text = out, cut = cut)
 }
 
-# Exécute du code dans `env`. Renvoie une liste :
-#   ok       : TRUE si aucune erreur
-#   blocked  : messages de la liste blanche (le code n'a pas été exécuté)
-#   items    : éléments à afficher, dans l'ordre (source / output / plot /
-#              message / warning / error)
-#   value    : valeur de la dernière commande exécutée sans erreur
-#   seconds  : durée
+# Exécute du code dans `env` : list(ok, blocked (refus, rien n'est exécuté),
+# items (source, output, plot, html, message, warning, error), value (dernière
+# valeur), seconds)
 sandbox_run <- function(code, env, check = TRUE, plot_width = 7,
                         plot_height = 4.2) {
   code <- gsub("\r\n?", "\n", code)
-  # guillemets et apostrophes typographiques collés depuis un traitement de texte
+  # guillemets typographiques collés depuis un traitement de texte
   code <- chartr("“”‘’", "\"\"''", code)
 
   if (check) {
@@ -488,8 +460,7 @@ sandbox_run <- function(code, env, check = TRUE, plot_width = 7,
     value = function(x, visible) {
       last$value <- x
       if (!visible) return(invisible(NULL))
-      # objets affichés dans le Viewer (tableau gt…) : leur HTML prend place
-      # parmi les sorties, à la position de la commande
+      # objet du Viewer (tableau gt) : son HTML prend place parmi les sorties
       html <- viewer_html(x)
       if (!is.null(html)) return(structure(list(html = html), class = "atelier_html"))
       print(x)

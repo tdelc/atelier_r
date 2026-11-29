@@ -4,9 +4,7 @@
 
 esc <- function(x) htmltools::htmlEscape(x)
 
-# --- Coloration syntaxique ------------------------------------------------------
-# On s'appuie sur l'analyseur de R lui-même (getParseData) : chaque morceau du
-# code reçoit une classe CSS selon son rôle (fonction, texte, nombre…).
+# --- Coloration syntaxique R (getParseData) -------------------------------------
 
 TOKEN_CLASS <- c(
   SYMBOL_FUNCTION_CALL = "tk-fn", STR_CONST = "tk-str", NUM_CONST = "tk-num",
@@ -51,8 +49,7 @@ highlight_r <- function(code) {
   paste(out, collapse = "")
 }
 
-# Coloration du code Python, par expressions régulières : commentaires,
-# textes, nombres, mots-clés et appels de fonction
+# Coloration Python, par expressions régulières
 PY_KEYWORDS <- c("and", "as", "assert", "async", "await", "break", "class", "continue",
                  "def", "del", "elif", "else", "except", "finally", "for", "from",
                  "global", "if", "import", "in", "is", "lambda", "nonlocal", "not",
@@ -105,9 +102,7 @@ code_block <- function(code, copy = TRUE, lang = "r") {
   )
 }
 
-# --- Résultats d'exécution -------------------------------------------------------
-# show_source = TRUE : on intercale les commandes et leurs résultats, comme dans
-# un document R Markdown (et comme dans le syllabus).
+# --- Résultats d'exécution : commandes et sorties intercalées --------------------
 
 render_run <- function(run, show_source = TRUE, copy = FALSE) {
   if (length(run$blocked)) {
@@ -152,17 +147,9 @@ prefix_lines <- function(x) {
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
-# --- Markdown avec encadrés -------------------------------------------------------
-# Les encadrés reprennent ceux du mémo :
-#   ::: usage   (À quoi ça sert ?)     ::: piege  (attention)
-#   ::: note    (lecture / conseil)    ::: etape  (démarche)
-
-#
-# Pour les diapositives (voir slide_frames() dans mod_cours.R) :
-#   ::: incremental   les éléments de la liste apparaissent un à un
-#   ::: colonnes      deux colonnes (ou plus), séparées par une ligne |||
-#   ::: centre        une phrase-clé, en grand, au centre
-#   ::: notes         notes de l'orateur, masquées (touche N ou bouton Notes)
+# --- Markdown avec encadrés « ::: nom … ::: » ------------------------------------
+# usage, piege, note, etape, et pour les diapositives : incremental, centre,
+# notes, colonnes (colonnes séparées par une ligne « ||| »).
 
 md_box <- function(box, box_buf, render) {
   if (identical(box, "colonnes")) {
@@ -171,7 +158,8 @@ md_box <- function(box, box_buf, render) {
     cols <- lapply(split(box_buf[!sep], grp[!sep]), function(x) sprintf('<div class="col-diapo">%s</div>', render(x)))
     return(sprintf('<div class="colonnes">%s</div>', paste(cols, collapse = "")))
   }
-  sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf))
+  titre <- if (identical(box, "notes")) sprintf('<div class="notes-titre">%s</div>', esc(tr("diapo.notes_titre"))) else ""
+  sprintf('<div class="callout callout-%s">%s%s</div>', box, titre, render(box_buf))
 }
 
 md_to_html <- function(text) {

@@ -1,34 +1,19 @@
 # ============================================================================
-# data.R — les bases de données de l'atelier
+# data.R — les modules de l'atelier
 #
-# Une base = un dossier dans bases/ :
-#
-#   bases/<id>/
-#     base.txt          description de la base (obligatoire, « clé: valeur »)
-#     <fichier>         les données (.rds, .csv ; nom donné dans base.txt)
-#     dictionnaire.csv  dictionnaire des variables (facultatif)
-#     cours/*.md        les leçons (facultatif)
-#     decouverte.md     les pistes de découverte (facultatif)
-#     exercices.md      les exercices (facultatif)
-#     dashboard.R       le tableau de bord (facultatif)
-#
-# Pour ajouter une base, il suffit de créer un nouveau dossier : aucune ligne
-# de code de l'application n'est à modifier. Les clés de base.txt sont
-# décrites dans docs/GUIDE_CONTENUS.md (section « Ajouter une base »).
+# Un module = un dossier de modules/, décrit par son module.txt (clés :
+# docs/GUIDE_CONTENUS.md, section A). Traductions : modules/<id>/<langue>/.
 # ============================================================================
 
-BASES_DIR <- "bases"
-BASES <- list()
+MODULES_DIR <- "modules"
+MODULES <- list()
 
-# Lit un fichier « clé: valeur » (lignes # = commentaires)
-read_base_txt <- function(path) {
-  lines <- read_utf8(path)
-  lines <- lines[nzchar(trimws(lines)) & !grepl("^\\s*#", lines)]
+# Fichier « clé: valeur » (lignes # ignorées)
+read_kv <- function(path) {
   meta <- list()
-  for (l in lines) {
+  for (l in read_utf8(path)) {
     if (!grepl("^\\s*[A-Za-z_][A-Za-z0-9_]*\\s*:", l)) next
-    k <- trimws(sub(":.*$", "", l))
-    meta[[k]] <- trimws(sub("^[^:]*:", "", l))
+    meta[[trimws(sub(":.*$", "", l))]] <- trimws(sub("^[^:]*:", "", l))
   }
   meta
 }
@@ -43,32 +28,23 @@ parse_named_list <- function(x) {
   stats::setNames(val, nm)
 }
 
-# Lit un fichier de données selon son extension
+# .rds ou .csv (séparateur deviné sur la première ligne s'il n'est pas donné)
 read_data_file <- function(path, separateur = NULL) {
   ext <- tolower(tools::file_ext(path))
   if (ext == "rds") return(readRDS(path))
-  if (ext %in% c("csv", "txt")) {
-    sep <- separateur %||% ""
-    if (!nzchar(sep)) {
-      first <- readLines(path, n = 1, warn = FALSE, encoding = "UTF-8")
-      sep <- if (lengths(regmatches(first, gregexpr(";", first))) >
-                 lengths(regmatches(first, gregexpr(",", first)))) ";" else ","
-    }
-    if (requireNamespace("readr", quietly = TRUE)) {
-      if (sep == ";") return(suppressMessages(readr::read_csv2(path, show_col_types = FALSE, progress = FALSE)))
-      return(readr::read_csv(path, show_col_types = FALSE, progress = FALSE,
-                             name_repair = "unique_quiet"))
-    }
-    return(dplyr::as_tibble(utils::read.csv(path, sep = sep, dec = if (sep == ";") "," else ".",
-                                            encoding = "UTF-8", fileEncoding = "UTF-8",
-                                            stringsAsFactors = FALSE)))
+  if (!ext %in% c("csv", "txt")) stop("Format de données non reconnu : ", path, " (attendu : .rds ou .csv)")
+  sep <- separateur %||% ""
+  if (!nzchar(sep)) {
+    first <- readLines(path, n = 1, warn = FALSE, encoding = "UTF-8")
+    compte <- function(ch) lengths(regmatches(first, gregexpr(ch, first, fixed = TRUE)))
+    sep <- if (compte(";") > compte(",")) ";" else ","
   }
-  stop("Format de données non reconnu : ", path, " (attendu : .rds ou .csv)")
+  if (sep == ";") return(suppressMessages(readr::read_csv2(path, show_col_types = FALSE, progress = FALSE)))
+  readr::read_csv(path, show_col_types = FALSE, progress = FALSE, name_repair = "unique_quiet")
 }
 
-# Cherche un fichier dans le dossier de la base, puis dans data/ (tables
-# partagées entre plusieurs bases), puis depuis la racine de l'application
-find_base_file <- function(dir, name, app_dir = ".") {
+# Dans le dossier du module, puis dans data/, puis à la racine
+find_module_file <- function(dir, name, app_dir = ".") {
   cands <- c(file.path(dir, name), file.path(app_dir, "data", name), file.path(app_dir, name))
   if (!nzchar(tools::file_ext(name)))
     cands <- c(paste0(cands, ".rds"), paste0(cands, ".csv"), cands)
@@ -77,72 +53,60 @@ find_base_file <- function(dir, name, app_dir = ".") {
   hit[1]
 }
 
-# Description d'une base (sans les données)
-read_base_info <- function(dir, app_dir = ".") {
+read_module_info <- function(dir, app_dir = ".") {
   id <- basename(dir)
-  m <- read_base_txt(file.path(dir, "base.txt"))
+  m <- read_kv(file.path(dir, "module.txt"))
   objet <- m$objet %||% paste0("BDD_", toupper(gsub("[^A-Za-z0-9]", "_", id)))
-  fichier <- m$fichier %||% objet
-  extras <- parse_named_list(m$extras)
   list(
-    id        = id,
-    dir       = dir,
-    objet     = objet,
-    fichier   = find_base_file(dir, fichier, app_dir),
-    separateur = m$separateur,
-    libelle   = m$libelle %||% id,
-    titre     = m$titre %||% m$libelle %||% id,
-    source    = m$source %||% "",
-    ligne     = m$ligne %||% "une observation",
-    icone     = m$icone %||% "database",
-    ordre     = suppressWarnings(as.numeric(m$ordre %||% NA)),
+    id          = id,
+    dir         = dir,
+    objet       = objet,
+    fichier     = find_module_file(dir, m$fichier %||% objet, app_dir),
+    separateur  = m$separateur,
+    libelle     = m$libelle %||% id,
+    titre       = m$titre %||% m$libelle %||% id,
+    source      = m$source %||% "",
+    ligne       = m$ligne %||% "une observation",
+    icone       = m$icone %||% "database",
+    ordre       = suppressWarnings(as.numeric(m$ordre %||% NA)),
     description = m$description %||% "",
-    nom_lignes = m$nom_lignes %||% "lignes",
-    compter   = parse_named_list(m$compter),
-    extras    = vapply(extras, function(f) find_base_file(dir, f, app_dir), ""),
-    code_libre = gsub("\\n", "\n", m$code_libre %||% paste0(objet, " |>\n  glimpse()"), fixed = TRUE),
+    nom_lignes  = m$nom_lignes %||% "lignes",
+    compter     = parse_named_list(m$compter),
+    extras      = vapply(parse_named_list(m$extras), function(f) find_module_file(dir, f, app_dir), ""),
+    code_libre  = gsub("\\n", "\n", m$code_libre %||% paste0(objet, " |>\n  glimpse()"), fixed = TRUE),
     dashboard_titre = m$dashboard_titre %||% m$titre %||% id,
-    langage   = tolower(m$langage %||% "r"),
+    langage     = tolower(m$langage %||% "r"),
     dossier_python = m$dossier_python %||% "fichiers",
-    meta      = m,
-    dash_env  = NULL       # rempli par load_dashboards()
+    meta        = m,
+    dash_env    = NULL
   )
 }
 
-# Liste les dossiers de bases (ceux qui contiennent un base.txt), triés par
-# la clé « ordre » puis par nom
-#
-# Une base peut être désactivée sans être supprimée : « actif: non » dans son
-# base.txt. Ses fichiers restent en place (la structure des dossiers est la
-# même d'une branche à l'autre), mais elle n'est ni chargée ni proposée.
-# Pour tout charger malgré tout (tests du moteur R) :
-#   options(atelier.toutes_bases = TRUE)
-base_active <- function(dir) {
-  a <- tolower(trimws(read_base_txt(file.path(dir, "base.txt"))$actif %||% "oui"))
+# « actif: non » : le module reste sur le disque mais n'est pas chargé
+module_actif <- function(dir) {
+  a <- tolower(trimws(read_kv(file.path(dir, "module.txt"))$actif %||% "oui"))
   !a %in% c("non", "no", "false", "faux", "0", "nee")
 }
 
-list_bases <- function(app_dir = ".", inactives = getOption("atelier.toutes_bases", FALSE)) {
-  root <- file.path(app_dir, BASES_DIR)
-  dirs <- list.dirs(root, recursive = FALSE, full.names = TRUE)
-  dirs <- dirs[file.exists(file.path(dirs, "base.txt"))]
-  if (!isTRUE(inactives)) dirs <- dirs[vapply(dirs, base_active, TRUE)]
+# options(atelier.tous_modules = TRUE) charge aussi les modules inactifs (tests)
+list_modules <- function(app_dir = ".", inactifs = getOption("atelier.tous_modules", FALSE)) {
+  dirs <- list.dirs(file.path(app_dir, MODULES_DIR), recursive = FALSE, full.names = TRUE)
+  dirs <- dirs[file.exists(file.path(dirs, "module.txt"))]
+  if (!isTRUE(inactifs)) dirs <- dirs[vapply(dirs, module_actif, TRUE)]
   dirs
 }
 
-# Chargées une seule fois au démarrage, partagées (en lecture) par toutes les
-# sessions : chaque session travaille sur sa propre copie logique (R ne
-# duplique réellement que les colonnes modifiées).
-load_bases <- function(app_dir = ".") {
-  infos <- lapply(list_bases(app_dir), read_base_info, app_dir = app_dir)
-  if (!length(infos)) stop("Aucune base trouvée dans ", file.path(app_dir, BASES_DIR),
-                           " (chaque base est un dossier contenant un fichier base.txt).")
+# Chargés une fois au démarrage, partagés en lecture par toutes les sessions
+load_modules <- function(app_dir = ".") {
+  infos <- lapply(list_modules(app_dir), read_module_info, app_dir = app_dir)
+  if (!length(infos)) stop("Aucun module dans ", file.path(app_dir, MODULES_DIR),
+                           " (un module est un dossier contenant un fichier module.txt).")
   ord <- order(vapply(infos, function(b) if (is.na(b$ordre)) Inf else b$ordre, 0),
                vapply(infos, `[[`, "", "id"))
   infos <- infos[ord]
   names(infos) <- vapply(infos, `[[`, "", "id")
   dup <- duplicated(vapply(infos, `[[`, "", "objet"))
-  if (any(dup)) stop("Deux bases utilisent le même nom d'objet : ",
+  if (any(dup)) stop("Deux modules utilisent le même nom d'objet : ",
                      paste(vapply(infos[dup], `[[`, "", "objet"), collapse = ", "))
   for (b in names(infos)) {
     B <- infos[[b]]
@@ -150,37 +114,30 @@ load_bases <- function(app_dir = ".") {
     B$extras_data <- lapply(B$extras, read_data_file)
     dico <- file.path(B$dir, "dictionnaire.csv")
     B$dico <- if (file.exists(dico)) read_dictionary(dico) else auto_dictionary(B$data)
-    B$langs <- read_base_langs(B, app_dir)
+    B$langs <- read_module_langs(B, app_dir)
     infos[[b]] <- B
   }
-  BASES <<- infos
-  invisible(BASES)
+  MODULES <<- infos
+  invisible(MODULES)
 }
 
-# --- Les autres langues d'une base -------------------------------------------
-# bases/<base>/<langue>/ (nl/, en/…) reprend la structure de la base :
-#   base.txt          seulement les clés à traduire (titre, libelle,
-#                     description, ligne, source, nom_lignes, code_libre…) ;
-#                     il peut aussi désigner d'autres données (objet,
-#                     fichier, compter, demarrage_python)
-#   dictionnaire.csv, cours/*.md, decouverte.md, exercices.md
-# Tout ce qui manque reste en français.
-
+# --- Langues ------------------------------------------------------------------
+# Seules ces clés sont lues dans modules/<id>/<langue>/module.txt ; tout
+# fichier absent de modules/<id>/<langue>/ reste en français.
 CLES_TRADUISIBLES <- c("objet", "libelle", "titre", "source", "ligne", "description",
                        "nom_lignes", "compter", "code_libre", "dashboard_titre",
                        "demarrage_python", "fichier", "separateur")
 
-read_base_langs <- function(B, app_dir = ".") {
+read_module_langs <- function(B, app_dir = ".") {
   out <- list()
   for (l in setdiff(names(LANGUES), LANGUE_SOURCE)) {
     d <- file.path(B$dir, l)
     if (!dir.exists(d)) next
-    f <- file.path(d, "base.txt")
-    m <- if (file.exists(f)) read_base_txt(f) else list()
+    f <- file.path(d, "module.txt")
+    m <- if (file.exists(f)) read_kv(f) else list()
     L <- list(meta = m)
-    if (!is.null(m$fichier)) {
-      L$data <- read_data_file(find_base_file(B$dir, m$fichier, app_dir), m$separateur)
-    }
+    if (!is.null(m$fichier))
+      L$data <- read_data_file(find_module_file(B$dir, m$fichier, app_dir), m$separateur)
     dico <- file.path(d, "dictionnaire.csv")
     if (file.exists(dico)) L$dico <- read_dictionary(dico)
     else if (!is.null(L$data)) L$dico <- auto_dictionary(L$data)
@@ -189,10 +146,9 @@ read_base_langs <- function(B, app_dir = ".") {
   out
 }
 
-# La description d'une base dans une langue : les champs traduits remplacent
-# les champs français ; B$traduit dit si la langue existe pour cette base
-info <- function(base, lang = langue()) {
-  B <- BASES[[base]]
+# Description d'un module dans une langue ; $traduit : la langue existe pour ce module
+info <- function(module, lang = langue()) {
+  B <- MODULES[[module]]
   L <- B$langs[[lang]]
   B$traduit <- identical(lang, LANGUE_SOURCE) || !is.null(L)
   if (is.null(L)) return(B)
@@ -209,17 +165,15 @@ info <- function(base, lang = langue()) {
   B
 }
 
-# Un fichier de contenu dans la langue demandée, ou en français s'il n'est
-# pas traduit : list(path, traduit)
-content_file <- function(base, rel, lang = langue()) {
+# Fichier de contenu traduit, sinon français : list(path, traduit)
+content_file <- function(module, rel, lang = langue()) {
   if (!identical(lang, LANGUE_SOURCE)) {
-    p <- file.path(BASES[[base]]$dir, lang, rel)
+    p <- file.path(MODULES[[module]]$dir, lang, rel)
     if (file.exists(p)) return(list(path = p, traduit = TRUE))
   }
-  list(path = file.path(BASES[[base]]$dir, rel), traduit = identical(lang, LANGUE_SOURCE))
+  list(path = file.path(MODULES[[module]]$dir, rel), traduit = identical(lang, LANGUE_SOURCE))
 }
 
-# Dictionnaire minimal quand la base n'en a pas
 auto_dictionary <- function(d) {
   type <- vapply(d, function(x) {
     if (inherits(x, "Date")) "Date"
@@ -231,94 +185,73 @@ auto_dictionary <- function(d) {
              modalites = "", stringsAsFactors = FALSE, check.names = FALSE)
 }
 
-# Chemin d'un fichier de contenu d'une base
-base_path <- function(base, ...) file.path(BASES[[base]]$dir, ...)
+module_path <- function(module, ...) file.path(MODULES[[module]]$dir, ...)
 
-# Liste nommée « nom de l'objet R » = données, pour le bac à sable
-base_datasets <- function(base) {
-  c(stats::setNames(list(BASES[[base]]$data), BASES[[base]]$objet),
-    BASES[[base]]$extras_data)
+# Objets R d'un module (nom = données), pour le bac à sable
+module_datasets <- function(module) {
+  c(stats::setNames(list(MODULES[[module]]$data), MODULES[[module]]$objet),
+    MODULES[[module]]$extras_data)
 }
 
-# Noms des objets de toutes les bases (pour les messages)
-bases_objets <- function() vapply(BASES, `[[`, "", "objet")
+modules_objets <- function() vapply(MODULES, `[[`, "", "objet")
 
-# --- Tableaux de bord ---------------------------------------------------------
-# Chaque base peut avoir un fichier dashboard.R qui définit deux fonctions :
-#   dashboard_ui(id)      l'interface (filtres, graphiques…)
-#   dashboard_server(id)  la logique serveur
-# Le fichier est chargé dans un environnement propre à la base : deux bases
-# peuvent utiliser les mêmes noms de fonctions et d'objets sans se gêner.
-# Dans ce fichier, BASE désigne la description de la base (BASE$data = les
-# données, BASE$dir = le dossier).
-# Réglages généraux (atelier.txt à la racine) : titre et icône de l'application
+# --- Réglages généraux (atelier.txt) -----------------------------------------
 atelier_reglages <- function(app_dir = ".") {
   f <- file.path(app_dir, "atelier.txt")
-  m <- if (file.exists(f)) read_base_txt(f) else list()
+  m <- if (file.exists(f)) read_kv(f) else list()
   list(titre = m$titre %||% "Atelier R", icone = m$icone %||% "r-project")
 }
 
-# Langages des bases actives (« r », « python ») : l'accueil s'y adapte
-langages_actifs <- function() unique(vapply(BASES, `[[`, "", "langage"))
+langages_actifs <- function() unique(vapply(MODULES, `[[`, "", "langage"))
 
-# Au moins une base active a-t-elle un tableau de bord ? (sinon l'onglet
-# Dashboard et l'étape de la visite qui le présente sont masqués)
-a_des_dashboards <- function() any(vapply(BASES, function(B) !is.null(B$dash_env), TRUE))
+# --- Tableaux de bord -----------------------------------------------------------
+# modules/<id>/dashboard.R définit dashboard_ui(id) et dashboard_server(id) ;
+# il est évalué dans un environnement propre, où MODULE décrit le module.
+a_des_dashboards <- function() any(vapply(MODULES, function(B) !is.null(B$dash_env), TRUE))
 
 load_dashboards <- function() {
-  for (b in names(BASES)) {
-    f <- base_path(b, "dashboard.R")
+  for (b in names(MODULES)) {
+    f <- module_path(b, "dashboard.R")
     if (!file.exists(f)) next
-    # parent = l'environnement où sont chargés les fichiers R/ de
-    # l'application (Shiny ne les charge pas dans globalenv())
-    env <- new.env(parent = environment(load_dashboards))
-    env$BASE <- BASES[[b]]
+    env <- new.env(parent = environment(load_dashboards))   # voit les fonctions de R/
+    env$MODULE <- MODULES[[b]]
     for (e in parse(f, encoding = "UTF-8", keep.source = FALSE)) eval(e, envir = env)
     if (!is.function(env$dashboard_ui) || !is.function(env$dashboard_server))
       stop(f, " doit définir les fonctions dashboard_ui(id) et dashboard_server(id).")
-    BASES[[b]]$dash_env <<- env
+    MODULES[[b]]$dash_env <<- env
   }
   invisible(NULL)
 }
 
-# --- Bases en Python ----------------------------------------------------------
-# Une base dont le base.txt contient « langage: python » a un cours en Python.
-# Le code s'exécute dans le navigateur de l'étudiant (Pyodide : voir
-# www/python/). Le dossier « dossier_python » de la base (par défaut
-# fichiers/) est copié dans son dossier de travail Python.
+# --- Modules Python (exécutés dans le navigateur : www/python/) ----------------
+est_python <- function(module) identical(MODULES[[module]]$langage, "python")
+module_lang <- function(module) if (est_python(module)) "python" else "r"
 
-est_python <- function(base) identical(BASES[[base]]$langage, "python")
-base_lang <- function(base) if (est_python(base)) "python" else "r"
-
-# Petit libellé en tête des pages : l'objet R (BDD_NAIS) ou « Python · … »
-base_kicker <- function(base) {
-  if (!est_python(base)) return(info(base)$objet)
-  lib <- info(base)$libelle
+# Libellé en tête des pages : l'objet R (BDD_NAIS) ou « Python · … »
+module_kicker <- function(module) {
+  if (!est_python(module)) return(info(module)$objet)
+  lib <- info(module)$libelle
   if (grepl("python", lib, ignore.case = TRUE)) lib else paste("Python ·", lib)
 }
 
-# Adresse web des fichiers d'une base Python
-py_resource <- function(base) paste0("pyfiles-", base)
+py_resource <- function(module) paste0("pyfiles-", module)
 
-# Rend les fichiers des bases Python accessibles au navigateur, et renvoie la
-# configuration lue par www/python/atelier_py.js
+# Sert au navigateur le dossier dossier_python de chaque module Python
 register_python <- function() {
-  for (b in names(BASES)) {
+  for (b in names(MODULES)) {
     if (!est_python(b)) next
-    dir <- base_path(b, BASES[[b]]$dossier_python)
+    dir <- module_path(b, MODULES[[b]]$dossier_python)
     if (dir.exists(dir)) shiny::addResourcePath(py_resource(b), normalizePath(dir))
   }
-  invisible(TRUE)
 }
 
-# Configuration lue par www/python/atelier_py.js, dans une langue : fichiers
-# à copier, code de démarrage (les tables préchargées dépendent de la langue)
-# et textes du moteur Python (aides d'erreur, messages de vérification)
+# Configuration lue par www/python/atelier_py.js : fichiers à copier et
+# script de démarrage, par module
 py_config <- function(lang = langue()) {
   conf <- list()
-  for (b in names(BASES)) {
+  for (b in names(MODULES)) {
     if (!est_python(b)) next
-    dir <- base_path(b, BASES[[b]]$dossier_python)
+    dir <- module_path(b, MODULES[[b]]$dossier_python)
     files <- if (dir.exists(dir)) list.files(dir, recursive = TRUE) else character()
     conf[[b]] <- list(files = lapply(files, function(f)
       list(path = f, url = paste0(py_resource(b), "/", utils::URLencode(f)))),
