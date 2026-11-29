@@ -116,6 +116,7 @@ SANDBOX_GGPLOT_EXCLUDE <- c("ggsave", "theme_set", "theme_update",
                             "theme_replace", "theme_get")
 
 # Jointures protégées : table de droite limitée en taille, une ligne par clé
+# (ou, avec relationship = "one-to-many", une ligne par clé à gauche)
 sandbox_join <- function(fun, mutating = TRUE) {
   force(fun)
   function(x, y, ...) {
@@ -123,7 +124,9 @@ sandbox_join <- function(fun, mutating = TRUE) {
       stop(sprintf("Dans l'atelier, la base de droite d'une jointure est limitée à %s lignes : elle doit être une petite table d'informations (une ligne par clé).",
                    format(SANDBOX_LIMITS$max_join_rows, big.mark = " ")), call. = FALSE)
     args <- list(...)
-    if (mutating) { args$relationship <- NULL; args$relationship <- "many-to-one" }
+    if (mutating && !identical(args$relationship, "one-to-many")) {
+      args$relationship <- NULL; args$relationship <- "many-to-one"
+    }
     do.call(fun, c(list(x, y), args))
   }
 }
@@ -433,7 +436,7 @@ sandbox_error_hint <- function(msg) {
   if (grepl("Values from .* are not uniquely identified", msg))
     return("pivot_wider() trouve plusieurs valeurs pour une même case : gardez seulement trois colonnes avant de pivoter (select), ou résumez d'abord avec summarise().")
   if (grepl("must match at most 1 row in `y`", msg))
-    return("La base de droite contient plusieurs lignes pour une même clé de jointure. Elle doit avoir une seule ligne par clé : vérifiez avec count(CLE) |> filter(n > 1).")
+    return("La base de droite contient plusieurs lignes pour une même clé de jointure. Elle doit avoir une seule ligne par clé : vérifiez avec count(CLE) |> filter(n > 1). Si c'est la base de gauche qui a une seule ligne par clé, ajoutez relationship = \"one-to-many\".")
   if (grepl("unused argument", msg))
     return("Un argument n'est pas reconnu par la fonction : vérifiez son nom et la position des parenthèses.")
   if (grepl("argument is not numeric or logical", msg))
