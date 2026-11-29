@@ -12,7 +12,7 @@
 SANDBOX_LIMITS <- list(
   max_chars       = 8000,   # longueur du code
   max_exprs       = 80,     # nombre de commandes
-  max_number      = 1e6,    # plus grand nombre écrit en dur dans le code
+  max_number      = 1e6,    # plus grand nombre écrit dans une fonction de SANDBOX_TAILLE
   max_seconds     = 15,     # temps de calcul
   max_lines       = 400,    # lignes affichées
   max_out_chars   = 60000,  # caractères affichés
@@ -22,6 +22,11 @@ SANDBOX_LIMITS <- list(
   max_viewer      = 4,      # résultats affichés dans le Viewer par exécution
   max_html_chars  = 400000  # taille du HTML d'un résultat du Viewer
 )
+
+# Fonctions dont un argument fixe une taille ou un nombre de tirages
+SANDBOX_TAILLE <- c(":", "seq", "seq_len", "rep", "rep_len", "sample", "slice_sample", "sample_n",
+                    "numeric", "integer", "character", "logical", "vector", "matrix", "array",
+                    "replicate", "runif", "rnorm", "rbinom", "rpois", "expand_grid", "crossing")
 
 # --- 1. Fonctions autorisées -----------------------------------------------------
 # Le premier paquet l'emporte : `filter` et `lag` viennent de dplyr, pas de stats.
@@ -319,7 +324,7 @@ sandbox_check <- function(code, env = NULL) {
   allowed <- c(SANDBOX$allowed, sandbox_user_functions(exprs, env))
   is_empty <- function(x) identical(x, quote(expr = ))
 
-  walk <- function(e) {
+  walk <- function(e, taille = FALSE) {
     if (is.call(e)) {
       head <- e[[1]]
       if (!is.symbol(head)) {
@@ -352,18 +357,19 @@ sandbox_check <- function(code, env = NULL) {
           }
         }
       }
+      taille <- taille || (is.symbol(head) && as.character(head) %in% SANDBOX_TAILLE)
       args <- as.list(e)[-1]
       for (i in seq_along(args)) {
         if (is_empty(args[[i]])) next
-        walk(args[[i]])
+        walk(args[[i]], taille)
       }
     } else if (is.character(e)) {
       bad <- e[e %in% SANDBOX$suspicious | grepl("::", e, fixed = TRUE)]
       if (length(bad))
         add(sprintf("Le texte \"%s\" désigne une fonction non autorisée.", bad[1]))
-    } else if (is.numeric(e)) {
+    } else if (is.numeric(e) && taille) {
       if (any(abs(e) > SANDBOX_LIMITS$max_number, na.rm = TRUE))
-        add(sprintf("Les nombres supérieurs à %s ne sont pas autorisés dans l'atelier.",
+        add(sprintf("Les tailles et nombres de tirages supérieurs à %s ne sont pas autorisés dans l'atelier.",
                     format(SANDBOX_LIMITS$max_number, big.mark = " ", scientific = FALSE)))
     } else if (is.pairlist(e)) {
       for (i in seq_along(e)) if (!is_empty(e[[i]])) walk(e[[i]])

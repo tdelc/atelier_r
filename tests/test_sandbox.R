@@ -42,7 +42,10 @@ ok_codes <- c(
   # arguments vides : virgule finale, colonnes d'un tableau
   'ggplot(BDD, aes(g)) + geom_bar() + theme(legend.text = element_text(size = 7, ))',
   'BDD[, 1]',
-  'f <- function(i) BDD[i, ]\nf(2)'
+  'f <- function(i) BDD[i, ]\nf(2)',
+  # grands nombres hors des fonctions de taille
+  'BDD |> filter(a < 2000000)',
+  'ggplot(BDD, aes(a, a)) + geom_point() + coord_cartesian(xlim = c(0, 6500000))'
 )
 for (cd in ok_codes) expect(paste("doit marcher :", cd), runs_ok(cd))
 
@@ -78,7 +81,7 @@ bad_codes <- c(
   'on.exit(1)', 'lapply(1:3, print)', 'sapply(1:3, sqrt)', 'Reduce(`+`, 1:3)',
   'aggregate(a ~ g, data = BDD, FUN = mean)', 'local(1)', 'with(BDD, a)',
   'parent.frame()', 'sys.call()', 'body(mean)', 'attr(BDD, "x") <- 1',
-  'slice_sample(BDD, n = 1e9, replace = TRUE)'
+  'slice_sample(BDD, n = 1e9, replace = TRUE)', 'seq_len(1e8)', 'sample(1:10, size = 5e6, replace = TRUE)'
 )
 for (cd in bad_codes) expect(paste("doit être bloqué :", cd), blocked(cd))
 

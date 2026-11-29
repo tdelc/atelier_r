@@ -100,7 +100,7 @@ Le code **R** des étudiants s'exécute sur le serveur, derrière quatre barriè
 
 1. **Liste blanche, avant exécution.** Chaque fonction appelée doit faire partie des fonctions du cours. Sont refusés : `system()`, la lecture et l'écriture de fichiers, `eval`, `get`, `library`, `::`, `<<-`, `while` et `repeat`, la récursion, les noms de fonctions passés en texte (`"system"`). Les boucles `for` et les fonctions de l'étudiant sont permises, leur corps étant contrôlé de la même façon. Les jointures sont protégées : table de droite limitée à 50 000 lignes, une ligne par clé.
 2. **Environnement isolé.** Le parent de l'environnement est vide : seuls les fonctions autorisées et les données sont visibles. Chaque session a le sien ; les données d'origine ne sont jamais modifiées.
-3. **Limites.** 15 secondes de calcul ; longueur du code, grands nombres, variables de `table()` et taille de l'affichage plafonnés.
+3. **Limites.** 15 secondes de calcul ; longueur du code, tailles demandées (`1:1e9`, `slice_sample(n = 1e9)`), variables de `table()` et taille de l'affichage plafonnés.
 4. **Affichage échappé.** Aucun HTML ni JavaScript injectable ; les tableaux gt s'affichent dans un `iframe` sans script ni ressource externe.
 
 Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisées », dans Découverte) ; pour en ajouter une : `SANDBOX_ALLOWED`. Le code **Python** s'exécute dans le navigateur de l'étudiant et n'atteint jamais le serveur.
