@@ -162,7 +162,22 @@ md_box <- function(box, box_buf, render) {
   sprintf('<div class="callout callout-%s">%s%s</div>', box, titre, render(box_buf))
 }
 
-md_to_html <- function(text) {
+# Images : « images/… » est cherché dans le dossier du module ; une image
+# seule dans son paragraphe devient une figure, son titre une légende.
+md_images <- function(html, module, lang) {
+  if (!is.null(module)) {
+    m <- gregexpr('src="images/[^"]+"', html)
+    regmatches(html, m) <- lapply(regmatches(html, m), function(x) {
+      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", x))
+      sprintf('src="%s"', image_url(module, f, lang))
+    })
+  }
+  html <- gsub('<p>(<img [^>]*?) title="([^"]*)" />\\s*</p>',
+               '<figure class="md-figure">\\1 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
+  gsub("<img ", '<img class="md-img" loading="lazy" ', html, fixed = TRUE)
+}
+
+md_to_html <- function(text, module = NULL, lang = langue()) {
   if (is.null(text) || !nzchar(trimws(text))) return(htmltools::HTML(""))
   lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
   out <- character(); buf <- character(); box <- NULL; box_buf <- character()
@@ -183,5 +198,5 @@ md_to_html <- function(text) {
   }
   if (!is.null(box)) out <- c(out, md_box(box, box_buf, render))
   out <- c(out, render(buf))
-  htmltools::HTML(paste(out, collapse = "\n"))
+  htmltools::HTML(md_images(paste(out, collapse = "\n"), module, lang))
 }

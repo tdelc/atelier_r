@@ -241,6 +241,23 @@ register_python <- function() {
   }
 }
 
+# Sert les dossiers images/ de chaque module (et de ses traductions)
+images_resource <- function(module, lang = NULL) paste(c("images", module, lang), collapse = "-")
+
+register_images <- function() {
+  for (b in names(MODULES)) for (lang in c(list(NULL), as.list(names(LANGUES)))) {
+    dir <- do.call(module_path, as.list(c(b, lang, "images")))
+    if (dir.exists(dir)) shiny::addResourcePath(images_resource(b, lang), normalizePath(dir))
+  }
+}
+
+# Adresse d'une image citée « images/x.png » dans un module : la version de la
+# langue si elle existe, sinon la version française
+image_url <- function(module, f, lang = langue()) {
+  traduite <- !identical(lang, LANGUE_SOURCE) && file.exists(module_path(module, lang, "images", f))
+  paste0(images_resource(module, if (traduite) lang), "/", utils::URLencode(f))
+}
+
 # Configuration lue par www/python/atelier_py.js : fichiers à copier et
 # script de démarrage, par module
 py_config <- function(lang = langue()) {

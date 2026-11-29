@@ -97,7 +97,7 @@ render_lesson <- function(module, lesson, lang = langue()) {
   py_key <- py_lesson_key(module, lesson, lang)
   py_idx <- -1L
   render_segment <- function(s) {
-    if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md)))
+    if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md, module, lang)))
     if (s$mode == "norun")
       return(htmltools::div(class = "chunk chunk-norun", code_block(s$code, lang = langage),
                             htmltools::div(class = "chunk-badge", tr("cours.non_execute"))))

@@ -180,7 +180,7 @@ mod_decouverte_server <- function(id, module, bus, main_session) {
       div(class = "lesson-head",
           div(class = "lesson-kicker", paste(tr("onglet.decouverte"), "·", module_kicker(module()))),
           h2(p$title),
-          div(class = "lead-sub", md_to_html(p$description)))
+          div(class = "lead-sub", md_to_html(p$description, module())))
     })
 
     output$idees <- renderUI({
@@ -191,7 +191,7 @@ mod_decouverte_server <- function(id, module, bus, main_session) {
       bslib::card(
         class = "idees-card",
         bslib::card_header(span(class = "fw-semibold", icon("lightbulb"), " ", tr("dec.a_essayer"))),
-        bslib::card_body(md_to_html(txt))
+        bslib::card_body(md_to_html(txt, module()))
       )
     })
 

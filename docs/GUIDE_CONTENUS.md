@@ -12,6 +12,7 @@ modules/
     decouverte.md     les pistes de découverte (facultatif)
     exercices.md      les exercices (facultatif)
     dashboard.R       le tableau de bord (facultatif)
+    images/           les images citées dans les textes (facultatif)
     nl/               les traductions (facultatif, §9)
   meteo/
     …
@@ -230,6 +231,21 @@ L'erreur classique…
 | `etape` | bleu encadré | une démarche en plusieurs étapes |
 
 À l'intérieur d'un encadré, tout le markdown fonctionne (tableaux, listes, code). **Pour un exemple de code non exécuté dans un encadré**, utilisez un bloc ```` ``` ```` **sans** le `r`.
+
+### Des images
+
+Placez l'image dans le dossier **`images/`** du module, puis citez-la dans n'importe quel texte (leçon, diapositive, piste, exercice) :
+
+```markdown
+![Carte des provinces](images/provinces.png "Source : Statbel, 2026")
+```
+
+- Le texte entre crochets décrit l'image (lu par les lecteurs d'écran, affiché si l'image manque).
+- Le texte entre guillemets, facultatif, devient la **légende** sous l'image, quand l'image est seule dans son paragraphe.
+- L'image est réduite à la largeur de la carte ou de la diapositive. Pour la rendre plus petite : `<img src="images/provinces.png" alt="Carte" width="300">`.
+- Une version traduite se place dans `nl/images/`, sous **le même nom** ; sinon l'image française est utilisée.
+- Formats : `.png`, `.jpg`, `.svg`, `.gif`. Évitez les espaces et accents dans les noms de fichiers.
+- `Rscript tests/test_modules.R` signale toute image citée mais absente.
 
 ### Des cartes en diapositives
 
@@ -572,6 +588,7 @@ modules/communes_py/
     dictionnaire.csv
     cours/01-mise-en-route.md …
     exercices.md  decouverte.md
+    images/             ← images traduites (même nom que l'original)
     sources.txt         ← empreinte du français au moment de la traduction (automatique)
 ```
 

@@ -313,3 +313,9 @@ details.prep summary { cursor: pointer; color: var(--muted); }
   .slide-stage { aspect-ratio: auto; min-height: 70vh; }
   .slide-frame { padding: 1.2rem; font-size: 15px; }
 }
+
+/* Images du contenu (markdown) */
+img.md-img { max-width: 100%; height: auto; border-radius: .4rem; }
+.md-figure { margin: .8rem 0; text-align: center; }
+.md-figure img { display: block; margin: 0 auto; }
+.md-figure figcaption { margin-top: .35rem; font-size: .82rem; color: var(--muted); }

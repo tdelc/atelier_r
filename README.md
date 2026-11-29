@@ -54,6 +54,7 @@ modules/
     decouverte.md     les pistes de découverte        (facultatif)
     exercices.md      les exercices                   (facultatif)
     dashboard.R       le tableau de bord              (facultatif)
+    images/           images citées dans les textes   (facultatif)
     nl/               les traductions                 (facultatif)
 data/                 tables partagées entre modules
 content/tour_*.md     la visite guidée

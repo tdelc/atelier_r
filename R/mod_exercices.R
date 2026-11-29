@@ -228,7 +228,7 @@ mod_exercices_server <- function(id, module, main_session) {
         ),
         bslib::card_body(
           if (!isTRUE(e$traduit)) div(class = "non-traduit", icon("language"), " ", tr("contenu.non_traduit")),
-          md_to_html(e$enonce),
+          md_to_html(e$enonce, module()),
           if (nzchar(e$preparation))
             tags$details(class = "prep",
                          tags$summary(tr("ex.preparation")),
@@ -241,7 +241,7 @@ mod_exercices_server <- function(id, module, main_session) {
                 actionButton(ns("show_corr"), tagList(icon("eye"), tr("ex.voir_correction")),
                              class = "btn-outline-secondary btn-sm")),
           if (rv$show_hint && nzchar(e$indice))
-            div(class = "callout callout-usage mt-3", md_to_html(e$indice))
+            div(class = "callout callout-usage mt-3", md_to_html(e$indice, module()))
         )
       )
     })
@@ -291,7 +291,7 @@ mod_exercices_server <- function(id, module, main_session) {
         bslib::card_body(
           corps,
           if (nzchar(e$commentaire))
-            div(class = "callout callout-note mt-3", md_to_html(e$commentaire)))
+            div(class = "callout callout-note mt-3", md_to_html(e$commentaire, module())))
       )
     })
 

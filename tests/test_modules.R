@@ -40,6 +40,19 @@ for (b in names(MODULES)) {
   cat(sprintf("  %s : %d leçons, %d pistes, %d exercices\n", b, length(cours_de(b, "fr")),
               length(pistes_de(b, "fr")), length(exercices_de(b, "fr"))))
 }
+# Chaque image citée (« images/… ») existe dans le module ou sa traduction
+for (b in names(MODULES)) {
+  dir <- MODULES[[b]]$dir
+  for (f in list.files(dir, pattern = "\\.md$", recursive = TRUE, full.names = TRUE)) {
+    txt <- paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+    cites <- unique(sub('^(\\]\\(|src=")images/', "", regmatches(txt, gregexpr('(\\]\\(|src=")images/[^)" ]+', txt))[[1]]))
+    lang <- sub("/.*", "", sub(paste0("^", dir, "/"), "", f))
+    for (img in utils::URLdecode(cites))
+      expect(paste(b, ":", basename(f), "cite", img),
+             file.exists(file.path(dir, "images", img)) ||
+             (lang %in% names(LANGUES) && file.exists(file.path(dir, lang, "images", img))))
+  }
+}
 if (a_des_dashboards()) expect("interface de l'onglet Dashboard", !inherits(tryCatch(mod_dashboard_ui("dashboard"), error = function(e) e), "error"))
 expect("configuration Python", is.list(py_config("fr")) && is.list(py_config("nl")))
 expect("textes d'interface", nzchar(tr("cours.suivante", lang = "nl")) && tr("cours.n_cartes", n = 3, lang = "en") == "3 cards")
@@ -72,6 +85,20 @@ r <- sandbox_run('BDD_FRUITS |> filter(couleur == "rouge") |> summarise(m = mean
                  sandbox_new_env(module_datasets("fruits")))
 expect("nouveau module utilisable dans le bac à sable", isTRUE(r$ok) && abs(r$value$m - 3.25) < 1e-9)
 expect("message read_csv cite les données", any(grepl("BDD_FRUITS", sandbox_check('read_csv("x.csv")'))))
+dir.create(file.path(app, "modules", "fruits", "images"))
+dir.create(file.path(app, "modules", "fruits", "nl", "images"), recursive = TRUE)
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "images", "pomme.png"))
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "nl", "images", "pomme.png"))
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "images", "poire.png"))
+h <- as.character(md_to_html('![Une pomme](images/pomme.png "Source : le verger")', "fruits", "fr"))
+expect("image du module servie", grepl('src="images-fruits/pomme.png"', h, fixed = TRUE))
+expect("titre de l'image en légende", grepl("<figcaption>Source : le verger</figcaption>", h, fixed = TRUE))
+expect("image traduite si elle existe",
+       grepl('src="images-fruits-nl/pomme.png"', as.character(md_to_html("![](images/pomme.png)", "fruits", "nl")), fixed = TRUE))
+expect("sinon image française",
+       grepl('src="images-fruits/poire.png"', as.character(md_to_html("![](images/poire.png)", "fruits", "nl")), fixed = TRUE))
+expect("image dans le texte sans légende",
+       !grepl("figure", as.character(md_to_html("Voir ![](images/poire.png) ici", "fruits", "fr"))))
 expect("réglages par défaut sans atelier.txt", identical(atelier_reglages(app)$titre, "Atelier R"))
 writeLines(c("titre: Mon atelier", "icone: python"), file.path(app, "atelier.txt"))
 expect("réglages lus dans atelier.txt", identical(atelier_reglages(app), list(titre = "Mon atelier", icone = "python")))
