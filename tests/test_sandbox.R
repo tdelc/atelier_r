@@ -97,6 +97,13 @@ for (cd in ok2) expect(paste("doit marcher :", cd), runs_ok(cd))
 e <- sandbox_new_env(list(BDD = df))
 invisible(sandbox_run("double <- function(x) 2 * x", e))
 expect("fonction créée réutilisable à l'exécution suivante", isTRUE(sandbox_run("double(3)", e)$ok))
+INFO1 <- 'INFO <- tibble(g = c("x", "y"), libelle = c("X", "Y"))\n'
+expect("jointure un-à-plusieurs déclarée acceptée",
+       runs_ok(paste0(INFO1, 'INFO |> left_join(BDD, by = "g", relationship = "one-to-many")')))
+expect("un-à-plusieurs refusé si la gauche a des doublons",
+       !run('BDD |> left_join(BDD, by = "g", relationship = "one-to-many")')$ok)
+expect("plusieurs-à-plusieurs toujours refusé",
+       !run('BDD |> left_join(BDD, by = "g", relationship = "many-to-many")')$ok)
 r <- run('BDD |> left_join(BDD, by = "g")')
 expect("jointure plusieurs-à-plusieurs refusée", !r$ok &&
        any(vapply(r$items, function(i) i$type == "error" && grepl("une seule ligne", i$hint %||% ""), TRUE)))
