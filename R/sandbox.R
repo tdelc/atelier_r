@@ -98,7 +98,9 @@ SANDBOX_ALLOWED <- list(
                "cells_row_groups", "md", "px", "pct", "opt_stylize",
                "opt_row_striping", "opt_align_table_header", "summary_rows",
                "grand_summary_rows", "row_group_order"),
-  eurostat = c("search_eurostat", "label_eurostat", "get_eurostat")
+  eurostat = c("search_eurostat", "label_eurostat", "get_eurostat"),
+  giscoR   = c("gisco_get_nuts", "gisco_get_countries", "gisco_attributions"),
+  grDevices= c("hcl.colors")
 )
 
 # ggplot2 : les fonctions exportées qui suivent ces motifs…
@@ -106,6 +108,7 @@ SANDBOX_GGPLOT_PATTERN <- paste0(
   "^(ggplot|aes|after_stat|after_scale|vars|labs|xlab|ylab|ggtitle|lims|",
   "xlim|ylim|annotate|margin|guides|geom_[a-z0-9_]+|stat_[a-z0-9_]+|",
   "scale_[a-z0-9_]+|theme(_[a-z]+)?|element_[a-z]+|facet_[a-z]+|",
+  "unit|rel|",
   "coord_[a-z]+|position_[a-z]+|guide_[a-z]+)$"
 )
 # … sauf celles qui modifient l'état global ou écrivent des fichiers

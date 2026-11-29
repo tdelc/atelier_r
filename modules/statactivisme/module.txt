@@ -1,0 +1,31 @@
+# Description du module (clés : docs/GUIDE_CONTENUS.md, section A).
+# Le nom du dossier est l'identifiant du module.
+
+# Module désactivé : « actif: oui » pour le réactiver.
+actif: oui
+
+# Nom de l'objet R dans le code des étudiants, et fichier de données
+objet: db_nais
+fichier: db_nais.rds
+
+# Affichage
+libelle: libelle
+titre: Statactivisme avec R
+description: Comment lutter avec des chiffres ? Une formation pour apprendre à lire et à produire des statistiques en support des actions militantes.
+source: meteostat.net
+ligne: une ville × un jour
+icone: hand-fist
+ordre: 1
+
+# Pied de la carte d'accueil
+nom_lignes: relevés
+
+# Tables complémentaires disponibles dans le bac à sable (fichiers .rds cherchés
+# dans ce dossier, puis dans data/)
+extras: CARTE_DEP
+
+# Code proposé dans le bac à sable libre (\n = retour à la ligne)
+code_libre: db_nais |>\n  count(DEPNAIS)
+
+# Dashboard (fichier dashboard.R de ce dossier, facultatif)
+dashboard_titre: Le climat de 13 villes françaises, 2010-2026
