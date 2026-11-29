@@ -121,4 +121,4 @@ jobs:
         run: node tests/test_python_navigateur.js
       - name: Journal de l'application
         if: failure()
-        run: cat app.log
+        run: cat app.log || echo "(application non lancée)"
