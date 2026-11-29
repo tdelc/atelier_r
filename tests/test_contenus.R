@@ -5,7 +5,7 @@
 #  - chaque correction d'exercice
 # Un échec signifie qu'un étudiant verrait une erreur : à corriger.
 #   Rscript tests/test_contenus.R [--verbose] [--hors-ligne]
-# --hors-ligne : saute les leçons qui téléchargent des données (Eurostat).
+# --hors-ligne : saute les leçons qui téléchargent des données (Eurostat, giscoR).
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -21,7 +21,7 @@ modules_testes <- if (length(args)) intersect(args, names(MODULES)) else names(M
 modules_testes <- Filter(function(b) !est_python(b), modules_testes)
 verbose <- "--verbose" %in% commandArgs(TRUE)
 hors_ligne <- "--hors-ligne" %in% commandArgs(TRUE)
-telecharge <- function(L) any(grepl("get_eurostat|search_eurostat",
+telecharge <- function(L) any(grepl("get_eurostat|search_eurostat|gisco_get_",
   unlist(lapply(L$cards, function(k) lapply(k$segments, function(s) s$code %||% "")))))
 
 fails <- 0; n_runs <- 0; t_total <- 0

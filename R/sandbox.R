@@ -235,6 +235,13 @@ sandbox_init <- function() {
 
 # --- 2. Analyse du code avant exécution ---------------------------------------
 
+# Arguments d'un appel, sans les arguments vides (« f(x, ) », « x[, 1] ») :
+# une variable qui en reçoit un ne peut pas être lue
+call_args <- function(e) {
+  l <- as.list(e)[-1]
+  l[!vapply(seq_along(l), function(i) identical(l[[i]], quote(expr = )), TRUE)]
+}
+
 # Fonctions créées par l'étudiant (dans le code ou déjà dans son
 # environnement) : autorisées, leur corps étant lui-même contrôlé
 sandbox_user_functions <- function(exprs, env = NULL) {
@@ -245,7 +252,7 @@ sandbox_user_functions <- function(exprs, env = NULL) {
         length(e) == 3 && is.symbol(e[[2]]) && is.call(e[[3]]) &&
         identical(e[[3]][[1]], as.symbol("function")))
       found <<- c(found, as.character(e[[2]]))
-    for (a in as.list(e)[-1]) if (!identical(a, quote(expr = )) && is.call(a)) look(a)
+    for (a in call_args(e)) if (is.call(a)) look(a)
   }
   for (ex in exprs) look(ex)
   if (!is.null(env)) {
@@ -267,7 +274,7 @@ sandbox_recursive <- function(exprs, env = NULL) {
     if (is.symbol(e[[1]]) && as.character(e[[1]]) %in% c("<-", "=") && length(e) == 3 &&
         is.symbol(e[[2]]) && is.call(e[[3]]) && identical(e[[3]][[1]], as.symbol("function")))
       bodies[[as.character(e[[2]])]] <<- e[[3]][[3]]
-    for (a in as.list(e)[-1]) if (!identical(a, quote(expr = )) && is.call(a)) grab(a)
+    for (a in call_args(e)) if (is.call(a)) grab(a)
   }
   for (ex in exprs) grab(ex)
   if (!is.null(env)) for (n in setdiff(sandbox_user_functions(list(), env), names(bodies)))
@@ -276,7 +283,7 @@ sandbox_recursive <- function(exprs, env = NULL) {
   calls_in <- function(e) {
     if (is.call(e)) {
       h <- if (is.symbol(e[[1]])) as.character(e[[1]]) else character()
-      c(h, unlist(lapply(as.list(e)[-1], function(a) if (identical(a, quote(expr = ))) NULL else calls_in(a))))
+      c(h, unlist(lapply(call_args(e), calls_in)))
     } else character()
   }
   graph <- lapply(bodies, function(b) intersect(unique(calls_in(b)), names(bodies)))

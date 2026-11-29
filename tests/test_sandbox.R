@@ -38,7 +38,11 @@ ok_codes <- c(
   'BDD |> mutate(l = lag(a, 1, default = 0)) |> slice_sample(n = 2)',
   'ggplot(BDD, aes(g)) + geom_bar(position = "stack", fill = "steelblue")',
   'BDD |> filter(g %in% c("x", "y")) |> glimpse()',
-  'B <- tibble(v = c(1, 2, 3, 5, 6, 8), h = c("x", "x", "x", "y", "y", "y")); t.test(v ~ h, data = B)'
+  'B <- tibble(v = c(1, 2, 3, 5, 6, 8), h = c("x", "x", "x", "y", "y", "y")); t.test(v ~ h, data = B)',
+  # arguments vides : virgule finale, colonnes d'un tableau
+  'ggplot(BDD, aes(g)) + geom_bar() + theme(legend.text = element_text(size = 7, ))',
+  'BDD[, 1]',
+  'f <- function(i) BDD[i, ]\nf(2)'
 )
 for (cd in ok_codes) expect(paste("doit marcher :", cd), runs_ok(cd))
 
