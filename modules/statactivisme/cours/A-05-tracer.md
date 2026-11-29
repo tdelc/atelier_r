@@ -21,27 +21,30 @@ head(bdd_poverty)
 
 # Tracer les évolutions
 
-Nous avons la valeur d'un indicateur sur plusieurs années, avec le découpage en plusieurs sous groupe selon l'âge. Le plus simple ici est de tracer une série temporelle avec une ligne par sous groupe.
+Nous avons la valeur d'un indicateur sur plusieurs années, avec le découpage en plusieurs sous groupe selon l'âge. Le plus simple ici est de tracer une série temporelle avec une ligne par sous groupe. On peut aussi diviser le graphique en deux, pour avoir les hommes d'un côté et les femmes de l'autre
 
 ```r
 bdd_poverty |>
   filter(geo == "FR",
-         sex == "F",
+         sex %in% c("M", "F"),
          age %in% c("Y_LT16","Y16-24","Y25-49","Y50-64","Y_GE65","TOTAL"),
          unit == "PC",
          TIME_PERIOD >= as.Date("2015-01-01")) |> 
   ggplot() +
   aes(x = TIME_PERIOD, y = values, col = age) +
-  geom_line(size = 1) +
+  geom_line(linewidth = 1) +
   scale_y_continuous(limits = c(0,50)) +
   theme_minimal() +
+  facet_wrap(~ sex) +
   labs(x = "Année", y = "Taux de pauvreté",
-       title = "Évolution du taux de pauvreté des femmes",
-       subtitle = "Découpage par catégorie d'âge",
+       title = "Évolution du taux de pauvreté monétaire",
+       subtitle = "Découpage par catégorie d'âge et sexe",
        caption = "Source : Eurostat")
 ```
 
-Notez que nous partons du tableau "long", c'est-à-dire avant le `pivot_wider()`. Les différentes couches du package ggplot2 s'ajoutent avec le symbole `+` et seront abordées lors de la leçon dédiée aux représentations graphiques.
+::: note
+Nous partons du tableau "long", c'est-à-dire avant le `pivot_wider()`. Les différentes couches du package ggplot2 s'ajoutent avec le symbole `+` et seront abordées lors de la leçon dédiée aux représentations graphiques.
+:::
 
 # Faire une carte
 
@@ -62,10 +65,10 @@ eu_bord <- borders |>
 
 # Retrieve disposable income data from Eurostat.
 pps <- bdd_poverty |>
-  filter(sex == "F",
+  filter(sex %in% c("M", "F"),
          age == "TOTAL",
          unit == "PC",
-         TIME_PERIOD %in% c(as.Date("2015-01-01"), as.Date("2025-01-01")))
+         TIME_PERIOD  == as.Date("2025-01-01"))
   
 nuts0_sf <- nuts0 |>
   left_join(pps, by = "geo", relationship = "one-to-many") |>
@@ -92,7 +95,7 @@ ggplot(nuts0_sf) +
     },
     na.value = "#e1e1e1"
   ) +
-  facet_wrap(~TIME_PERIOD) +
+  facet_wrap(~ sex) +
   guides(fill = guide_legend(nrow = 1)) +
   theme_void() +
   theme(
@@ -119,8 +122,8 @@ ggplot(nuts0_sf) +
   ) +
   # Add labels.
   labs(
-    title = "Taux de pauvreté des femmes en Europe",
-    subtitle = "Comparaison 2015 / 2025",
+    title = "Taux de pauvreté en Europe en 2025",
+    subtitle = "Comparaison Hommes/Femmes",
     fill = "%",
     caption = paste0(
       "Source: Eurostat, ", gisco_attributions()
