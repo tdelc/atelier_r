@@ -22,6 +22,7 @@ let py = null;
 let runner = null;
 let ready = null;
 const dossier = self.location.href.replace(/py_worker\.js.*$/, "");
+const version = self.location.search;
 
 function status(text) { self.postMessage({ status: text }); }
 
@@ -48,7 +49,7 @@ async function init(files, demarrage, textes) {
   }
   for (const d of ["sortie", "uitvoer", "output"]) { try { py.FS.mkdir(home + "/" + d); } catch (e) {} }
   py.FS.chdir(home);
-  const src = await (await fetch(dossier + "runner.py")).text();
+  const src = await (await fetch(dossier + "runner.py" + version)).text();
   py.FS.writeFile("/tmp/atelier_runner.py", src);
   await py.runPythonAsync(
     "import sys, os, matplotlib\nmatplotlib.use('Agg')\nsys.path.insert(0, '/tmp')\nsys.path.insert(0, '/home/pyodide')\nimport atelier_runner\nos.environ['MPLBACKEND'] = 'Agg'");

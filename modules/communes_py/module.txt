@@ -11,14 +11,13 @@ fichier: fichiers/donnees/communes_2026.csv
 separateur: ;
 
 libelle: Communes
-titre: Python par la table : les communes belges, 2026
-description: Apprendre pandas en partant des tableaux, pour les habitués de SAS : filtrer, compter, regrouper, croiser, représenter, puis importer, fusionner et nettoyer ses fichiers.
+titre: Python par la table : les communes belges
+description: Le parcours de référence pour passer de SAS ou d'Excel à Python : chaque leçon part d'un tableau de résultat à obtenir. Filtrer, compter, regrouper, croiser, représenter, puis importer, fusionner, nettoyer et interroger ses fichiers en SQL. Sur les 565 communes belges.
 source: Statbel (population au 1er janvier 2026, nomenclature NUTS 2027)
 ligne: une commune
 icone: python
 ordre: 3
 nom_lignes: communes
-compter: provinces = province, arrondissements = arrondissement
 
 # Dossier copié dans le dossier de travail Python, et script de démarrage
 dossier_python: fichiers

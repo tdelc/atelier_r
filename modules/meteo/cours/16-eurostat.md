@@ -18,7 +18,7 @@ library(tidyverse)
 
 ```r
 search_poverty <- search_eurostat("poverty")
-View(search_poverty)
+head(search_poverty)
 ```
 
 ::: usage

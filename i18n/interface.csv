@@ -96,7 +96,7 @@ accueil.volet_cours,"Les leçons du cours, carte par carte : l'explication, le c
 accueil.volet_decouverte,Modifiez le code des exemples et observez ce qui change. Un bac à sable libre pour tester vos propres idées.,Pas de code van de voorbeelden aan en kijk wat er verandert. Een vrije zandbak om je eigen ideeën te testen.,Edit the code of the examples and see what changes. A free sandbox to test your own ideas.
 accueil.volet_exercices,"Des questions de plus en plus difficiles, avec indice, vérification automatique de votre résultat et correction commentée.","Steeds moeilijkere vragen, met een hint, automatische controle van je resultaat en een becommentarieerde oplossing.","Increasingly difficult questions, with a hint, an automatic check of your result and a commented solution."
 accueil.volet_dashboard,Un tableau de bord interactif écrit en R : ce que vous saurez faire avec les outils du cours.,Een interactief dashboard in R: wat je met de hulpmiddelen van de cursus zult kunnen maken.,An interactive dashboard written in R: what you will be able to build with the course tools.
-accueil.choisir_module,Choisissez le module en haut de l'écran : tous les volets s'adaptent.,Kies de module bovenaan het scherm: alle onderdelen passen zich aan.,Choose the module at the top of the screen: every section adapts.
+accueil.choisir_module,Cliquez sur un module pour le choisir (ou utilisez le sélecteur en haut de l'écran) : tous les volets s'adaptent.,Klik op een module om ze te kiezen (of gebruik de keuzelijst bovenaan het scherm): alle onderdelen passen zich aan.,Click a module to choose it (or use the selector at the top of the screen): every section adapts.
 accueil.bon_a_savoir,Bon à savoir,Goed om te weten,Good to know
 accueil.protege_titre,Un espace protégé.,Een beschermde ruimte.,A protected space.
 accueil.protege_texte,"Votre code s'exécute dans un environnement isolé, et vous ne pouvez rien casser : les données d'origine restent intactes. En Python, le code s'exécute dans votre propre navigateur.",Je code draait in een afgeschermde omgeving en je kunt niets stukmaken: de oorspronkelijke tabellen blijven ongewijzigd. In Python draait de code in je eigen browser.,"Your code runs in an isolated environment and you cannot break anything: the original tables stay intact. In Python, the code runs in your own browser."
@@ -104,8 +104,10 @@ accueil.progression_titre,Votre progression reste dans votre navigateur.,Je voor
 accueil.progression_texte,"Les exercices réussis sont mémorisés sur cet ordinateur, rien n'est envoyé à l'enseignant.",Geslaagde oefeningen worden op deze computer bewaard; er wordt niets naar de lesgever gestuurd.,Solved exercises are remembered on this computer; nothing is sent to the teacher.
 accueil.rstudio_titre,Et sur votre poste ?,En op je eigen computer?,And on your own computer?
 accueil.rstudio_texte,"Tout le code de l'atelier fonctionne tel quel dans RStudio (après <code>library(tidyverse)</code>) ou dans Jupyter (après <code>import pandas as pd</code>), une fois vos fichiers importés.","Alle code van het atelier werkt zoals ze is in RStudio (na <code>library(tidyverse)</code>) of in Jupyter (na <code>import pandas as pd</code>), zodra je bestanden ingelezen zijn.","All the workshop code works as is in RStudio (after <code>library(tidyverse)</code>) or in Jupyter (after <code>import pandas as pd</code>), once your files are imported."
-accueil.une_ligne,une ligne =,één rij =,one row =
 accueil.variables,variables,variabelen,variables
+accueil.n_lecons,leçons,lessen,lessons
+accueil.n_pistes,pistes,sporen,tracks
+accueil.n_exercices,exercices,oefeningen,exercises
 accueil.source,Source :,Bron:,Source:
 accueil.selectionnee,Module sélectionné,Geselecteerde module,Selected module
 accueil.modules1,Un module,Eén module,One module

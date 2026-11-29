@@ -19,4 +19,4 @@ cours/16-boucles-fonctions.md: 36328111e9ea
 decouverte.md: dc964a22ce08
 dictionnaire.csv: 3bb56b8e49d0
 exercices.md: 8569415ab63f
-module.txt: ff6135c1078a
+module.txt: 810420fd3cde

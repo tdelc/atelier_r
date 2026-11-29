@@ -13,14 +13,13 @@ fichier: fichiers/donnees/entreprises_2025.csv
 separateur: ;
 
 libelle: Entreprises
-titre: Python par la table : les entreprises, 2025
-description: Chiffre d'affaires, emploi, secteur d'activité (NACE) et région de 12 000 entreprises fictives. Puis les vraies difficultés : déclarations TVA trimestrielles, emploi ONSS, NACE qui diffèrent d'une source à l'autre.
+titre: Python par la table : les entreprises
+description: Le même parcours, appliqué aux statistiques d'entreprises : chiffre d'affaires, emploi, secteur NACE, région. Avec les difficultés du métier : déclarations TVA trimestrielles à consolider, emploi ONSS, codes NACE qui diffèrent d'une source à l'autre.
 source: Données fictives, simulées pour l'atelier (communes, NUTS et classes NACE réelles)
 ligne: une entreprise
 icone: industry
 ordre: 5
 nom_lignes: entreprises
-compter: secteurs = section, communes = code_ins
 
 dossier_python: fichiers
 demarrage_python: demarrage.py

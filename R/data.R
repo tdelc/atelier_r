@@ -71,7 +71,6 @@ read_module_info <- function(dir, app_dir = ".") {
     ordre       = suppressWarnings(as.numeric(m$ordre %||% NA)),
     description = m$description %||% "",
     nom_lignes  = m$nom_lignes %||% "lignes",
-    compter     = parse_named_list(m$compter),
     extras      = vapply(parse_named_list(m$extras), function(f) find_module_file(dir, f, app_dir), ""),
     code_libre  = gsub("\\n", "\n", m$code_libre %||% paste0(objet, " |>\n  glimpse()"), fixed = TRUE),
     dashboard_titre = m$dashboard_titre %||% m$titre %||% id,
@@ -125,7 +124,7 @@ load_modules <- function(app_dir = ".") {
 # Seules ces clés sont lues dans modules/<id>/<langue>/module.txt ; tout
 # fichier absent de modules/<id>/<langue>/ reste en français.
 CLES_TRADUISIBLES <- c("objet", "libelle", "titre", "source", "ligne", "description",
-                       "nom_lignes", "compter", "code_libre", "dashboard_titre",
+                       "nom_lignes", "code_libre", "dashboard_titre",
                        "demarrage_python", "fichier", "separateur")
 
 read_module_langs <- function(B, app_dir = ".") {
@@ -154,10 +153,7 @@ info <- function(module, lang = langue()) {
   if (is.null(L)) return(B)
   m <- L$meta
   for (k in intersect(names(m), CLES_TRADUISIBLES)) {
-    B[[k]] <- switch(k,
-      compter = parse_named_list(m$compter),
-      code_libre = gsub("\\n", "\n", m$code_libre, fixed = TRUE),
-      m[[k]])
+    B[[k]] <- if (k == "code_libre") gsub("\\n", "\n", m$code_libre, fixed = TRUE) else m[[k]]
   }
   if (!is.null(m$demarrage_python)) B$meta$demarrage_python <- m$demarrage_python
   if (!is.null(L$data)) B$data <- L$data

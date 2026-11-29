@@ -4,7 +4,8 @@
 #  - chaque piste de découverte
 #  - chaque correction d'exercice
 # Un échec signifie qu'un étudiant verrait une erreur : à corriger.
-#   Rscript tests/test_contenus.R [--verbose]
+#   Rscript tests/test_contenus.R [--verbose] [--hors-ligne]
+# --hors-ligne : saute les leçons qui téléchargent des données (Eurostat).
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -14,11 +15,14 @@ for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
 options(atelier.tous_modules = TRUE)   # le moteur R est testé sur ses modules, même inactifs
 sandbox_init(); load_modules()
 # facultatif : ne tester qu'un module -> Rscript tests/test_contenus.R meteo
-args <- setdiff(commandArgs(TRUE), "--verbose")
+args <- setdiff(commandArgs(TRUE), c("--verbose", "--hors-ligne"))
 modules_testes <- if (length(args)) intersect(args, names(MODULES)) else names(MODULES)
 # les modules Python : tests/test_python.py
 modules_testes <- Filter(function(b) !est_python(b), modules_testes)
 verbose <- "--verbose" %in% commandArgs(TRUE)
+hors_ligne <- "--hors-ligne" %in% commandArgs(TRUE)
+telecharge <- function(L) any(grepl("get_eurostat|search_eurostat",
+  unlist(lapply(L$cards, function(k) lapply(k$segments, function(s) s$code %||% "")))))
 
 fails <- 0; n_runs <- 0; t_total <- 0
 report <- function(where, run) {
@@ -40,6 +44,7 @@ for (b in modules_testes) {
   cat("\n========== Module :", b, "==========\n")
   lessons <- read_course(module_path(b, "cours"))
   for (L in lessons) {
+    if (hors_ligne && telecharge(L)) { cat("(sautée, hors ligne :", L$id, ")\n"); next }
     env <- sandbox_new_env(module_datasets(b))
     for (k in seq_along(L$cards)) {
       for (s in L$cards[[k]]$segments) {

@@ -10,15 +10,15 @@ fichier: BDD_NAIS.rds
 
 # Affichage
 libelle: Naissances
-titre: Naissances en France, 2021
+titre: R et le tidyverse : les naissances en France, 2021
+description: Le cours R d'origine : filtrer, compter, regrouper, croiser et représenter avec dplyr et ggplot2, puis tableaux gt, cartes, fusions, fonctions et données Eurostat. Sur les 740 000 naissances de 2021 (INSEE).
 source: INSEE, fichier détail de l'état civil
 ligne: une naissance
 icone: baby
 ordre: 1
 
-# Page d'accueil : chiffres clés (nom = colonne dont on compte les valeurs distinctes)
+# Pied de la carte d'accueil
 nom_lignes: naissances
-compter: départements = DEPNAIS
 
 # Tables complémentaires disponibles dans le bac à sable (fichiers .rds cherchés
 # dans ce dossier, puis dans data/)

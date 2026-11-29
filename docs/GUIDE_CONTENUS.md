@@ -31,6 +31,7 @@ atelier.txt           titre et icône de l'application
    Rscript tests/test_contenus.R            # résumé : 0 échec attendu
    Rscript tests/test_contenus.R --verbose  # détail carte par carte, avec la durée
    Rscript tests/test_contenus.R meteo      # un seul module
+   Rscript tests/test_contenus.R --hors-ligne  # sans les leçons qui téléchargent (Eurostat)
    Rscript tests/test_modules.R             # description des modules et dashboards
    ```
 
@@ -88,21 +89,22 @@ Une ligne = `clé: valeur`. Les lignes qui commencent par `#` sont des commentai
 | `fichier` | fichier de données, dans le dossier du module (ou dans `data/`) : `.rds` ou `.csv` | `<objet>.rds` |
 | `separateur` | séparateur d'un CSV : `;` (lu avec `read_csv2()`, virgule décimale) ou `,` (`read_csv()`) | détecté sur la première ligne |
 | `actif` | `non` pour désactiver le module sans supprimer ses fichiers (il n'est ni chargé ni proposé) | `oui` |
-| `libelle` | nom court, dans le sélecteur du haut | nom du dossier |
-| `titre` | titre complet (accueil, dictionnaire, visite) | `libelle` |
-| `description` | une phrase de présentation sur la page d'accueil | aucune |
+| `libelle` | nom court : sélecteur du haut et surtitre de la carte d'accueil | nom du dossier |
+| `titre` | titre du cours (carte d'accueil, dictionnaire, visite) | `libelle` |
+| `description` | ce que le cours apprend, en deux ou trois phrases (carte d'accueil) | aucune |
 | `source` | source des données | aucune |
 | `ligne` | ce que représente une ligne (« une naissance ») | « une observation » |
 | `icone` | icône [Font Awesome](https://fontawesome.com/search?o=r&m=free) (`baby`, `cloud-sun`, `briefcase`…) | `database` |
 | `ordre` | position dans le sélecteur et sur l'accueil (1, 2, 3…) | ordre alphabétique, après les modules numérotés |
-| `nom_lignes` | libellé du nombre de lignes sur l'accueil (« naissances ») | « lignes » |
-| `compter` | chiffres clés de l'accueil : nombre de valeurs distinctes d'une colonne, `libellé = COLONNE`, séparés par des virgules | aucun |
+| `nom_lignes` | libellé du nombre de lignes, en pied de carte (« naissances ») | « lignes » |
 | `extras` | tables complémentaires disponibles dans le bac à sable (§6), séparées par des virgules | aucune |
 | `code_libre` | code proposé dans le bac à sable libre ; `\n` = retour à la ligne | `<objet> \|> glimpse()` |
 | `dashboard_titre` | titre du tableau de bord | `titre` |
 | `langage` | `r` ou `python` (voir « Un module Python ») | `r` |
 | `dossier_python` | module Python : dossier copié dans le dossier de travail de l'étudiant | `fichiers` |
 | `demarrage_python` | module Python : fichier `.py` (dans `dossier_python`) exécuté en silence au début de chaque leçon, piste et exercice, pour précharger les tables | aucun |
+
+**La carte du module, sur l'accueil**, montre l'icône, le langage, `libelle`, `titre` et `description`, puis le nombre de leçons, de pistes et d'exercices (comptés dans les fichiers), la présence d'un dashboard, et en pied de carte la table (`objet`, lignes × variables) et sa `source`. La `description` est donc le texte qui présente le cours : dites ce qu'on y apprend et pour qui.
 
 Exemple complet : `modules/naissances/module.txt`.
 
@@ -574,7 +576,7 @@ modules/communes_py/
 ```
 
 - **Tout fichier absent est pris en français.** On peut donc traduire progressivement ; un bandeau prévient l'étudiant quand une leçon n'est pas encore traduite.
-- Dans `nl/module.txt`, seules ces clés sont lues : `objet`, `libelle`, `titre`, `source`, `ligne`, `description`, `nom_lignes`, `compter`, `code_libre`, `dashboard_titre`, `demarrage_python`, `fichier`, `separateur`. Un module peut ainsi utiliser une **table traduite** (colonnes et modalités en néerlandais) et un script de démarrage Python propre à la langue (`demarrage_nl.py`).
+- Dans `nl/module.txt`, seules ces clés sont lues : `objet`, `libelle`, `titre`, `source`, `ligne`, `description`, `nom_lignes`, `code_libre`, `dashboard_titre`, `demarrage_python`, `fichier`, `separateur`. Un module peut ainsi utiliser une **table traduite** (colonnes et modalités en néerlandais) et un script de démarrage Python propre à la langue (`demarrage_nl.py`).
 - **Ne traduisez pas la structure** : les marqueurs `::: usage`, `::: piege`, `::: note`, `::: etape`, `::: sas`, les modes de code (```` ```python erreur ````, `norun`, `setup`) et les métadonnées des exercices (`niveau:`, `theme:`, `groupe:`, `verif:`) restent tels quels. Les sous-titres des exercices peuvent être traduits (`## Opgave`, `## Hint`, `## Voorbereiding`, `## Startcode`, `## Oplossing`, `## Commentaar` ; en anglais `## Question`, `## Hint`, `## Preparation`, `## Starting code`, `## Solution`, `## Comment`).
 - **Les exercices gardent le même ordre** dans toutes les langues : la progression de l'étudiant est commune.
 - **Visite guidée** : `content/tour_nl.md`, `content/tour_en.md` (à défaut, `tour_fr.md`).

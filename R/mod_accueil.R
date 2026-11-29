@@ -61,22 +61,31 @@ mod_accueil_server <- function(id, main_session, module_input_id = "module") {
     output$modules <- renderUI({
       cur <- main_session$input[[module_input_id]]
       carte_module <- function(b) {
-        B <- info(b); D <- B$data
-        chiffres <- c(stats::setNames(list(format(nrow(D), big.mark = " ")), B$nom_lignes),
-                      stats::setNames(list(ncol(D)), tr("accueil.variables")),
-                      lapply(B$compter, function(col)
-                        if (col %in% names(D)) dplyr::n_distinct(D[[col]]) else "?"))
+        B <- info(b); D <- B$data; actif <- identical(cur, b)
+        contenu <- c(lecons = length(cours_de(b)), pistes = length(pistes_de(b)),
+                     exercices = length(exercices_de(b)))
+        icones <- c(lecons = "book-open", pistes = "flask", exercices = "pen-to-square")
         tags$button(
-          type = "button", class = paste("module-card", if (identical(cur, b)) "active"),
+          type = "button", class = paste("module-card", if (actif) "active"),
           onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'})", session$ns("choisir"), b),
-          div(class = "module-head", icon(B$icone), span(B$titre)),
-          div(class = "module-meta", tags$code(B$objet), " · ", tr("accueil.une_ligne"), " ", B$ligne),
+          div(class = "module-top",
+              div(class = "module-icon", icon(B$icone)),
+              div(class = "module-kicker",
+                  span(class = paste("module-lang", B$langage), if (est_python(b)) "Python" else "R"),
+                  B$libelle),
+              if (actif) span(class = "module-active", icon("check"), tr("accueil.selectionnee"))),
+          div(class = "module-head", B$titre),
           if (nzchar(B$description)) div(class = "module-desc", B$description),
-          div(class = "module-chiffres",
-              lapply(names(chiffres), function(n) div(div(class = "bc-val", chiffres[[n]]),
-                                                     div(class = "bc-lab", n)))),
-          if (nzchar(B$source)) div(class = "module-source", tr("accueil.source"), " ", B$source),
-          if (identical(cur, b)) div(class = "module-active", icon("check"), " ", tr("accueil.selectionnee"))
+          div(class = "module-contenu",
+              lapply(names(contenu)[contenu > 0], function(k)
+                span(icon(icones[[k]]), tags$b(contenu[[k]]), tr(paste0("accueil.n_", k)))),
+              if (!is.null(B$dash_env))
+                span(icon("chart-line"), tr("onglet.dashboard"))),
+          div(class = "module-donnees",
+              div(icon("table"), tags$code(B$objet), " ",
+                  format(nrow(D), big.mark = " "), " ", B$nom_lignes, " × ",
+                  ncol(D), " ", tr("accueil.variables")),
+              if (nzchar(B$source)) div(class = "module-source", tr("accueil.source"), " ", B$source))
         )
       }
       div(class = "modules", lapply(names(MODULES), carte_module))

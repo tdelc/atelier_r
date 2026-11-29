@@ -79,13 +79,15 @@ Toutes les clés de `module.txt`, et le format des leçons, diapositives, pistes
 
 ```
 Rscript tests/test_modules.R            # modules, dashboards, ajout d'un module
-Rscript tests/test_contenus.R           # tout le contenu R (ou : … meteo)
+Rscript tests/test_contenus.R           # tout le contenu R (ou : … meteo ; --hors-ligne : sans Eurostat)
 Rscript tests/test_verification.R       # vérification automatique des exercices R
 Rscript tests/test_sandbox.R            # sécurité du bac à sable
 python tests/test_python.py             # tout le contenu Python (Python du poste)
 node tests/test_python_navigateur.js    # le même, dans un navigateur (application lancée)
 python tests/test_traductions.py        # textes manquants, structure, traductions périmées
 ```
+
+Ces tests tournent sur GitHub à chaque push ou merge sur `main` et `dev`, et sur chaque pull request (`.github/workflows/tests.yml`, onglet **Actions** du dépôt). Seules les leçons Eurostat, qui dépendent du réseau, peuvent échouer sans bloquer.
 
 ## Langues
 

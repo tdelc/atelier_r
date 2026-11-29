@@ -13,14 +13,13 @@ fichier: fichiers/donnees/personnes_2025.csv
 separateur: ;
 
 libelle: Citoyens
-titre: Python par la table : pauvreté et chômage, 2025
-description: Un échantillon d'enquête fictif de 13 683 personnes dans 6 000 ménages, avec pondérations : revenus, risque de pauvreté, chômage, par région et classe d'âge. Puis le couplage avec des extraits administratifs pseudonymisés (Registre national, ONEM, SPF Finances, CPAS).
+titre: Python par la table : pauvreté et chômage
+description: Le même parcours, appliqué aux statistiques sociales : revenus, risque de pauvreté et chômage par région, âge et type de ménage, sur un échantillon d'enquête pondéré. Puis le couplage avec des fichiers administratifs pseudonymisés (Registre national, ONEM, SPF Finances, CPAS).
 source: Données fictives, simulées pour l'atelier (communes, NUTS et fusions de communes réelles)
 ligne: une personne de l'échantillon
 icone: people-group
 ordre: 6
 nom_lignes: personnes
-compter: ménages = id_menage, communes = code_ins
 
 dossier_python: fichiers
 demarrage_python: demarrage.py

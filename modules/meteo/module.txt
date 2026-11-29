@@ -10,15 +10,15 @@ fichier: BDD_METEO.rds
 
 # Affichage
 libelle: Météo
-titre: Météo quotidienne de 13 villes, 2010-2026
+titre: R et le tidyverse : la météo de 13 villes, 2010-2026
+description: Le même cours R, sur des relevés quotidiens : filtrer, compter, regrouper, croiser et représenter avec dplyr et ggplot2, puis tableaux gt, cartes, fusions, fonctions et données Eurostat.
 source: meteostat.net
 ligne: une ville × un jour
 icone: cloud-sun
 ordre: 2
 
-# Page d'accueil : chiffres clés (nom = colonne dont on compte les valeurs distinctes)
+# Pied de la carte d'accueil
 nom_lignes: relevés
-compter: villes = name
 
 # Tables complémentaires disponibles dans le bac à sable (fichiers .rds cherchés
 # dans ce dossier, puis dans data/)

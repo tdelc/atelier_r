@@ -46,14 +46,14 @@ ui <- function(req) {
   lang = lang,
   header = tagList(
     tags$head(
-      tags$link(rel = "stylesheet", href = "atelier.css"),
+      tags$link(rel = "stylesheet", href = asset("atelier.css")),
       tags$script(HTML(paste0("window.ATELIER_LANG = '", lang, "'; window.ATELIER_TXT = ",
                               json(tr_prefixe("js.")), ";"))),
-      tags$script(src = "atelier.js"),
+      tags$script(src = asset("atelier.js")),
       if (length(py_conf)) tagList(
         tags$script(HTML(paste0("window.ATELIER_PY = ", json(py_conf), "; window.ATELIER_PYTXT = ",
                                 json(tr_prefixe("py.")), ";"))),
-        tags$script(src = "python/atelier_py.js")),
+        tags$script(src = asset("python/atelier_py.js"))),
       tags$meta(name = "description", content = tr("app.description"))
     ),
     tour_assets()

@@ -197,3 +197,13 @@ python_modal <- function() {
                    htmltools::HTML(paste0("<p>", tr("py.attention"), "</p>")))
   )
 }
+
+# Adresse d'un fichier de www/ suivie d'une empreinte du code client : après
+# une mise à jour, les navigateurs rechargent CSS et JS au lieu de leur cache.
+ASSETS_VERSION <- local({
+  f <- sort(list.files("www", pattern = "\\.(css|js|py)$", recursive = TRUE, full.names = TRUE))
+  tmp <- tempfile(); writeLines(tools::md5sum(f), tmp)
+  on.exit(unlink(tmp))
+  substr(unname(tools::md5sum(tmp)), 1, 8)
+})
+asset <- function(f) paste0(f, "?v=", ASSETS_VERSION)

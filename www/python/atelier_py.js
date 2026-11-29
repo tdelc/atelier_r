@@ -18,7 +18,7 @@
   const chunkCache = {};    // key -> [html | undefined]  (résultats des leçons)
   const chunkRuns = {};     // key -> Promise
   const wurl = (document.currentScript && document.currentScript.src || "python/atelier_py.js")
-    .replace(/atelier_py\.js.*$/, "py_worker.js");
+    .replace("atelier_py.js", "py_worker.js");   // garde ?v= (cache)
 
   // --- Indicateur de chargement ---------------------------------------------
   function setStatus(text) {

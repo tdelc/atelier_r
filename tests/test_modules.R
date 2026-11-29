@@ -22,7 +22,6 @@ for (b in names(MODULES)) {
   B <- MODULES[[b]]
   expect(paste(b, ": données = tableau"), is.data.frame(B$data) && nrow(B$data) > 0)
   expect(paste(b, ": dictionnaire"), is.data.frame(B$dico) && "variable" %in% names(B$dico))
-  expect(paste(b, ": colonnes à compter présentes"), all(B$compter %in% names(B$data)))
   expect(paste(b, ": objet dans le bac à sable"), B$objet %in% names(module_datasets(b)))
   if (est_python(b)) {
     expect(paste(b, ": dossier Python"), dir.exists(module_path(b, B$dossier_python)))
@@ -51,7 +50,7 @@ app <- file.path(tempdir(), "app_test"); unlink(app, recursive = TRUE)
 dir.create(file.path(app, "modules", "fruits"), recursive = TRUE)
 dir.create(file.path(app, "data"))
 writeLines(c("# un module de test", "objet: BDD_FRUITS", "fichier: fruits.csv",
-             "titre: Des fruits", "compter: couleurs = couleur", "ordre: 1"),
+             "titre: Des fruits", "ordre: 1"),
            file.path(app, "modules", "fruits", "module.txt"))
 writeLines(c("nom;couleur;prix", "pomme;rouge;2,5", "banane;jaune;1,2", "fraise;rouge;4"),
            file.path(app, "modules", "fruits", "fruits.csv"))
