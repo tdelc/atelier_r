@@ -255,3 +255,55 @@ details.prep summary { cursor: pointer; color: var(--muted); }
 .non-traduit { display: inline-block; margin: .2rem 0 .6rem; padding: .25rem .7rem; border-radius: .4rem; background: #fff6ec; color: #8a5a1c; font-size: .85rem; }
 .callout-sas:lang(nl)::before { content: "Brug naar SAS"; }
 .callout-sas:lang(en)::before { content: "SAS bridge"; }
+
+/* --- Diapositives : cartes « format: slide » -------------------------------------- */
+.slide-deck { outline: none; }
+.slide-stage { position: relative; width: 100%; max-width: 1000px; aspect-ratio: 16 / 9; background: #fff;
+  border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 6px 22px rgba(31,58,95,.08);
+  overflow: hidden; container-type: inline-size; }
+.slide-frame { position: absolute; inset: 0; display: none; flex-direction: column; overflow: auto;
+  padding: 4.5cqw 6cqw; font-size: clamp(13px, 2.1cqw, 40px); line-height: 1.45; }
+.slide-frame.active { display: flex; animation: slide-in .25s ease; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(1.5%); } to { opacity: 1; transform: none; } }
+.slide-inner { margin: auto 0; }
+.slide-frame .card-text { max-width: none; }
+.slide-frame h1, .slide-frame h2 { font-size: 1.7em; color: var(--ink); font-weight: 700; margin: 0 0 .6em; line-height: 1.15; }
+.slide-frame h3 { font-size: 1.2em; color: var(--ink-2); margin: .4em 0 .4em; }
+.slide-frame p, .slide-frame li { margin-bottom: .35em; }
+.slide-frame ul, .slide-frame ol { padding-left: 1.2em; }
+.slide-frame table { font-size: .8em; }
+.slide-frame .chunk { font-size: .62em; margin: .5em 0; }
+.slide-frame .callout { font-size: .85em; }
+.slide-frame img, .slide-frame svg { max-width: 100%; height: auto; }
+/* apparition progressive : ::: incremental */
+.callout-incremental { background: none; border: 0; padding: 0; margin: .3em 0; font-size: inherit !important; }
+.slide-frame .fragment { opacity: 0; transform: translateY(.3em); transition: opacity .25s, transform .25s; }
+.slide-frame .fragment.visible { opacity: 1; transform: none; }
+/* phrase-clé : ::: centre */
+.callout-centre { background: none; border: 0; text-align: center; font-size: 1.45em !important; font-weight: 600;
+  color: var(--ink); padding: .4em 0; }
+/* colonnes : ::: colonnes … ||| … */
+.colonnes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4%; align-items: start; margin: .4em 0; }
+/* notes de l'orateur : ::: notes */
+.callout-notes { display: none; background: #fffbe6; border-left: 4px solid #d9a400; font-size: .7em !important; }
+.callout-notes::before { content: "Notes de l'orateur"; display: block; font-weight: 700; font-size: .8em;
+  text-transform: uppercase; letter-spacing: .04em; color: #8a6a00; margin-bottom: .2em; }
+.show-notes .callout-notes { display: block; }
+/* commandes */
+.slide-controls { display: flex; align-items: center; gap: .35rem; max-width: 1000px; margin-top: .55rem; }
+.slide-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.slide-btn:hover, .slide-btn.active { background: var(--ink); color: #fff; }
+.slide-btn:disabled { opacity: .35; }
+.slide-count { font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); min-width: 3.6em; text-align: center; }
+.slide-bar { flex: 1; height: 4px; background: #e6e2d8; border-radius: 2px; overflow: hidden; }
+.slide-bar-fill { height: 100%; background: var(--ink); transition: width .25s; }
+/* plein écran */
+.slide-deck:fullscreen { background: #15202c; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2vh 2vw; }
+.slide-deck:fullscreen .slide-stage { width: min(96vw, calc((100vh - 80px) * 16 / 9)); max-width: none; border: 0; }
+.slide-deck:fullscreen .slide-controls { width: min(96vw, calc((100vh - 80px) * 16 / 9)); max-width: none; }
+.slide-deck:fullscreen .slide-count { color: #c9d4e0; }
+/* petit écran : pas de format 16:9 imposé */
+@media (max-width: 640px) {
+  .slide-stage { aspect-ratio: auto; min-height: 70vh; }
+  .slide-frame { padding: 1.2rem; font-size: 15px; }
+}

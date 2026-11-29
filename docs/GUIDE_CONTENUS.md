@@ -227,6 +227,66 @@ L'erreur classique…
 
 À l'intérieur d'un encadré, tout le markdown fonctionne (tableaux, listes, code). **Pour un exemple de code non exécuté dans un encadré**, utilisez un bloc ```` ``` ```` **sans** le `r`.
 
+### Des cartes en diapositives
+
+Une carte peut s'afficher comme un **diaporama** plutôt que comme une page de texte : utile pour introduire une notion, montrer un schéma « avant / après », ou récapituler. Il suffit d'ajouter `format: slide` sous son titre ; une ligne `---` sépare deux diapositives, et `##` donne le titre de chacune.
+
+````markdown
+# Découper, calculer, rassembler
+format: slide
+
+## Une question « par groupe »
+
+::: incremental
+- **Découper** la base en groupes
+- **Calculer** dans chaque groupe
+- **Rassembler** : une ligne par groupe
+:::
+
+---
+
+## Avant, après
+
+::: colonnes
+### La base
+| SEXE | AGEMERE |
+|---|---|
+| 1 | 31 |
+|||
+### Le résultat
+| SEXE | AGE_MERE |
+|---|---|
+| 1 | 33 |
+:::
+
+---
+
+## En R
+
+```r
+BDD_NAIS |> group_by(SEXE) |> summarise(AGE_MERE = mean(AGEMERE))
+```
+
+::: notes
+Faire deviner le nombre de lignes du résultat avant d'exécuter.
+:::
+````
+
+- Pour mettre **toute une leçon** en diapositives : `format: slides` dans son en-tête (entre les `---` du haut).
+- Le code s'exécute comme dans une carte ordinaire, et le bouton « Modifier ce code dans Découverte » reste disponible.
+- Encadrés propres aux diapositives (ils fonctionnent aussi ailleurs) :
+
+| Encadré | Effet |
+|---|---|
+| `::: incremental` | les éléments de la liste apparaissent un à un, à chaque appui sur → |
+| `::: colonnes` | deux colonnes ou plus, séparées par une ligne `\|\|\|` (pas d'autre encadré à l'intérieur) |
+| `::: centre` | une phrase-clé, en grand, centrée |
+| `::: notes` | notes de l'orateur, masquées ; la touche **N** ou le bouton « Notes » les affiche |
+
+- **Navigation** : → et ← parcourent les éléments, puis les diapositives, puis passent à la carte suivante ou précédente (en revenant en arrière, on arrive sur la dernière diapositive). **F** ou le bouton ⛶ passe en plein écran, pour projeter ; Espace et Page suivante avancent aussi en plein écran.
+- La diapositive garde le format 16:9 et le texte s'agrandit avec elle : prévoyez **peu de texte** par diapositive (un titre, trois à cinq points, ou un bloc de code court). Si le contenu déborde, la diapositive défile.
+- Exemples : la première carte de « Mise en route » et de « Calculer par groupe », pour les deux bases.
+
 ---
 
 ## 2. Une piste (volet Découverte)

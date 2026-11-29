@@ -65,13 +65,76 @@ render_lesson_py <- function(base, lesson) {
   })
 }
 
+# --- Diapositives ------------------------------------------------------------------
+# Une carte s'affiche en diaporama si elle porte « format: slide » sous son
+# titre, ou si la leçon entière porte « format: slides » dans son en-tête.
+# Dans une telle carte, une ligne « --- » sépare deux diapositives ; « ## »
+# donne le titre d'une diapositive. Le code y est exécuté comme ailleurs.
+est_diaporama <- function(card, lesson) {
+  f <- tolower(card$meta$format %||% lesson$format %||% "")
+  f %in% c("slide", "slides", "diapo", "diapos")
+}
+
+# Les segments d'une carte, répartis en diapositives (un segment de texte
+# peut contenir plusieurs « --- »)
+slide_frames <- function(segments) {
+  frames <- list(list()); cur <- 1
+  for (s in segments) {
+    if (s$type != "text") { frames[[cur]][[length(frames[[cur]]) + 1]] <- s; next }
+    lines <- strsplit(s$md, "\n", fixed = TRUE)[[1]]
+    sep <- grepl("^---\\s*$", lines)
+    morceaux <- split(lines[!sep], cumsum(sep)[!sep])
+    for (k in seq_len(max(cumsum(sep)) + 1) - 1) {
+      if (k > 0) { cur <- cur + 1; frames[[cur]] <- list() }
+      md <- paste(morceaux[[as.character(k)]] %||% character(), collapse = "\n")
+      if (nzchar(trimws(md)))
+        frames[[cur]][[length(frames[[cur]]) + 1]] <- list(type = "text", md = md)
+    }
+  }
+  Filter(length, frames)
+}
+
+render_slides <- function(frames, render_segment) {
+  n <- length(frames)
+  sections <- lapply(seq_len(n), function(i)
+    htmltools::tags$section(class = paste("slide-frame", if (i == 1) "active"),
+                            `data-index` = i,
+                            htmltools::div(class = "slide-inner", lapply(frames[[i]], render_segment))))
+  btn <- function(action, ic, titre, ...) htmltools::tags$button(
+    type = "button", class = "btn btn-sm slide-btn", `data-slide` = action, title = titre,
+    shiny::icon(ic), ...)
+  htmltools::div(
+    class = "slide-deck", `data-n` = n, tabindex = "-1",
+    htmltools::div(class = "slide-stage", sections),
+    htmltools::div(class = "slide-controls",
+                   btn("prev", "chevron-left", "Diapositive précédente (←)"),
+                   htmltools::span(class = "slide-count", sprintf("1 / %d", n)),
+                   btn("next", "chevron-right", "Diapositive suivante (→)"),
+                   htmltools::div(class = "slide-bar", htmltools::div(class = "slide-bar-fill",
+                                                                      style = sprintf("width:%.1f%%", 100 / n))),
+                   btn("notes", "comment", "Notes de l'orateur (N)", " Notes"),
+                   btn("plein", "expand", "Plein écran (F)")))
+}
+
 # Exécute toute une leçon et renvoie le HTML de chaque carte
 render_lesson <- function(base, lesson, lang = langue()) {
   key <- paste(lang, base, lesson$id, sep = "/")
   if (!is.null(COURS_CACHE[[key]])) return(COURS_CACHE[[key]])
   if (est_python(base)) return(COURS_CACHE[[key]] <- render_lesson_py(base, lesson))
   env <- sandbox_new_env(base_datasets(base))
+  render_segment <- function(s) {
+    if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md)))
+    if (s$mode == "norun")
+      return(htmltools::div(class = "chunk chunk-norun", code_block(s$code),
+                            htmltools::div(class = "chunk-badge", "Non exécuté dans l'atelier")))
+    run <- sandbox_run(s$code, env)
+    if (s$mode == "setup") return(NULL)
+    htmltools::div(class = "chunk", render_run(run, show_source = TRUE, copy = TRUE))
+  }
   cards <- lapply(lesson$cards, function(card) {
+    if (est_diaporama(card, lesson))
+      return(as.character(render_slides(slide_frames(card$segments), render_segment)))
+
     parts <- lapply(card$segments, function(s) {
       if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md)))
       if (s$mode == "norun")

@@ -4,6 +4,71 @@ resume: Découper la base avec group_by() pour obtenir un résultat par modalit�
 partie: Les bases
 ---
 
+# Découper, calculer, rassembler
+format: slide
+
+## Une question « par groupe »
+
+On veut l'âge moyen de la mère, **pour chaque sexe** de l'enfant.
+
+::: incremental
+- **Découper** la base en groupes : une sous-table par modalité de `SEXE`
+- **Calculer** dans chaque groupe : un `summarise()`
+- **Rassembler** les résultats : **une ligne par groupe**
+:::
+
+---
+
+## Avant, après
+
+::: colonnes
+### La base : une ligne par observation
+
+| SEXE | AGEMERE |
+|---|---|
+| 1 | 31 |
+| 2 | 28 |
+| 1 | 35 |
+| 2 | 30 |
+
+|||
+
+### Le résultat : une ligne par groupe
+
+| SEXE | AGE_MERE |
+|---|---|
+| 1 | 33 |
+| 2 | 29 |
+:::
+
+::: note
+Chiffres inventés, pour l'illustration : le vrai calcul est sur la diapositive suivante.
+:::
+
+---
+
+## En R : group_by() puis summarise()
+
+```r
+BDD_NAIS |>
+  group_by(SEXE) |>
+  summarise(NB = n(), AGE_MERE = mean(AGEMERE))
+```
+
+Dans la vraie base, l'âge moyen de la mère est **le même** pour les garçons et pour les filles : les chiffres de la diapositive précédente étaient inventés.
+
+---
+
+## À retenir
+
+::: centre
+`group_by()` ne calcule rien : il **prépare** le découpage. C'est le verbe suivant qui calcule, dans chaque groupe.
+:::
+
+::: notes
+Faire deviner le nombre de lignes du résultat avant d'exécuter : autant de lignes que de modalités de la variable de regroupement.
+:::
+
 # group_by() : calculer dans chaque groupe
 
 ::: usage

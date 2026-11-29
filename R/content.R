@@ -24,6 +24,10 @@
 #                    ```r norun   affiché, non exécuté (ex. setwd)
 #                    ```r setup   exécuté, non affiché
 #
+#   Une carte en DIAPOSITIVES : « format: slide » sous son titre (ou
+#   « format: slides » dans l'en-tête pour toute la leçon) ; une ligne « --- »
+#   sépare deux diapositives, « ## » titre une diapositive.
+#
 # PISTES DE DÉCOUVERTE (bases/<base>/decouverte.md) : même format ; le
 # premier bloc ```r est le code de départ, le texte qui suit les idées à tester.
 #
@@ -126,6 +130,7 @@ read_lesson <- function(path) {
        titre = fm$meta$titre %||% id,
        resume = fm$meta$resume %||% "",
        partie = fm$meta$partie %||% "",
+       format = fm$meta$format,
        cards = cards)
 }
 
