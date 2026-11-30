@@ -133,6 +133,20 @@ sorted(os.listdir("sortie"))
 Chaque fichier contient des **taux agrégés**, jamais des lignes individuelles : c'est la règle pour tout ce qui sort d'un environnement de microdonnées.
 :::
 
+# Renvoyer plusieurs valeurs : un tuple
+
+Une fonction peut renvoyer plusieurs valeurs, séparées par une virgule : Python les range dans un **tuple**, que l'on déballe à l'appel.
+
+```python
+def seuil_pauvrete(t):
+    """Le revenu équivalent médian (pondéré) et le seuil de pauvreté à 60 %."""
+    mediane = mediane_ponderee(t["revenu_equivalent"], t["poids"])
+    return mediane, round(0.6 * mediane, 1)
+
+mediane, seuil = seuil_pauvrete(personnes)
+print("Médiane :", mediane, "- seuil :", seuil)
+```
+
 # Vérifier une fonction : assert
 
 `assert condition` ne dit rien si la condition est vraie, et arrête tout sinon. Vérifiez vos fonctions sur des cas dont vous connaissez la réponse.
@@ -150,4 +164,17 @@ print("Contrôles OK")
 
 ::: piege
 Avec des poids égaux, une médiane « au milieu » de quatre valeurs se discute (20, 30, ou 25 ?). Notre fonction prend la première valeur qui atteint la moitié : c'est une **convention**, à documenter, comme celle de tout logiciel.
+:::
+
+# Récapitulatif : quatre structures de Python
+
+| Structure | Écriture | Modifiable | Doublons | Dans ce cours |
+|---|---|---|---|---|
+| **liste** | `["Flandre", "Wallonie"]` | oui | oui | choisir des colonnes, `isin()`, `pd.concat([...])` |
+| **tuple** | `(13683, 17)` | non | oui | `shape`, `agg(n=("poids", "sum"))`, `suffixes=("", "_rn")`, renvoyer plusieurs valeurs |
+| **dictionnaire** | `{"chômeur": "actif"}` | oui | clés uniques | `rename()`, `dtype=`, `map()` |
+| **ensemble** | `set(...)` | oui | non | comparer des clés avant un couplage |
+
+::: note
+Avec pandas, la table fait l'essentiel du travail ; ces quatre structures servent à la **décrire** (quelles colonnes, quels types, quels recodages) et à la **contrôler** (quelles clés manquent).
 :::

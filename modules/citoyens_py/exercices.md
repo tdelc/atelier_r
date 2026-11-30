@@ -498,3 +498,44 @@ duckdb.sql("""
 
 ## Commentaire
 Les familles monoparentales (36,1 %) et les isolés (24,9 %) en tête. En SQL, une moyenne pondérée s'écrit toujours `SUM(x * poids) / SUM(poids)`.
+
+# Femmes et hommes dans la population, avec un dictionnaire
+niveau: 2
+groupe: Structures de Python
+theme: dictionnaire + map + pondération
+
+## Énoncé
+Ajoutez à `personnes` une colonne `genre` qui vaut `femme` ou `homme` selon `sexe` (`F`, `H`), à l'aide d'un dictionnaire et de `map()`. Puis estimez la **population** (somme des poids) de chaque genre, arrondie à l'unité, sous forme de table.
+
+## Indice
+`personnes["sexe"].map({"F": ..., "H": ...})`, puis `groupby("genre", as_index=False)["poids"].sum().round(0)`.
+
+## Correction
+```python
+personnes["genre"] = personnes["sexe"].map({"F": "femme", "H": "homme"})
+personnes.groupby("genre", as_index=False)["poids"].sum().round(0)
+```
+
+## Commentaire
+Environ 6,08 millions de femmes et 5,79 millions d'hommes. Le dictionnaire s'écrit ici directement dans `map()` : il ne sert qu'une fois.
+
+# Les ménages sans emploi où vit un chômeur
+niveau: 3
+groupe: Structures de Python
+theme: ensembles + différence
+
+## Énoncé
+Combien de ménages de l'échantillon comptent **au moins un chômeur**, mais **aucune personne en emploi** ?
+
+## Indice
+L'ensemble des `id_menage` des chômeurs, moins l'ensemble des `id_menage` des personnes en emploi, puis `len()`.
+
+## Correction
+```python
+avec_chomeur = set(personnes.query("statut == 'chômeur'")["id_menage"])
+avec_emploi = set(personnes.query("statut == 'en emploi'")["id_menage"])
+len(avec_chomeur - avec_emploi)
+```
+
+## Commentaire
+159 ménages sur les 483 où vit un chômeur : pour eux, aucun revenu du travail n'entre dans le ménage. Les 324 autres comptent aussi une personne en emploi (`len(avec_chomeur & avec_emploi)`). Ce sont des **ménages** de l'échantillon, sans pondération.

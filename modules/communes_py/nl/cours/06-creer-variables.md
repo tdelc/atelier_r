@@ -102,6 +102,41 @@ gemeenten[["gemeente", "gewest", "taal"]].head(3)
 Een waarde die niet in het woordenboek staat, wordt **ontbrekend** (`NaN`). Het is trouwens een vereenvoudiging: de Duitstalige gemeenten (arrondissement Verviers) worden hier als « Franstalig » ingedeeld. Controleer altijd met `value_counts(dropna=False)`.
 :::
 
+# Het woordenboek, in het kort
+
+Het woordenboek van `map()` is een volwaardige structuur van Python. We kwamen het al tegen zonder het te benoemen: `dtype={"nis_code": str}`, `rename(columns={"totaal": "bevolking"})`.
+
+```python
+taal = {"Vlaanderen": "Nederlandstalig", "Wallonië": "Franstalig",
+        "Brussel": "tweetalig"}
+
+print(taal["Wallonië"])                       # de waarde van een sleutel
+print("Vlaanderen" in taal)                   # bestaat de sleutel?
+print(taal.get("Ostbelgien", "onbekend"))     # een standaardwaarde als de sleutel ontbreekt
+
+taal["Ostbelgien"] = "Duitstalig"             # een paar toevoegen (of vervangen)
+print(list(taal.keys()))
+len(taal)
+```
+
+::: usage
+- Een woordenboek koppelt **sleutels** aan **waarden**, tussen accolades: `{sleutel: waarde, sleutel: waarde}`.
+- Sleutels zijn **uniek**: een bestaande sleutel opnieuw schrijven vervangt zijn waarde.
+- `taal["Ostbelgien"]` op een ontbrekende sleutel geeft een fout (`KeyError`); `.get(sleutel, standaard)` geeft de standaardwaarde terug.
+:::
+
+| In pandas | Het woordenboek koppelt… |
+|---|---|
+| `pd.read_csv(..., dtype={"nis_code": str})` | een kolom → haar type |
+| `.rename(columns={"totaal": "bevolking"})` | een oude naam → een nieuwe naam |
+| `.map({"Vlaanderen": "Nederlandstalig"})` | een waarde → haar nieuwe waarde |
+| `.fillna({"vrouwen": 0})` | een kolom → de waarde die ontbrekende waarden vervangt |
+| `pd.DataFrame({"provincie": [...], "n": [...]})` | een kolomnaam → haar inhoud |
+
+::: sas
+Een woordenboek gebruikt met `map()` speelt de rol van een **format**: `PROC FORMAT; VALUE $taal 'Vlaanderen'='Nederlandstalig' 'Wallonië'='Franstalig'; RUN;`
+:::
+
 # Een aandeel in de eigen groep: transform()
 
 Welk deel van de bevolking van zijn provincie vertegenwoordigt elke gemeente?

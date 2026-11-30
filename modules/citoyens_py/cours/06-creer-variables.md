@@ -27,6 +27,54 @@ personnes[["age", "revenu_equivalent", "revenu_mensuel", "ecart_seuil"]].head(3)
 `DATA personnes; SET personnes; revenu_mensuel = round(revenu_equivalent / 12); RUN;`
 :::
 
+# Recoder avec un dictionnaire : map()
+
+La population **active**, au sens du Bureau international du travail, réunit les personnes en emploi et les chômeurs. `.map()` remplace chaque valeur selon un **dictionnaire** `{ancienne: nouvelle}`.
+
+```python
+activite = {"en emploi": "actif", "chômeur": "actif",
+            "étudiant": "inactif", "retraité": "inactif", "inactif": "inactif",
+            "moins de 15 ans": "hors champ"}
+personnes["activite"] = personnes["statut"].map(activite)
+personnes["activite"].value_counts(dropna=False)
+```
+
+::: piege
+Un statut absent du dictionnaire devient **manquant** (`NaN`) : d'où `dropna=False`, qui les montre. Aucun ici, mais un nouveau statut dans la prochaine vague de l'enquête passerait inaperçu sans ce contrôle.
+:::
+
+# Le dictionnaire, en bref
+
+On a déjà croisé des dictionnaires sans les nommer : `dtype={"code_ins": str}`, `rename(columns={...})`.
+
+```python
+print(activite["chômeur"])                       # la valeur d'une clé
+print("pensionné" in activite)                   # la clé existe-t-elle ?
+print(activite.get("pensionné", "inconnu"))      # une valeur par défaut si la clé manque
+
+activite["pensionné"] = "inactif"                # ajouter (ou remplacer) une paire
+print(list(activite.keys()))
+len(activite)
+```
+
+::: usage
+- Un dictionnaire associe des **clés** à des **valeurs**, entre accolades : `{clé: valeur, clé: valeur}`.
+- Les clés sont **uniques** : écrire une clé qui existe déjà remplace sa valeur.
+- `activite["pensionné"]` sur une clé absente provoque une erreur (`KeyError`) ; `.get(clé, défaut)` renvoie la valeur par défaut.
+:::
+
+| Dans pandas | Le dictionnaire associe… |
+|---|---|
+| `pd.read_csv(..., dtype={"code_ins": str})` | une colonne → son type |
+| `.rename(columns={"poids": "ponderation"})` | un ancien nom → un nouveau nom |
+| `.map({"chômeur": "actif"})` | une valeur → sa nouvelle valeur |
+| `.fillna({"diplome": "sans objet"})` | une colonne → la valeur qui remplace les manquants |
+| `pd.DataFrame({"region": [...], "taux": [...]})` | un nom de colonne → son contenu |
+
+::: sas
+Un dictionnaire utilisé avec `map()` joue le rôle d'un **format** : `PROC FORMAT; VALUE $activite 'en emploi', 'chômeur'='actif' 'étudiant', 'retraité', 'inactif'='inactif'; RUN;`
+:::
+
 # Une condition : vrai ou faux
 
 ```python

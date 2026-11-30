@@ -81,6 +81,24 @@ Het resultaat lees je als `(rijen, kolommen)`. Een grootteorde helpt om een misl
 `shape` schrijf je **zonder haakjes**: het is een kenmerk van de tabel, geen actie. Acties (`head()`, `info()`…) hebben haakjes.
 :::
 
+# Een tuple: meerdere waarden samen
+
+`shape` geeft twee getallen tegelijk terug, tussen haakjes: dat is een **tuple**.
+
+```python
+grootte = gemeenten.shape
+print(grootte[0], "rijen en", grootte[1], "kolommen")
+
+rijen, kolommen = gemeenten.shape
+print(rijen, "gemeenten")
+```
+
+::: usage
+- Een tuple staat tussen **haakjes**: `(565, 8)`. Je leest een element via zijn **positie, die bij 0 begint**: `grootte[0]` is het aantal rijen, `grootte[1]` het aantal kolommen.
+- `rijen, kolommen = gemeenten.shape` **pakt** de tuple **uit**: elke waarde gaat naar haar variabele, in volgorde.
+- Een tuple kun je niet wijzigen: hij draagt enkele waarden die samenhoren. Je komt hem terug tegen in `agg()` en in functies.
+:::
+
 # info(): overzicht van alle kolommen
 
 ```python

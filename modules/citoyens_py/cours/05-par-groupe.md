@@ -15,7 +15,7 @@ partie: Les bases
 
 ::: usage
 - `groupby("region")` découpe la table en groupes ;
-- `agg(nom=("colonne", "fonction"))` calcule un indicateur par groupe et le nomme ;
+- `agg(nom=("colonne", "fonction"))` calcule un indicateur par groupe et le nomme ; entre parenthèses, `("colonne", "fonction")` est un **tuple** (leçon « Mise en route ») ;
 - `as_index=False` garde la région comme une colonne ordinaire.
 :::
 

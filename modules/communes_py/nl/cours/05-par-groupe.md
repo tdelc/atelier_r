@@ -32,7 +32,7 @@ gemeenten.groupby("provincie", as_index=False)["totaal"].sum()
 
 # Meerdere indicatoren per groep: agg()
 
-Je geeft elke indicator een naam: `naam=("kolom", "berekening")`.
+Je geeft elke indicator een naam: `naam=("kolom", "berekening")`. Tussen haakjes staat een **tuple** (les « Aan de slag »): de kolom, dan de berekening, altijd in die volgorde.
 
 ```python
 (gemeenten

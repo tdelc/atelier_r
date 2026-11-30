@@ -18,7 +18,7 @@ Le nombre d'entreprises, l'emploi et le chiffre d'affaires **par région** :
 
 ::: usage
 - `groupby("region")` découpe la table en groupes ;
-- `agg(nom=("colonne", "fonction"))` calcule un indicateur par groupe et le nomme ;
+- `agg(nom=("colonne", "fonction"))` calcule un indicateur par groupe et le nomme ; entre parenthèses, `("colonne", "fonction")` est un **tuple** (leçon « Mise en route ») ;
 - `as_index=False` garde la région comme une **colonne** ordinaire (sinon elle devient l'index).
 
 Fonctions courantes : `"count"`, `"sum"`, `"mean"`, `"median"`, `"min"`, `"max"`, `"nunique"`.

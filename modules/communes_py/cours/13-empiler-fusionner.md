@@ -58,6 +58,33 @@ noms = noms.rename(columns={"CD_MUNTY_REFNIS": "code_ins",
 noms.head(3)
 ```
 
+# Avant de fusionner : comparer les clés
+
+Un **ensemble** (*set*) est une collection **sans doublon** et sans ordre. C'est l'outil idéal pour comparer les clés de deux tables **avant** de les fusionner.
+
+```python
+cles_communes = set(communes["code_ins"])
+cles_noms = set(noms["code_ins"])
+
+print(len(communes), "lignes ->", len(cles_communes), "codes différents")
+print(len(noms), "lignes ->", len(cles_noms), "codes différents")
+print("Communes absentes de la nomenclature :", cles_communes - cles_noms)
+print("Codes présents des deux côtés :", len(cles_communes & cles_noms))
+```
+
+| Écriture | Résultat |
+|---|---|
+| `a - b` | les éléments de `a` absents de `b` |
+| `a & b` | les éléments communs |
+| `a \| b` | les éléments de l'un ou de l'autre |
+| `x in a` | vrai si `x` fait partie de `a` |
+
+**Lecture :** toutes les communes ont un code dans la nomenclature (`set()` : l'ensemble vide). Mais la nomenclature compte 919 lignes pour 678 codes différents : **certains codes y sont en double**. Retenez-le, c'est le piège de la fusion qui suit.
+
+::: note
+`set()` est aussi la façon d'écrire un ensemble vide : `{}` crée un **dictionnaire** vide.
+:::
+
 # merge() : la jointure
 
 ```python

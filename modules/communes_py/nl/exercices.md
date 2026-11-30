@@ -534,3 +534,45 @@ duckdb.sql("""
 
 ## Commentaar
 Luik (23) en Luxemburg (17) aan de top. Hetzelfde in pandas: `gemeenten.query("totaal < 5000").groupby("provincie").size().sort_values(ascending=False)`.
+
+# Het gewest hercoderen met een woordenboek
+niveau: 2
+groupe: Structuren van Python
+theme: woordenboek + map
+
+## Opgave
+Voeg aan `gemeenten` een kolom `afk` toe die `BRU`, `VLA` of `WAL` is naargelang het gewest, met een woordenboek en `map()`. Tel daarna de gemeenten per afkorting.
+
+## Hint
+`afk = {"Brussel": "BRU", ...}`, dan `gemeenten["gewest"].map(afk)`, dan `value_counts()`.
+
+## Oplossing
+```python
+afk = {"Brussel": "BRU", "Vlaanderen": "VLA", "Wallonië": "WAL"}
+gemeenten["afk"] = gemeenten["gewest"].map(afk)
+gemeenten["afk"].value_counts()
+```
+
+## Commentaar
+285 gemeenten in Vlaanderen, 261 in Wallonië, 19 in Brussel. Nuttige controle: `gemeenten["afk"].isna().sum()` moet 0 zijn; anders is een gewest verkeerd gespeld in het woordenboek.
+
+# De provincies met zowel zeer grote als zeer kleine gemeenten
+niveau: 3
+groupe: Structuren van Python
+theme: verzamelingen + &
+
+## Opgave
+Welke provincies tellen **zowel** minstens één gemeente met meer dan 50 000 inwoners **als** minstens één gemeente met minder dan 2 000 inwoners? Het resultaat is een **verzameling** van provincies.
+
+## Hint
+Maak twee verzamelingen met `set(gemeenten.query(...)["provincie"])` en houd dan de gemeenschappelijke elementen over met `&`.
+
+## Oplossing
+```python
+grote = set(gemeenten.query("totaal > 50000")["provincie"])
+kleine = set(gemeenten.query("totaal < 2000")["provincie"])
+grote & kleine
+```
+
+## Commentaar
+Limburg en West-Vlaanderen. Luxemburg heeft zeer kleine gemeenten, maar geen enkele met meer dan 50 000 inwoners. `kleine - grote` geeft precies de provincies met kleine gemeenten zonder grote stad.

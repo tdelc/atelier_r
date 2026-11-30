@@ -102,6 +102,41 @@ communes[["commune", "region", "langue"]].head(3)
 Une valeur absente du dictionnaire devient **manquante** (`NaN`). C'est d'ailleurs un raccourci : les communes germanophones (arrondissement de Verviers) sont classées ici « francophones ». Vérifiez toujours avec `value_counts(dropna=False)`.
 :::
 
+# Le dictionnaire, en bref
+
+Le dictionnaire de `map()` est une structure de Python à part entière. On l'a déjà croisé sans le nommer : `dtype={"code_ins": str}`, `rename(columns={"total": "population"})`.
+
+```python
+langue = {"Flandre": "néerlandophone", "Wallonie": "francophone",
+          "Bruxelles": "bilingue"}
+
+print(langue["Wallonie"])                     # la valeur d'une clé
+print("Flandre" in langue)                    # la clé existe-t-elle ?
+print(langue.get("Ostbelgien", "inconnue"))   # une valeur par défaut si la clé manque
+
+langue["Ostbelgien"] = "germanophone"         # ajouter (ou remplacer) une paire
+print(list(langue.keys()))
+len(langue)
+```
+
+::: usage
+- Un dictionnaire associe des **clés** à des **valeurs**, entre accolades : `{clé: valeur, clé: valeur}`.
+- Les clés sont **uniques** : écrire une clé qui existe déjà remplace sa valeur.
+- `langue["Ostbelgien"]` sur une clé absente provoque une erreur (`KeyError`) ; `.get(clé, défaut)` renvoie la valeur par défaut.
+:::
+
+| Dans pandas | Le dictionnaire associe… |
+|---|---|
+| `pd.read_csv(..., dtype={"code_ins": str})` | une colonne → son type |
+| `.rename(columns={"total": "population"})` | un ancien nom → un nouveau nom |
+| `.map({"Flandre": "néerlandophone"})` | une valeur → sa nouvelle valeur |
+| `.fillna({"femmes": 0})` | une colonne → la valeur qui remplace les manquants |
+| `pd.DataFrame({"province": [...], "n": [...]})` | un nom de colonne → son contenu |
+
+::: sas
+Un dictionnaire utilisé avec `map()` joue le rôle d'un **format** : `PROC FORMAT; VALUE $langue 'Flandre'='néerlandophone' 'Wallonie'='francophone'; RUN;`
+:::
+
 # Une part dans son groupe : transform()
 
 Quelle part de la population de sa province chaque commune représente-t-elle ?

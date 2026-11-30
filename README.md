@@ -15,7 +15,7 @@ Modules livrés :
 
 | Module | Langage | Contenu | Données |
 |---|---|---|---|
-| `communes_py` | Python | Python « par la table » pour les habitués de SAS : 16 leçons, 26 exercices (FR, NL) | Statbel |
+| `communes_py` | Python | Python « par la table » pour les habitués de SAS : 16 leçons, 28 exercices (FR, NL) | Statbel |
 | `entreprises_py` | Python | Chiffre d'affaires, emploi, NACE, région ; TVA trimestrielle, ONSS, NACE selon les sources | fictives |
 | `citoyens_py` | Python | Pauvreté, chômage, pondérations ; couplage aux fichiers administratifs pseudonymisés | fictives |
 | `communes_be` | Python | Support d'origine, en cinq demi-journées (FR, NL) | Statbel |

@@ -60,6 +60,53 @@ entreprises["taille"].value_counts().sort_index()
 Un format : `PROC FORMAT; VALUE taille 0='0 salarié' 1-9='1-9' 10-49='10-49' ...;`
 :::
 
+# Recoder avec un dictionnaire : map()
+
+Regrouper les formes juridiques en trois statuts : `.map()` remplace chaque valeur selon un **dictionnaire** `{ancienne: nouvelle}`.
+
+```python
+statut = {"SRL": "société", "SA": "société", "SC": "société",
+          "ASBL": "association", "Personne physique": "indépendant"}
+entreprises["statut"] = entreprises["forme"].map(statut)
+entreprises["statut"].value_counts(dropna=False)
+```
+
+::: piege
+Une forme absente du dictionnaire devient **manquante** (`NaN`) : d'où `dropna=False`, qui les montre. Aucune ici.
+:::
+
+# Le dictionnaire, en bref
+
+On a déjà croisé des dictionnaires sans les nommer : `dtype={"nace": str}`, `rename(columns={...})`.
+
+```python
+print(statut["ASBL"])                         # la valeur d'une clé
+print("SNC" in statut)                        # la clé existe-t-elle ?
+print(statut.get("SNC", "inconnu"))           # une valeur par défaut si la clé manque
+
+statut["SNC"] = "société"                     # ajouter (ou remplacer) une paire
+print(list(statut.keys()))
+len(statut)
+```
+
+::: usage
+- Un dictionnaire associe des **clés** à des **valeurs**, entre accolades : `{clé: valeur, clé: valeur}`.
+- Les clés sont **uniques** : écrire une clé qui existe déjà remplace sa valeur.
+- `statut["SNC"]` sur une clé absente provoque une erreur (`KeyError`) ; `.get(clé, défaut)` renvoie la valeur par défaut.
+:::
+
+| Dans pandas | Le dictionnaire associe… |
+|---|---|
+| `pd.read_csv(..., dtype={"nace": str})` | une colonne → son type |
+| `.rename(columns={"ca": "chiffre_affaires"})` | un ancien nom → un nouveau nom |
+| `.map({"SRL": "société"})` | une valeur → sa nouvelle valeur |
+| `.fillna({"ca": 0})` | une colonne → la valeur qui remplace les manquants |
+| `pd.DataFrame({"section": [...], "n": [...]})` | un nom de colonne → son contenu |
+
+::: sas
+Un dictionnaire utilisé avec `map()` joue le rôle d'un **format** : `PROC FORMAT; VALUE $statut 'SRL', 'SA', 'SC'='société' 'ASBL'='association'; RUN;`
+:::
+
 # Une condition : np.where()
 
 ```python

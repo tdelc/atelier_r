@@ -32,7 +32,7 @@ communes.groupby("province", as_index=False)["total"].sum()
 
 # Plusieurs indicateurs par groupe : agg()
 
-On nomme chaque indicateur : `nom=("colonne", "calcul")`.
+On nomme chaque indicateur : `nom=("colonne", "calcul")`. Entre parenthèses, c'est un **tuple** (leçon « Mise en route ») : la colonne, puis le calcul, toujours dans cet ordre.
 
 ```python
 (communes

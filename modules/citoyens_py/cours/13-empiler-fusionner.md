@@ -39,11 +39,39 @@ ris.head(3)
 `DATA ris; SET ris_bxl ris_fla ris_wal; RUN;`
 :::
 
-# Coupler au Registre national : merge()
+# Avant de coupler : comparer les clés
+
+Le Registre national donne l'adresse de chaque personne, sous le même pseudonyme `id_pseudo`. Avant de coupler, on compare les clés avec des **ensembles** (*set*) : des collections **sans doublon** et sans ordre.
 
 ```python
 rn = pd.read_csv("donnees/registre_national_2026.csv", sep=";",
                  dtype={"id_pseudo": str, "code_ins": str})
+
+cles_enquete = set(personnes["id_pseudo"])
+cles_rn = set(rn["id_pseudo"])
+
+print(len(personnes), "lignes ->", len(cles_enquete), "pseudonymes différents")
+print(len(rn), "lignes ->", len(cles_rn), "pseudonymes différents")
+print("Personnes de l'enquête absentes du registre :", len(cles_enquete - cles_rn))
+print("Présentes des deux côtés :", len(cles_enquete & cles_rn))
+```
+
+| Écriture | Résultat |
+|---|---|
+| `a - b` | les éléments de `a` absents de `b` |
+| `a & b` | les éléments communs |
+| `a \| b` | les éléments de l'un ou de l'autre |
+| `x in a` | vrai si `x` fait partie de `a` |
+
+**Lecture :** deux signaux d'alerte, **avant** toute fusion. Le registre compte 13 628 lignes pour 13 478 pseudonymes : certains y sont **en double**. Et 205 personnes de l'enquête n'y figurent pas.
+
+::: note
+`set()` est aussi la façon d'écrire un ensemble vide : `{}` crée un **dictionnaire** vide.
+:::
+
+# Coupler au Registre national : merge()
+
+```python
 avec_rn = personnes.merge(rn, on="id_pseudo", how="left", suffixes=("", "_rn"))
 print(len(personnes), "->", len(avec_rn))
 ```

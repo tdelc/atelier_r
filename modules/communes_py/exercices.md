@@ -534,3 +534,45 @@ duckdb.sql("""
 
 ## Commentaire
 Liège (23) et Luxembourg (17) en tête. La même chose en pandas : `communes.query("total < 5000").groupby("province").size().sort_values(ascending=False)`.
+
+# Recoder la région avec un dictionnaire
+niveau: 2
+groupe: Structures de Python
+theme: dictionnaire + map
+
+## Énoncé
+Ajoutez à `communes` une colonne `abrev` qui vaut `BRU`, `VLA` ou `WAL` selon la région, à l'aide d'un dictionnaire et de `map()`. Puis comptez les communes par abréviation.
+
+## Indice
+`abrev = {"Bruxelles": "BRU", ...}`, puis `communes["region"].map(abrev)`, puis `value_counts()`.
+
+## Correction
+```python
+abrev = {"Bruxelles": "BRU", "Flandre": "VLA", "Wallonie": "WAL"}
+communes["abrev"] = communes["region"].map(abrev)
+communes["abrev"].value_counts()
+```
+
+## Commentaire
+285 communes en Flandre, 261 en Wallonie, 19 à Bruxelles. Contrôle utile : `communes["abrev"].isna().sum()` doit valoir 0 ; sinon, une région est mal orthographiée dans le dictionnaire.
+
+# Les provinces qui ont à la fois de très grandes et de très petites communes
+niveau: 3
+groupe: Structures de Python
+theme: ensembles + &
+
+## Énoncé
+Quelles provinces comptent **à la fois** au moins une commune de plus de 50 000 habitants **et** au moins une commune de moins de 2 000 habitants ? Le résultat est un **ensemble** de provinces.
+
+## Indice
+Construisez deux ensembles avec `set(communes.query(...)["province"])`, puis gardez les éléments communs avec `&`.
+
+## Correction
+```python
+grandes = set(communes.query("total > 50000")["province"])
+petites = set(communes.query("total < 2000")["province"])
+grandes & petites
+```
+
+## Commentaire
+Le Limbourg et la Flandre occidentale. Le Luxembourg a de très petites communes, mais aucune de plus de 50 000 habitants. `petites - grandes` donne justement les provinces de petites communes sans grande ville.

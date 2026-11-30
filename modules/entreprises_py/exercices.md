@@ -534,3 +534,46 @@ duckdb.sql("""
 
 ## Commentaire
 `WHERE` filtre les entreprises avant le regroupement, `HAVING` filtre les provinces après. La même chose en pandas : `query`, `groupby`, `agg`, puis `query`.
+
+# Trois statuts avec un dictionnaire
+niveau: 2
+groupe: Structures de Python
+theme: dictionnaire + map
+
+## Énoncé
+Ajoutez à `entreprises` une colonne `statut` : `société` pour les SRL, SA et SC, `association` pour les ASBL, `indépendant` pour les personnes physiques. Utilisez un dictionnaire et `map()`, puis comptez les entreprises par statut.
+
+## Indice
+`statut = {"SRL": "société", ...}`, puis `entreprises["forme"].map(statut)`, puis `value_counts()`.
+
+## Correction
+```python
+statut = {"SRL": "société", "SA": "société", "SC": "société",
+          "ASBL": "association", "Personne physique": "indépendant"}
+entreprises["statut"] = entreprises["forme"].map(statut)
+entreprises["statut"].value_counts()
+```
+
+## Commentaire
+8 807 sociétés, 2 832 indépendants, 361 associations. Contrôle utile : `entreprises["statut"].isna().sum()` doit valoir 0 ; sinon, une forme est absente du dictionnaire ou mal orthographiée.
+
+# Les sections sans grande entreprise
+niveau: 3
+groupe: Structures de Python
+theme: ensembles + différence
+
+## Énoncé
+Quelles sections NACE ne comptent **aucune** entreprise de 250 salariés ou plus ? Le résultat est un **ensemble** de codes de section.
+
+## Indice
+L'ensemble de toutes les sections, moins l'ensemble des sections qui ont au moins une entreprise de 250 salariés ou plus : `-`.
+
+## Correction
+```python
+toutes = set(entreprises["section"])
+avec_grande = set(entreprises.query("emploi >= 250")["section"])
+toutes - avec_grande
+```
+
+## Commentaire
+13 sections sur 17. Seules l'industrie (C), la finance (K), les services administratifs (N) et la santé (Q) ont au moins une entreprise de 250 salariés ou plus : `avec_grande` les donne directement.

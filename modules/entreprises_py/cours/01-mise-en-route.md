@@ -98,6 +98,24 @@ Une valeur manquante n'est pas un zéro. Une banque a un chiffre d'affaires, mai
 `PROC CONTENTS DATA=entreprises;`
 :::
 
+# Un tuple : plusieurs valeurs ensemble
+
+`shape` renvoie deux nombres à la fois, entre parenthèses : c'est un **tuple**.
+
+```python
+taille = entreprises.shape
+print(taille[0], "lignes et", taille[1], "colonnes")
+
+lignes, colonnes = entreprises.shape
+print(lignes, "entreprises")
+```
+
+::: usage
+- Un tuple s'écrit entre **parenthèses** : `(12000, 13)`. On lit un élément par sa **position, qui commence à 0** : `taille[0]` est le nombre de lignes, `taille[1]` celui des colonnes.
+- `lignes, colonnes = entreprises.shape` **déballe** le tuple : chaque valeur va dans sa variable, dans l'ordre.
+- Un tuple ne se modifie pas : il transporte quelques valeurs qui vont ensemble. On le retrouvera dans `agg()` et dans les fonctions.
+:::
+
 # Une colonne : entreprises["emploi"]
 
 ```python

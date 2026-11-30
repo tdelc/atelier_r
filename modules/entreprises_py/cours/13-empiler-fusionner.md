@@ -46,6 +46,35 @@ print(onss.shape)
 onss.head(3)
 ```
 
+# Avant de fusionner : comparer les clés
+
+Un **ensemble** (*set*) est une collection **sans doublon** et sans ordre. C'est l'outil idéal pour comparer les clés de deux tables **avant** de les fusionner.
+
+```python
+employeurs = entreprises.query("emploi > 0")
+cles_bce = set(employeurs["num_entreprise"])
+cles_onss = set(onss["num_entreprise"])
+
+print(len(employeurs), "lignes ->", len(cles_bce), "numéros différents")
+print(len(onss), "lignes ->", len(cles_onss), "numéros différents")
+print("Employeurs sans déclaration ONSS :", len(cles_bce - cles_onss))
+print("Numéros ONSS inconnus de notre table :", len(cles_onss - cles_bce))
+print("Présents des deux côtés :", len(cles_bce & cles_onss))
+```
+
+| Écriture | Résultat |
+|---|---|
+| `a - b` | les éléments de `a` absents de `b` |
+| `a & b` | les éléments communs |
+| `a \| b` | les éléments de l'un ou de l'autre |
+| `x in a` | vrai si `x` fait partie de `a` |
+
+**Lecture :** autant de numéros différents que de lignes, des deux côtés : chaque numéro n'apparaît qu'une fois, la fusion sera « un pour un ». Mais 4 employeurs n'ont pas de déclaration ONSS, et 6 numéros de l'ONSS sont inconnus : on sait **avant** de fusionner ce qu'il faudra expliquer.
+
+::: note
+`set()` est aussi la façon d'écrire un ensemble vide : `{}` crée un **dictionnaire** vide.
+:::
+
 # merge() : la jointure
 
 On ajoute à chaque employeur de `entreprises` ses ETP et sa NACE selon l'ONSS, en associant les lignes par le **numéro d'entreprise**.

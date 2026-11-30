@@ -81,6 +81,24 @@ Le résultat se lit `(lignes, colonnes)`. Un ordre de grandeur permet de détect
 `shape` s'écrit **sans parenthèses** : c'est une caractéristique de la table, pas une action. Les actions (`head()`, `info()`…) ont des parenthèses.
 :::
 
+# Un tuple : plusieurs valeurs ensemble
+
+`shape` renvoie deux nombres à la fois, entre parenthèses : c'est un **tuple**.
+
+```python
+taille = communes.shape
+print(taille[0], "lignes et", taille[1], "colonnes")
+
+lignes, colonnes = communes.shape
+print(lignes, "communes")
+```
+
+::: usage
+- Un tuple s'écrit entre **parenthèses** : `(565, 8)`. On lit un élément par sa **position, qui commence à 0** : `taille[0]` est le nombre de lignes, `taille[1]` celui des colonnes.
+- `lignes, colonnes = communes.shape` **déballe** le tuple : chaque valeur va dans sa variable, dans l'ordre.
+- Un tuple ne se modifie pas : il transporte quelques valeurs qui vont ensemble. On le retrouvera dans `agg()` et dans les fonctions.
+:::
+
 # info() : aperçu de toutes les colonnes
 
 ```python

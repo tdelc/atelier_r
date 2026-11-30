@@ -86,6 +86,24 @@ personnes.info()
 `PROC CONTENTS DATA=personnes;`
 :::
 
+# Un tuple : plusieurs valeurs ensemble
+
+`shape` renvoie deux nombres à la fois, entre parenthèses : c'est un **tuple**.
+
+```python
+taille = personnes.shape
+print(taille[0], "lignes et", taille[1], "colonnes")
+
+lignes, colonnes = personnes.shape
+print(lignes, "personnes interrogées")
+```
+
+::: usage
+- Un tuple s'écrit entre **parenthèses** : `(13683, 17)`. On lit un élément par sa **position, qui commence à 0** : `taille[0]` est le nombre de lignes, `taille[1]` celui des colonnes.
+- `lignes, colonnes = personnes.shape` **déballe** le tuple : chaque valeur va dans sa variable, dans l'ordre.
+- Un tuple ne se modifie pas : il transporte quelques valeurs qui vont ensemble. On le retrouvera dans `agg()` et dans les fonctions.
+:::
+
 # Un échantillon n'est pas la population
 
 ```python

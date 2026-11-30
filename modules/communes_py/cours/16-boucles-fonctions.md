@@ -119,6 +119,20 @@ pd.DataFrame(fiches)
 Pour ce calcul précis, un `groupby` aurait suffi (leçon « Calculer par groupe »). La fonction devient vraiment utile quand le traitement est **long** (lire, nettoyer, contrôler, exporter) et qu'on veut l'appliquer, identique, à chaque nouvelle livraison.
 :::
 
+# Renvoyer plusieurs valeurs : un tuple
+
+Une fonction peut renvoyer plusieurs valeurs, séparées par une virgule : Python les range dans un **tuple**, que l'on déballe à l'appel.
+
+```python
+def extremes(province):
+    """La plus petite et la plus grande population communale d'une province."""
+    t = communes.query("province == @province")
+    return int(t["total"].min()), int(t["total"].max())
+
+plus_petite, plus_grande = extremes("Namur")
+print(plus_petite, plus_grande)
+```
+
 # Vérifier une fonction : assert
 
 `assert condition` ne dit rien si la condition est vraie, et arrête tout sinon. Vérifiez une fonction sur un cas dont vous connaissez la réponse.
@@ -141,4 +155,17 @@ while population < 120000:
 
 ::: piege
 Avec pandas, on a rarement besoin de `while`. Une boucle `for` sur une liste connue s'arrête toujours.
+:::
+
+# Récapitulatif : quatre structures de Python
+
+| Structure | Écriture | Modifiable | Doublons | Dans ce cours |
+|---|---|---|---|---|
+| **liste** | `["Liège", "Namur"]` | oui | oui | choisir des colonnes, `isin()`, `pd.concat([...])` |
+| **tuple** | `(565, 8)` | non | oui | `shape`, `agg(n=("total", "sum"))`, renvoyer plusieurs valeurs |
+| **dictionnaire** | `{"Flandre": "NL"}` | oui | clés uniques | `rename()`, `dtype=`, `map()`, une fiche |
+| **ensemble** | `set(...)` | oui | non | comparer des clés avant une fusion |
+
+::: note
+Avec pandas, la table fait l'essentiel du travail ; ces quatre structures servent à la **décrire** (quelles colonnes, quels types, quels recodages) et à la **contrôler** (quelles clés manquent).
 :::

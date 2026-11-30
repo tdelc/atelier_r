@@ -119,6 +119,20 @@ pd.DataFrame(fiches)
 Voor deze precieze berekening had een `groupby` volstaan (les « Berekenen per groep »). De functie wordt pas echt nuttig wanneer de verwerking **lang** is (inlezen, opschonen, controleren, wegschrijven) en je ze, identiek, wilt toepassen op elke nieuwe levering.
 :::
 
+# Meerdere waarden teruggeven: een tuple
+
+Een functie kan meerdere waarden teruggeven, gescheiden door een komma: Python steekt ze in een **tuple**, die je bij de oproep uitpakt.
+
+```python
+def uitersten(provincie):
+    """De kleinste en de grootste gemeentelijke bevolking van een provincie."""
+    t = gemeenten.query("provincie == @provincie")
+    return int(t["totaal"].min()), int(t["totaal"].max())
+
+kleinste, grootste = uitersten("Namen")
+print(kleinste, grootste)
+```
+
 # Een functie controleren: assert
 
 `assert voorwaarde` zegt niets als de voorwaarde waar is, en stopt alles als ze onwaar is. Controleer een functie op een geval waarvan je het antwoord kent.
@@ -141,4 +155,17 @@ while bevolking < 120000:
 
 ::: piege
 Met pandas heb je zelden `while` nodig. Een `for`-lus over een gekende lijst stopt altijd.
+:::
+
+# Samenvatting: vier structuren van Python
+
+| Structuur | Schrijfwijze | Wijzigbaar | Dubbels | In deze cursus |
+|---|---|---|---|---|
+| **lijst** | `["Luik", "Namen"]` | ja | ja | kolommen kiezen, `isin()`, `pd.concat([...])` |
+| **tuple** | `(565, 8)` | nee | ja | `shape`, `agg(n=("totaal", "sum"))`, meerdere waarden teruggeven |
+| **woordenboek** | `{"Vlaanderen": "NL"}` | ja | unieke sleutels | `rename()`, `dtype=`, `map()`, een fiche |
+| **verzameling** | `set(...)` | ja | nee | sleutels vergelijken voor een koppeling |
+
+::: note
+Met pandas doet de tabel het meeste werk; deze vier structuren dienen om haar te **beschrijven** (welke kolommen, welke types, welke hercoderingen) en te **controleren** (welke sleutels ontbreken).
 :::

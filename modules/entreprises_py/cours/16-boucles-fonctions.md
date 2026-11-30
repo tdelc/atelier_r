@@ -154,6 +154,20 @@ sorted(os.listdir("sortie"))
 `f"sortie/entreprises_{region}.csv"` est un texte **à trous** (une *f-string*) : ce qui est entre accolades est remplacé par la valeur de la variable, comme `&region` dans une macro SAS.
 :::
 
+# Renvoyer plusieurs valeurs : un tuple
+
+Une fonction peut renvoyer plusieurs valeurs, séparées par une virgule : Python les range dans un **tuple**, que l'on déballe à l'appel.
+
+```python
+def taille_section(section):
+    """Le nombre d'entreprises et l'emploi total d'une section NACE."""
+    t = entreprises.query("section == @section")
+    return len(t), int(t["emploi"].sum())
+
+n, emploi = taille_section("I")
+print(n, "entreprises,", emploi, "salariés")
+```
+
 # Vérifier une fonction : assert
 
 `assert condition` ne dit rien si la condition est vraie, et arrête tout sinon. Vérifiez une fonction sur des cas dont vous connaissez la réponse.
@@ -164,3 +178,16 @@ assert cle_valide("9000019690") and not cle_valide("9000019691")
 assert fiche("I")["entreprises"] == len(entreprises.query("section == 'I'"))
 print("Contrôles OK")
 ```
+
+# Récapitulatif : quatre structures de Python
+
+| Structure | Écriture | Modifiable | Doublons | Dans ce cours |
+|---|---|---|---|---|
+| **liste** | `["C", "K"]` | oui | oui | choisir des colonnes, `isin()`, `pd.concat([...])` |
+| **tuple** | `(12000, 13)` | non | oui | `shape`, `agg(n=("emploi", "sum"))`, renvoyer plusieurs valeurs |
+| **dictionnaire** | `{"SRL": "société"}` | oui | clés uniques | `rename()`, `dtype=`, `map()`, une fiche |
+| **ensemble** | `set(...)` | oui | non | comparer des clés avant une fusion |
+
+::: note
+Avec pandas, la table fait l'essentiel du travail ; ces quatre structures servent à la **décrire** (quelles colonnes, quels types, quels recodages) et à la **contrôler** (quelles clés manquent).
+:::

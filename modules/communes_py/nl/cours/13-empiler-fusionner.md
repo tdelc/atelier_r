@@ -58,6 +58,33 @@ namen = namen.rename(columns={"CD_MUNTY_REFNIS": "nis_code",
 namen.head(3)
 ```
 
+# Voor het koppelen: de sleutels vergelijken
+
+Een **verzameling** (*set*) is een collectie **zonder dubbels** en zonder volgorde. Het ideale hulpmiddel om de sleutels van twee tabellen te vergelijken **voor** je ze koppelt.
+
+```python
+sleutels_gemeenten = set(gemeenten["nis_code"])
+sleutels_namen = set(namen["nis_code"])
+
+print(len(gemeenten), "rijen ->", len(sleutels_gemeenten), "verschillende codes")
+print(len(namen), "rijen ->", len(sleutels_namen), "verschillende codes")
+print("Gemeenten die niet in de nomenclatuur staan:", sleutels_gemeenten - sleutels_namen)
+print("Codes aan beide kanten:", len(sleutels_gemeenten & sleutels_namen))
+```
+
+| Schrijfwijze | Resultaat |
+|---|---|
+| `a - b` | de elementen van `a` die niet in `b` zitten |
+| `a & b` | de gemeenschappelijke elementen |
+| `a \| b` | de elementen van de ene of de andere |
+| `x in a` | waar als `x` tot `a` behoort |
+
+**Lezing:** alle gemeenten hebben een code in de nomenclatuur (`set()`: de lege verzameling). Maar de nomenclatuur telt 919 rijen voor 678 verschillende codes: **sommige codes komen er dubbel in voor**. Onthoud het: dat is de valkuil van de koppeling die volgt.
+
+::: note
+`set()` is ook de schrijfwijze van een lege verzameling: `{}` maakt een leeg **woordenboek**.
+:::
+
 # merge(): de koppeling
 
 ```python
