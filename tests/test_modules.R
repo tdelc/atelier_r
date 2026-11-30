@@ -101,7 +101,17 @@ expect("image dans le texte sans légende",
        !grepl("figure", as.character(md_to_html("Voir ![](images/poire.png) ici", "fruits", "fr"))))
 expect("réglages par défaut sans atelier.txt", identical(atelier_reglages(app)$titre, "Atelier R"))
 writeLines(c("titre: Mon atelier", "icone: python"), file.path(app, "atelier.txt"))
-expect("réglages lus dans atelier.txt", identical(atelier_reglages(app), list(titre = "Mon atelier", icone = "python")))
+expect("réglages lus dans atelier.txt", identical(atelier_reglages(app)[c("titre", "icone")], list(titre = "Mon atelier", icone = "python")))
+expect("tous les langages par défaut", length(atelier_reglages(app)$langages) == 0)
+dir.create(file.path(app, "modules", "serpent"))
+writeLines(c("objet: serpent", "fichier: serpent.csv", "langage: python"), file.path(app, "modules", "serpent", "module.txt"))
+writeLines(c("a;b", "1;2"), file.path(app, "modules", "serpent", "serpent.csv"))
+expect("sans « langages: », R et Python chargés", setequal(basename(list_modules(app)), c("fruits", "serpent")))
+writeLines(c("titre: Mon atelier", "langages: python"), file.path(app, "atelier.txt"))
+expect("« langages: python » ne charge que Python", identical(basename(list_modules(app)), "serpent"))
+writeLines(c("titre: Mon atelier", "langages: R, python"), file.path(app, "atelier.txt"))
+expect("« langages: R, python » charge les deux", setequal(basename(list_modules(app)), c("fruits", "serpent")))
+expect("les tests chargent tout", setequal(basename(list_modules(app, inactifs = TRUE)), c("archive", "fruits", "serpent")))
 MODULES <- BASES_SAUVE
 
 cat(sprintf("\n%d tests réussis, %d échecs\n", ok, ko)); if (ko) quit(status = 1)

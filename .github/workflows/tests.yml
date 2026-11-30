@@ -1,12 +1,13 @@
-# Les tests de l'atelier, à chaque push et à chaque merge sur main et dev,
-# et sur chaque pull request vers ces branches. Le détail : README, « Tester ».
+# Les tests de l'atelier, à chaque push et à chaque merge sur main, dev,
+# python et r, et sur chaque pull request vers ces branches. Sur python et r,
+# on vérifie aussi que manifest.json est à jour. Le détail : README.
 name: Tests
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, python, r]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, python, r]
   workflow_dispatch:
 
 concurrency:
@@ -47,6 +48,8 @@ jobs:
             any::commonmark
             any::jsonlite
             any::htmltools
+            any::giscoR
+            any::sf
       - name: Modules et dashboards
         run: Rscript tests/test_modules.R
       - name: Vérification des exercices
@@ -58,6 +61,9 @@ jobs:
       - name: Leçons Eurostat (réseau ; un échec ne bloque pas)
         continue-on-error: true
         run: Rscript tests/test_contenus.R
+      - name: manifest.json à jour (branches de déploiement)
+        if: contains(fromJSON('["python", "r"]'), github.ref_name) || contains(fromJSON('["python", "r"]'), github.base_ref)
+        run: Rscript deploiement/manifest.R --verifier
 
   python:
     name: Python (contenus, traductions)

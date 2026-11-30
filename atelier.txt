@@ -1,8 +1,10 @@
 # ============================================================================
 # Réglages généraux de l'atelier (une ligne = « clé: valeur »).
-#   titre   nom affiché en haut de l'écran et sur l'accueil
-#   icone   icône Font Awesome à côté du titre (python, r-project, chart-line…)
-# Fichier absent : « Atelier R », icône R.
+#   titre     nom affiché en haut de l'écran et sur l'accueil
+#   icone     icône Font Awesome à côté du titre (python, r-project, chart-line…)
+#   langages  modules chargés : r, python, ou « r, python » ; absent = tous
+# Fichier absent : « Atelier R », icône R, tous les modules.
+# Chaque branche de déploiement a le sien (README, « Branches et déploiement »).
 # ============================================================================
-titre: Atelier Python
-icone: python
+titre: Atelier
+icone: laptop-code

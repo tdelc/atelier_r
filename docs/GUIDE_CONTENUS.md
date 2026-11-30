@@ -18,7 +18,7 @@ modules/
     …
 data/                 tables partagées entre modules (CARTE_DEP…)
 content/tour_*.md     la visite guidée
-atelier.txt           titre et icône de l'application
+atelier.txt           titre, icône, langages chargés (R, Python)
 ```
 
 ---
@@ -89,7 +89,7 @@ Une ligne = `clé: valeur`. Les lignes qui commencent par `#` sont des commentai
 | `objet` | nom de l'objet R dans le code des étudiants (`BDD_CHOMAGE`) | `BDD_` + nom du dossier en majuscules |
 | `fichier` | fichier de données, dans le dossier du module (ou dans `data/`) : `.rds` ou `.csv` | `<objet>.rds` |
 | `separateur` | séparateur d'un CSV : `;` (lu avec `read_csv2()`, virgule décimale) ou `,` (`read_csv()`) | détecté sur la première ligne |
-| `actif` | `non` pour désactiver le module sans supprimer ses fichiers (il n'est ni chargé ni proposé) | `oui` |
+| `actif` | `non` pour désactiver le module sans supprimer ses fichiers (il n'est ni chargé ni proposé). La ligne `langages:` d'`atelier.txt` filtre aussi les modules par langage | `oui` |
 | `libelle` | nom court : sélecteur du haut et surtitre de la carte d'accueil | nom du dossier |
 | `titre` | titre du cours (carte d'accueil, dictionnaire, visite) | `libelle` |
 | `description` | ce que le cours apprend, en deux ou trois phrases (carte d'accueil) | aucune |

@@ -87,11 +87,17 @@ module_actif <- function(dir) {
   !a %in% c("non", "no", "false", "faux", "0", "nee")
 }
 
-# options(atelier.tous_modules = TRUE) charge aussi les modules inactifs (tests)
+module_langage <- function(dir) tolower(trimws(read_kv(file.path(dir, "module.txt"))$langage %||% "r"))
+
+# Modules chargés : actifs, et du langage choisi dans atelier.txt (« langages: »).
+# options(atelier.tous_modules = TRUE) les charge tous (tests).
 list_modules <- function(app_dir = ".", inactifs = getOption("atelier.tous_modules", FALSE)) {
   dirs <- list.dirs(file.path(app_dir, MODULES_DIR), recursive = FALSE, full.names = TRUE)
   dirs <- dirs[file.exists(file.path(dirs, "module.txt"))]
-  if (!isTRUE(inactifs)) dirs <- dirs[vapply(dirs, module_actif, TRUE)]
+  if (isTRUE(inactifs)) return(dirs)
+  dirs <- dirs[vapply(dirs, module_actif, TRUE)]
+  langages <- atelier_reglages(app_dir)$langages
+  if (length(langages)) dirs <- dirs[vapply(dirs, module_langage, "") %in% langages]
   dirs
 }
 
@@ -195,7 +201,9 @@ modules_objets <- function() vapply(MODULES, `[[`, "", "objet")
 atelier_reglages <- function(app_dir = ".") {
   f <- file.path(app_dir, "atelier.txt")
   m <- if (file.exists(f)) read_kv(f) else list()
-  list(titre = m$titre %||% "Atelier R", icone = m$icone %||% "r-project")
+  langages <- tolower(trimws(strsplit(m$langages %||% "", ",")[[1]]))
+  list(titre = m$titre %||% "Atelier R", icone = m$icone %||% "r-project",
+       langages = langages[nzchar(langages)])
 }
 
 langages_actifs <- function() unique(vapply(MODULES, `[[`, "", "langage"))

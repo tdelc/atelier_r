@@ -1,9 +1,6 @@
 # Description du module (clés : docs/GUIDE_CONTENUS.md, section A).
 # Le nom du dossier est l'identifiant du module.
 
-# Module désactivé : « actif: oui » pour le réactiver.
-actif: non
-
 # Nom de l'objet R dans le code des étudiants, et fichier de données
 objet: BDD_NAIS
 fichier: BDD_NAIS.rds

@@ -19,7 +19,8 @@ Modules livrés :
 | `entreprises_py` | Python | Chiffre d'affaires, emploi, NACE, région ; TVA trimestrielle, ONSS, NACE selon les sources | fictives |
 | `citoyens_py` | Python | Pauvreté, chômage, pondérations ; couplage aux fichiers administratifs pseudonymisés | fictives |
 | `communes_be` | Python | Support d'origine, en cinq demi-journées (FR, NL) | Statbel |
-| `naissances`, `meteo` | R | Le cours tidyverse (désactivés : `actif: non`) | INSEE, Meteostat |
+| `naissances`, `meteo` | R | Le cours tidyverse | INSEE, Meteostat |
+| `statactivisme` | R | Lire et produire des statistiques pour l'action militante (en cours d'écriture) | Eurostat |
 
 Les données fictives sont produites par `data-raw/preparer_entreprises_py.py` et `data-raw/preparer_citoyens_py.py` (graines fixes : elles se régénèrent à l'identique).
 
@@ -58,7 +59,7 @@ modules/
     nl/               les traductions                 (facultatif)
 data/                 tables partagées entre modules
 content/tour_*.md     la visite guidée
-atelier.txt           titre et icône de l'application
+atelier.txt           titre, icône, langages chargés
 ```
 
 Le minimum :
@@ -71,7 +72,7 @@ titre: Taux de chômage par région, 2000-2024
 ```
 
 - **Module Python** : `langage: python` ; voir le guide, « Un module Python ».
-- **Désactiver** un module sans le supprimer : `actif: non`.
+- **Désactiver** un module sans le supprimer : `actif: non`. Pour n'afficher que les modules R ou Python : `langages:` dans `atelier.txt` (voir « Branches et déploiement »).
 - Sans `dashboard.R` dans aucun module actif, l'onglet Dashboard disparaît.
 
 Toutes les clés de `module.txt`, et le format des leçons, diapositives, pistes, exercices, tableaux de bord et traductions : **`docs/GUIDE_CONTENUS.md`**.
@@ -107,9 +108,31 @@ Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisé
 
 **Déploiement**, en défense supplémentaire : utilisateur système sans droits, mémoire limitée (`MemoryMax=2G` dans systemd, `--memory` avec Docker), plusieurs processus pour une classe (un processus R exécute un calcul à la fois). Comptez environ 1 Go par processus.
 
+## Branches et déploiement
+
+| Branche | Rôle | `atelier.txt` |
+|---|---|---|
+| `dev` | version de travail : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
+| `python` | déploiement des cours Python | `langages: python` |
+| `r` | déploiement des cours R | `langages: r` |
+| `main` | ancienne version, conservée telle quelle | |
+
+On travaille **toujours sur `dev`**. Pour publier, on reporte `dev` sur la branche de déploiement, puis on régénère le manifest :
+
+```
+git checkout python
+git merge dev
+Rscript deploiement/manifest.R
+git commit -am "manifest" && git push
+```
+
+Seuls `atelier.txt` et `manifest.json` diffèrent d'une branche à l'autre : ne les modifiez pas sur `dev`, et le report ne crée pas de conflit. `deploiement/manifest.R` ne liste que les fichiers des modules chargés, avec les paquets et la version de R **de votre poste** : lancez-le là où l'application fonctionne. Sur `python` et `r`, les tests GitHub échouent si le manifest n'est plus à jour.
+
+Un paquet utilisé sans `library()` ni `paquet::fonction()` (par exemple via la liste du bac à sable) n'est pas détecté par le manifest : déclarez-le dans un fichier `dependances.R` du module (voir `modules/statactivisme/`).
+
 ## Déploiement
 
-- **shinyapps.io / Posit Connect** : `rsconnect::deployApp("atelier_r")`.
+- **Posit Connect** : déploiement depuis GitHub (branche `python` ou `r`, fichier `manifest.json`), ou `rsconnect::deployApp("atelier_r")`.
 - **Shiny Server** : copier le dossier dans `/srv/shiny-server/`, avec une locale UTF-8 (`LANG=C.UTF-8`).
 - Les fonds de carte sont dans `www/topojson/` ; seul Python dépend d'un CDN (Pyodide).
 
