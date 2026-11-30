@@ -3,8 +3,8 @@
 #   titre     nom affiché en haut de l'écran et sur l'accueil
 #   icone     icône Font Awesome à côté du titre (python, r-project, chart-line…)
 #   langages  modules chargés : r, python, ou « r, python » ; absent = tous
-# Fichier absent : « Atelier R », icône R, tous les modules.
-# Chaque branche de déploiement a le sien (README, « Branches et déploiement »).
+# Branche python : à ne pas reporter sur dev (README, « Branches et déploiement »).
 # ============================================================================
-titre: Atelier
-icone: laptop-code
+titre: Atelier Python
+icone: python
+langages: python
