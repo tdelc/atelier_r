@@ -1,0 +1,13 @@
+# Nederlandse versie van de module (alleen de vertaalde sleutels).
+
+objet: bevolking
+fichier: fichiers/gegevens/bevolking_gemeenten_2026.csv
+separateur: ;
+
+libelle: Gemeenten (oorspronkelijke cursus)
+titre: Python stap voor stap, in vijf halve dagen
+description: De oorspronkelijke cursus, opgebouwd als een klassikale opleiding: eerst de taal (types, structuren, voorwaarden, lussen, functies), daarna pandas om te inspecteren, op te schonen, te aggregeren en te koppelen, en DuckDB om te consolideren. Op de bevolkingsbestanden van Statbel.
+source: Statbel (Algemene Directie Statistiek)
+ligne: een gemeente
+nom_lignes: gemeenten
+code_libre: import pandas as pd\n\nbev = pd.read_csv("gegevens/bevolking_gemeenten_2026.csv", sep=";")\nbev.head()

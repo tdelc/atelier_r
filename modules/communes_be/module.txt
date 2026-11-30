@@ -1,0 +1,27 @@
+# ============================================================================
+# Module « communes_be » : le support Python d'origine, en cinq demi-journées
+# (clés : docs/GUIDE_CONTENUS.md, section A).
+# ============================================================================
+
+# Langage du cours : r (par défaut) ou python
+langage: python
+
+# Table de l'accueil et du dictionnaire
+objet: population
+fichier: fichiers/donnees/population_communes_2026.csv
+separateur: ;
+
+libelle: Communes (support d’origine)
+titre: Python pas à pas, en cinq demi-journées
+description: Le support d'origine, construit comme une formation en salle : d'abord le langage (types, structures, conditions, boucles, fonctions), puis pandas pour inspecter, nettoyer, agréger et fusionner, et DuckDB pour consolider. Sur les fichiers de population de Statbel.
+source: Statbel (Direction générale Statistique)
+ligne: une commune
+icone: python
+ordre: 7
+nom_lignes: communes
+
+# Dossier copié dans le dossier de travail Python (donnees/, referentiels/…)
+dossier_python: fichiers
+
+# Code proposé dans le bac à sable libre (\n = retour à la ligne)
+code_libre: import pandas as pd\n\npop = pd.read_csv("donnees/population_communes_2026.csv", sep=";")\npop.head()

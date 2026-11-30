@@ -1,0 +1,130 @@
+# Les tests de l'atelier, à chaque push et à chaque merge sur main, dev,
+# python et r, et sur chaque pull request vers ces branches. Sur python et r,
+# on vérifie aussi que manifest.json est à jour. Le détail : README.
+name: Tests
+
+on:
+  push:
+    branches: [main, dev, python, r]
+  pull_request:
+    branches: [main, dev, python, r]
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
+jobs:
+  r:
+    name: R (modules, bac à sable, contenus)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::shiny
+            any::bslib
+            any::dplyr
+            any::tidyr
+            any::readr
+            any::ggplot2
+            any::lubridate
+            any::stringr
+            any::forcats
+            any::scales
+            any::plotly
+            any::shinyAce
+            any::gt
+            any::eurostat
+            any::evaluate
+            any::commonmark
+            any::jsonlite
+            any::htmltools
+            any::giscoR
+            any::sf
+      - name: Modules et dashboards
+        run: Rscript tests/test_modules.R
+      - name: Vérification des exercices
+        run: Rscript tests/test_verification.R
+      - name: Sécurité du bac à sable
+        run: Rscript tests/test_sandbox.R
+      - name: Contenu R (sans les leçons Eurostat)
+        run: Rscript tests/test_contenus.R --hors-ligne
+      - name: Leçons Eurostat (réseau ; un échec ne bloque pas)
+        continue-on-error: true
+        run: Rscript tests/test_contenus.R
+      - name: manifest.json à jour (branches de déploiement)
+        if: contains(fromJSON('["python", "r"]'), github.ref_name) || contains(fromJSON('["python", "r"]'), github.base_ref)
+        run: Rscript deploiement/manifest.R --verifier
+
+  python:
+    name: Python (contenus, traductions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/workflows/tests.yml
+      - name: Paquets (les mêmes que dans le navigateur)
+        run: pip install pandas pyarrow numpy matplotlib seaborn openpyxl duckdb
+      - name: Contenu Python
+        run: python tests/test_python.py
+      - name: Traductions
+        run: python tests/test_traductions.py
+
+  navigateur:
+    name: Python dans le navigateur (Pyodide)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::shiny
+            any::bslib
+            any::dplyr
+            any::tidyr
+            any::readr
+            any::ggplot2
+            any::lubridate
+            any::stringr
+            any::forcats
+            any::scales
+            any::plotly
+            any::shinyAce
+            any::gt
+            any::eurostat
+            any::evaluate
+            any::commonmark
+            any::jsonlite
+            any::htmltools
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Playwright et Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Lancer l'application
+        run: |
+          Rscript -e 'shiny::runApp(".", port = 8765)' > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8765 > /dev/null && exit 0; sleep 2; done
+          cat app.log; exit 1
+      - name: Contenu Python dans Chromium
+        run: node tests/test_python_navigateur.js
+      - name: Journal de l'application
+        if: failure()
+        run: cat app.log || echo "(application non lancée)"

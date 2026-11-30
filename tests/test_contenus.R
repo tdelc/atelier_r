@@ -4,21 +4,25 @@
 #  - chaque piste de découverte
 #  - chaque correction d'exercice
 # Un échec signifie qu'un étudiant verrait une erreur : à corriger.
-#   Rscript tests/test_contenus.R [--verbose]
+#   Rscript tests/test_contenus.R [--verbose] [--hors-ligne]
+# --hors-ligne : saute les leçons qui téléchargent des données (Eurostat, giscoR).
 # ============================================================================
 
 suppressPackageStartupMessages({
   library(dplyr); library(tidyr); library(ggplot2); library(lubridate)
 })
 for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
-options(atelier.toutes_bases = TRUE)   # le moteur R est testé sur ses bases, même désactivées
-sandbox_init(); load_bases()
-# facultatif : ne tester qu'une base -> Rscript tests/test_contenus.R meteo
-args <- setdiff(commandArgs(TRUE), "--verbose")
-bases_testees <- if (length(args)) intersect(args, names(BASES)) else names(BASES)
-# les bases en Python sont testées par tests/test_python.py
-bases_testees <- Filter(function(b) !est_python(b), bases_testees)
+options(atelier.tous_modules = TRUE)   # le moteur R est testé sur ses modules, même inactifs
+sandbox_init(); load_modules()
+# facultatif : ne tester qu'un module -> Rscript tests/test_contenus.R meteo
+args <- setdiff(commandArgs(TRUE), c("--verbose", "--hors-ligne"))
+modules_testes <- if (length(args)) intersect(args, names(MODULES)) else names(MODULES)
+# les modules Python : tests/test_python.py
+modules_testes <- Filter(function(b) !est_python(b), modules_testes)
 verbose <- "--verbose" %in% commandArgs(TRUE)
+hors_ligne <- "--hors-ligne" %in% commandArgs(TRUE)
+telecharge <- function(L) any(grepl("get_eurostat|search_eurostat|gisco_get_",
+  unlist(lapply(L$cards, function(k) lapply(k$segments, function(s) s$code %||% "")))))
 
 fails <- 0; n_runs <- 0; t_total <- 0
 report <- function(where, run) {
@@ -36,11 +40,12 @@ report <- function(where, run) {
   if (length(warns) && verbose) cat("   ⚠", paste(warns, collapse = " | "), "\n")
 }
 
-for (b in bases_testees) {
-  cat("\n========== Base :", b, "==========\n")
-  lessons <- read_course(base_path(b, "cours"))
+for (b in modules_testes) {
+  cat("\n========== Module :", b, "==========\n")
+  lessons <- read_course(module_path(b, "cours"))
   for (L in lessons) {
-    env <- sandbox_new_env(base_datasets(b))
+    if (hors_ligne && telecharge(L)) { cat("(sautée, hors ligne :", L$id, ")\n"); next }
+    env <- sandbox_new_env(module_datasets(b))
     for (k in seq_along(L$cards)) {
       for (s in L$cards[[k]]$segments) {
         if (s$type != "code" || s$mode == "norun") next
@@ -49,17 +54,17 @@ for (b in bases_testees) {
       }
     }
   }
-  f <- base_path(b, "decouverte.md")
+  f <- module_path(b, "decouverte.md")
   pistes <- if (file.exists(f)) read_pistes(f) else list()
   for (p in pistes) {
-    env <- sandbox_new_env(base_datasets(b))
+    env <- sandbox_new_env(module_datasets(b))
     if (nzchar(p$setup)) report(paste("[découverte setup]", p$title), sandbox_run(p$setup, env))
     report(paste("[découverte]", p$title), sandbox_run(p$code, env))
   }
-  f <- base_path(b, "exercices.md")
+  f <- module_path(b, "exercices.md")
   exs <- if (file.exists(f)) read_exercises(f) else list()
   for (e in exs) {
-    env <- sandbox_new_env(base_datasets(b))
+    env <- sandbox_new_env(module_datasets(b))
     if (nzchar(e$preparation)) report(paste("[exercice prépa]", e$id, e$title), sandbox_run(e$preparation, env))
     r <- sandbox_run(e$correction, env)
     report(paste("[exercice]", e$id, e$title), r)

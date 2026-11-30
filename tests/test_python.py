@@ -1,5 +1,5 @@
 # ============================================================================
-# Exécute TOUT le contenu des bases en Python, avec le même moteur que dans
+# Exécute TOUT le contenu des modules Python, avec le même moteur que dans
 # le navigateur (www/python/runner.py), mais avec le Python de votre poste :
 #  - chaque bloc de chaque leçon, dans l'ordre (```python erreur : le bloc
 #    DOIT produire une erreur, c'est une erreur volontaire du cours) ;
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(APP, "www", "python"))
 os.environ.setdefault("MPLBACKEND", "Agg")
 
 
-def base_txt(path):
+def module_txt(path):
     meta = {}
     for l in open(path, encoding="utf-8"):
         if re.match(r"^\s*[A-Za-z_]\w*\s*:", l) and not l.lstrip().startswith("#"):
@@ -75,22 +75,22 @@ LANGUES = ["fr", "nl", "en"]
 
 
 def cibles():
-    """(base, langue, dossier du contenu, base.txt fusionné) pour chaque base
+    """(module, langue, dossier du contenu, module.txt fusionné) pour chaque module
     Python et chaque langue disponible : le français dans le dossier de la
-    base, les traductions dans bases/<base>/<langue>/ (seuls les fichiers
+    module, les traductions dans modules/<module>/<langue>/ (seuls les fichiers
     traduits sont exécutés ; ce qui manque est le contenu français, déjà testé)."""
-    for dir in sorted(glob.glob(os.path.join(APP, "bases", "*"))):
-        f = os.path.join(dir, "base.txt")
-        if not os.path.exists(f) or base_txt(f).get("langage", "r").lower() != "python":
+    for dir in sorted(glob.glob(os.path.join(APP, "modules", "*"))):
+        f = os.path.join(dir, "module.txt")
+        if not os.path.exists(f) or module_txt(f).get("langage", "r").lower() != "python":
             continue
-        meta = base_txt(f)
+        meta = module_txt(f)
         yield os.path.basename(dir), "fr", dir, dir, meta
         for lang in LANGUES[1:]:
             d = os.path.join(dir, lang)
             if os.path.isdir(d):
                 m = dict(meta)
-                if os.path.exists(os.path.join(d, "base.txt")):
-                    m.update(base_txt(os.path.join(d, "base.txt")))
+                if os.path.exists(os.path.join(d, "module.txt")):
+                    m.update(module_txt(os.path.join(d, "module.txt")))
                 yield os.path.basename(dir), lang, d, dir, m
 
 
@@ -128,8 +128,8 @@ def lire_exercices(contenu):
 def export_json():
     """Le contenu à exécuter, pour tests/test_python_navigateur.js."""
     out = []
-    for base, lang, contenu, dir, meta in cibles():
-        B = {"base": base, "lang": lang, "lecons": [], "exercices": lire_exercices(contenu)}
+    for module, lang, contenu, dir, meta in cibles():
+        B = {"module": module, "lang": lang, "lecons": [], "exercices": lire_exercices(contenu)}
         for path in sorted(glob.glob(os.path.join(contenu, "cours", "*.md"))):
             B["lecons"].append([{"code": c, "mode": m, "where": f"{os.path.basename(path)} carte {k}"}
                                 for k, card in enumerate(sections(read(path)), 1)
@@ -155,7 +155,7 @@ def main():
             fails += 1
             print("✗", where, ":", errs[0])
 
-    for base, lang, contenu, dir, meta in cibles():
+    for module, lang, contenu, dir, meta in cibles():
         # copie temporaire des fichiers : les écritures (sortie/) ne
         # touchent pas au dépôt, comme dans le navigateur
         travail = tempfile.mkdtemp(prefix="atelier_py_")
@@ -165,13 +165,13 @@ def main():
         sys.path.insert(0, travail)              # import outils_cours
         for mod in [m for m in sys.modules if m.startswith("outils_")]:
             sys.modules.pop(mod, None)
-        runner.DEMARRAGE = None                  # tables préchargées de la base
+        runner.DEMARRAGE = None                  # tables préchargées du module
         if meta.get("demarrage_python"):
             runner.set_demarrage(meta["demarrage_python"])
         runner.NAMESPACES.clear(); runner.SOLUTIONS.clear()
         for d in ["sortie", "uitvoer", "output"]:
             os.makedirs(d, exist_ok=True)
-        print(f"\n========== Base : {base} ({lang}) ==========")
+        print(f"\n========== Module : {module} ({lang}) ==========")
 
         lecons = sorted(glob.glob(os.path.join(contenu, "cours", "*.md")))
         for path in lecons:
@@ -198,13 +198,13 @@ def main():
         for e in exs:
             if not e["complet"]:
                 fails += 1; print("✗ exercice incomplet :", e["titre"]); continue
-            res = json.loads(runner.check(f"{base}/{lang}/{e['id']}", e["prep"], e["correction"], e["correction"]))
+            res = json.loads(runner.check(f"{module}/{lang}/{e['id']}", e["prep"], e["correction"], e["correction"]))
             report(f"[exercice] {e['id']} {e['titre']}", res)
             if e["verif"] == "valeur" and res["feedback"]["status"] != "ok":
                 fails += 1
                 print(f"✗ [exercice] {e['id']} {e['titre']} : correction refusée par la vérification "
                       f"({res['feedback']['message']})")
-        print(f"{base} ({lang}) : {len(lecons)} leçons, {len(pistes)} pistes, {len(exs)} exercices")
+        print(f"{module} ({lang}) : {len(lecons)} leçons, {len(pistes)} pistes, {len(exs)} exercices")
 
     print(f"\n{n} exécutions, {fails} échecs")
     sys.exit(1 if fails else 0)

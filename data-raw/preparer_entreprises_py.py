@@ -1,5 +1,5 @@
 # ============================================================================
-# preparer_entreprises_py.py — fichiers de la base « entreprises_py » (cours
+# preparer_entreprises_py.py — fichiers du module « entreprises_py » (cours
 # Python « par la table », côté entreprises). À lancer depuis le dossier de
 # l'application, après preparer_communes_py.py :
 #   python data-raw/preparer_entreprises_py.py
@@ -12,7 +12,7 @@
 # 0 ou 1, ils ne peuvent donc jamais désigner une vraie entreprise. Ils
 # respectent la clé de contrôle modulo 97, comme les vrais.
 #
-# Tables et fichiers produits (bases/entreprises_py/fichiers/) :
+# Tables et fichiers produits (modules/entreprises_py/fichiers/) :
 #   donnees/entreprises_2025.parquet / .csv   une ligne par entreprise (table
 #           préchargée « entreprises ») : NACE principale selon la BCE,
 #           localisation, forme, création, emploi salarié, chiffre d'affaires
@@ -29,8 +29,8 @@ import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(2025)
-D = "bases/entreprises_py/fichiers/"
-communes = pd.read_parquet("bases/communes_py/fichiers/donnees/communes_2026.parquet")
+D = "modules/entreprises_py/fichiers/"
+communes = pd.read_parquet("modules/communes_py/fichiers/donnees/communes_2026.parquet")
 
 SECTIONS = {
     "A": "Agriculture, sylviculture et pêche",
@@ -292,7 +292,7 @@ for c in nace["classe"]:
 corr = pd.DataFrame(corr, columns=["nace_2008", "nace_2025"])
 corr.to_csv(D + "referentiels/correspondance_nace_2008_2025.csv", sep=";", index=False, encoding="utf-8")
 
-shutil.copyfile("bases/communes_py/fichiers/referentiels/nuts_lau_2027.txt", D + "referentiels/nuts_lau_2027.txt")
+shutil.copyfile("modules/communes_py/fichiers/referentiels/nuts_lau_2027.txt", D + "referentiels/nuts_lau_2027.txt")
 entreprises.to_parquet(D + "donnees/entreprises_2025.parquet", index=False)
 entreprises.to_csv(D + "donnees/entreprises_2025.csv", sep=";", decimal=",", index=False, encoding="utf-8")
 

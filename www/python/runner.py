@@ -1,8 +1,6 @@
 # ============================================================================
-# runner.py — exécution d'une « cellule » Python, comme dans un notebook
-#
-# Ce fichier tourne DANS LE NAVIGATEUR de l'étudiant (Pyodide, dans un Web
-# Worker : voir py_worker.js). Il n'a aucun accès au serveur.
+# runner.py — exécution d'une « cellule » Python, dans le navigateur
+# (Pyodide, Web Worker : voir py_worker.js)
 #
 #   run(ns, code)          exécute le code dans l'espace de noms `ns` et
 #                          renvoie la liste des sorties : texte affiché,
@@ -21,9 +19,8 @@ SOLUTIONS = {}
 MAX_TEXT = 20000
 
 
-# Code exécuté en silence au début de chaque espace de noms : il précharge
-# les tables de la base (clé « demarrage_python » de base.txt), comme les
-# bases R sont déjà chargées dans le bac à sable.
+# Script exécuté en silence dans chaque nouvel espace de noms (tables
+# préchargées : clé « demarrage_python » de module.txt)
 DEMARRAGE = None
 
 
@@ -107,9 +104,8 @@ def _figures():
 
 # --- Messages d'erreur ------------------------------------------------------------
 
-# Textes affichés à l'étudiant. Les valeurs ci-dessous (français) servent par
-# défaut ; la page les remplace par ceux de sa langue au démarrage
-# (set_textes(), avec les clés « py.* » de i18n/interface.csv).
+# Textes « py.* » de i18n/interface.csv, envoyés par la page (set_textes) ;
+# les valeurs françaises ci-dessous servent par défaut
 TEXTES = {}
 
 
@@ -166,15 +162,11 @@ def _error(e):
 
 # --- Exécution ---------------------------------------------------------------------
 
-class _Capture(io.StringIO):
-    pass
-
-
 def _execute(name, code):
     """Exécute `code` ; renvoie (sorties, valeur de la dernière ligne, ok)."""
     g = _ns(name)
     items, value, ok = [], None, True
-    out, err = _Capture(), _Capture()
+    out, err = io.StringIO(), io.StringIO()
     old = sys.stdout, sys.stderr
     sys.stdout, sys.stderr = out, err
     caught = []

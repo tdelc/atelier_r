@@ -1,40 +1,11 @@
 # ============================================================================
-# content.R — lecture des contenus pédagogiques (fichiers markdown)
-#
-# Le contenu de chaque base est dans son dossier bases/<base>/ : on peut
-# corriger un texte, ajouter une carte, un exercice ou une base entière sans
-# toucher au code R de l'application.
-#
-# LEÇON (bases/<base>/cours/NN-nom.md) :
-#
-#   ---
-#   titre: Filtrer les lignes
-#   resume: Une phrase de présentation
-#   ---
-#
-#   # Titre de la carte
-#   Texte en markdown…
-#   ```r
-#   BDD_NAIS |> filter(DEPNAIS == "59")
-#   ```
-#   Commentaire après le résultat… (encadrés ::: usage / piege / note / etape)
-#
-#   Blocs de code :  ```r         exécuté et affiché (```python pour une base
-#                                 en Python, mêmes options norun / setup)
-#                    ```r norun   affiché, non exécuté (ex. setwd)
-#                    ```r setup   exécuté, non affiché
-#
-# PISTES DE DÉCOUVERTE (bases/<base>/decouverte.md) : même format ; le
-# premier bloc ```r est le code de départ, le texte qui suit les idées à tester.
-#
-# EXERCICES (bases/<base>/exercices.md) : une section « # » par exercice,
-# des métadonnées (niveau, theme, verif), puis des sous-sections « ## » :
-# Énoncé, Indice, Préparation, Code de départ, Correction, Commentaire.
+# content.R — lecture des contenus en markdown (leçons, pistes, exercices,
+# visite guidée). Formats : docs/GUIDE_CONTENUS.md, sections 1 à 3 et 8.
 # ============================================================================
 
 read_utf8 <- function(path) readLines(path, warn = FALSE, encoding = "UTF-8")
 
-# Sépare l'en-tête YAML simple (clé: valeur) du corps
+# En-tête « --- clé: valeur --- » et corps
 split_front_matter <- function(lines) {
   meta <- list()
   if (length(lines) && grepl("^---\\s*$", lines[1])) {
@@ -52,9 +23,7 @@ split_front_matter <- function(lines) {
   list(meta = meta, lines = lines)
 }
 
-# Découpe en sections selon un niveau de titre (# ou ##), en ignorant les
-# lignes à l'intérieur des blocs de code (les commentaires R commencent aussi
-# par #).
+# Sections d'un niveau de titre (# ou ##), hors blocs de code
 split_sections <- function(lines, level = 1) {
   pattern <- paste0("^", strrep("#", level), "\\s+\\S")
   in_code <- FALSE
@@ -74,7 +43,7 @@ split_sections <- function(lines, level = 1) {
   })
 }
 
-# Découpe un corps en segments texte / code
+# Segments texte et code (```r, ```python ; options norun, setup)
 split_segments <- function(lines) {
   segs <- list(); buf <- character(); in_code <- FALSE; mode <- "run"; code <- character()
   lang <- "r"
@@ -126,6 +95,7 @@ read_lesson <- function(path) {
        titre = fm$meta$titre %||% id,
        resume = fm$meta$resume %||% "",
        partie = fm$meta$partie %||% "",
+       format = fm$meta$format,
        cards = cards)
 }
 
@@ -136,7 +106,7 @@ read_course <- function(dir) {
   lessons
 }
 
-# Code exécuté (run + setup) d'une carte : utile pour reconstituer l'état
+# Code exécuté d'une carte (pour la rejouer dans Découverte)
 card_code <- function(card, modes = c("run", "setup")) {
   segs <- Filter(function(s) s$type == "code" && s$mode %in% modes, card$segments)
   vapply(segs, `[[`, "", "code")
@@ -167,8 +137,7 @@ read_pistes <- function(path) {
 
 # --- Exercices -------------------------------------------------------------------
 
-# Titres des sous-sections d'un exercice : en français, ou leur traduction
-# (une traduction peut écrire « ## Opgave » au lieu de « ## Énoncé »)
+# Sous-titres d'un exercice et leurs équivalents traduits
 SOUS_TITRES_EXERCICE <- list(
   "Énoncé" = c("Opgave", "Question"),
   "Indice" = c("Hint"),
@@ -212,7 +181,7 @@ read_exercises <- function(path) {
   exs
 }
 
-# --- Visite guidée (même format que vizsurvey) ---------------------------------
+# --- Visite guidée ---------------------------------------------------------------
 
 read_tour <- function(path) {
   in_comment <- FALSE
@@ -235,7 +204,6 @@ read_tour <- function(path) {
 }
 
 read_dictionary <- function(path) {
-  d <- utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8",
-                       fileEncoding = "UTF-8", check.names = FALSE)
-  d
+  utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8",
+                  fileEncoding = "UTF-8", check.names = FALSE)
 }

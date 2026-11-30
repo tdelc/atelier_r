@@ -4,9 +4,7 @@
 
 esc <- function(x) htmltools::htmlEscape(x)
 
-# --- Coloration syntaxique ------------------------------------------------------
-# On s'appuie sur l'analyseur de R lui-même (getParseData) : chaque morceau du
-# code reçoit une classe CSS selon son rôle (fonction, texte, nombre…).
+# --- Coloration syntaxique R (getParseData) -------------------------------------
 
 TOKEN_CLASS <- c(
   SYMBOL_FUNCTION_CALL = "tk-fn", STR_CONST = "tk-str", NUM_CONST = "tk-num",
@@ -51,8 +49,7 @@ highlight_r <- function(code) {
   paste(out, collapse = "")
 }
 
-# Coloration du code Python, par expressions régulières : commentaires,
-# textes, nombres, mots-clés et appels de fonction
+# Coloration Python, par expressions régulières
 PY_KEYWORDS <- c("and", "as", "assert", "async", "await", "break", "class", "continue",
                  "def", "del", "elif", "else", "except", "finally", "for", "from",
                  "global", "if", "import", "in", "is", "lambda", "nonlocal", "not",
@@ -105,9 +102,7 @@ code_block <- function(code, copy = TRUE, lang = "r") {
   )
 }
 
-# --- Résultats d'exécution -------------------------------------------------------
-# show_source = TRUE : on intercale les commandes et leurs résultats, comme dans
-# un document R Markdown (et comme dans le syllabus).
+# --- Résultats d'exécution : commandes et sorties intercalées --------------------
 
 render_run <- function(run, show_source = TRUE, copy = FALSE) {
   if (length(run$blocked)) {
@@ -152,12 +147,37 @@ prefix_lines <- function(x) {
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
-# --- Markdown avec encadrés -------------------------------------------------------
-# Les encadrés reprennent ceux du mémo :
-#   ::: usage   (À quoi ça sert ?)     ::: piege  (attention)
-#   ::: note    (lecture / conseil)    ::: etape  (démarche)
+# --- Markdown avec encadrés « ::: nom … ::: » ------------------------------------
+# usage, piege, note, etape, et pour les diapositives : incremental, centre,
+# notes, colonnes (colonnes séparées par une ligne « ||| »).
 
-md_to_html <- function(text) {
+md_box <- function(box, box_buf, render) {
+  if (identical(box, "colonnes")) {
+    sep <- grepl("^\\|\\|\\|\\s*$", box_buf)
+    grp <- cumsum(sep)
+    cols <- lapply(split(box_buf[!sep], grp[!sep]), function(x) sprintf('<div class="col-diapo">%s</div>', render(x)))
+    return(sprintf('<div class="colonnes">%s</div>', paste(cols, collapse = "")))
+  }
+  titre <- if (identical(box, "notes")) sprintf('<div class="notes-titre">%s</div>', esc(tr("diapo.notes_titre"))) else ""
+  sprintf('<div class="callout callout-%s">%s%s</div>', box, titre, render(box_buf))
+}
+
+# Images : « images/… » est cherché dans le dossier du module ; une image
+# seule dans son paragraphe devient une figure, son titre une légende.
+md_images <- function(html, module, lang) {
+  if (!is.null(module)) {
+    m <- gregexpr('src="images/[^"]+"', html)
+    regmatches(html, m) <- lapply(regmatches(html, m), function(x) {
+      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", x))
+      sprintf('src="%s"', image_url(module, f, lang))
+    })
+  }
+  html <- gsub('<p>(<img [^>]*?) title="([^"]*)" />\\s*</p>',
+               '<figure class="md-figure">\\1 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
+  gsub("<img ", '<img class="md-img" loading="lazy" ', html, fixed = TRUE)
+}
+
+md_to_html <- function(text, module = NULL, lang = langue()) {
   if (is.null(text) || !nzchar(trimws(text))) return(htmltools::HTML(""))
   lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
   out <- character(); buf <- character(); box <- NULL; box_buf <- character()
@@ -168,7 +188,7 @@ md_to_html <- function(text) {
       out <- c(out, render(buf)); buf <- character()
       box <- sub("^:::\\s*([a-z]+).*$", "\\1", l)
     } else if (!is.null(box) && grepl("^:::\\s*$", l)) {
-      out <- c(out, sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf)))
+      out <- c(out, md_box(box, box_buf, render))
       box <- NULL; box_buf <- character()
     } else if (!is.null(box)) {
       box_buf <- c(box_buf, l)
@@ -176,7 +196,7 @@ md_to_html <- function(text) {
       buf <- c(buf, l)
     }
   }
-  if (!is.null(box)) out <- c(out, sprintf('<div class="callout callout-%s">%s</div>', box, render(box_buf)))
+  if (!is.null(box)) out <- c(out, md_box(box, box_buf, render))
   out <- c(out, render(buf))
-  htmltools::HTML(paste(out, collapse = "\n"))
+  htmltools::HTML(md_images(paste(out, collapse = "\n"), module, lang))
 }

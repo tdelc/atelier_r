@@ -38,7 +38,14 @@ ok_codes <- c(
   'BDD |> mutate(l = lag(a, 1, default = 0)) |> slice_sample(n = 2)',
   'ggplot(BDD, aes(g)) + geom_bar(position = "stack", fill = "steelblue")',
   'BDD |> filter(g %in% c("x", "y")) |> glimpse()',
-  'B <- tibble(v = c(1, 2, 3, 5, 6, 8), h = c("x", "x", "x", "y", "y", "y")); t.test(v ~ h, data = B)'
+  'B <- tibble(v = c(1, 2, 3, 5, 6, 8), h = c("x", "x", "x", "y", "y", "y")); t.test(v ~ h, data = B)',
+  # arguments vides : virgule finale, colonnes d'un tableau
+  'ggplot(BDD, aes(g)) + geom_bar() + theme(legend.text = element_text(size = 7, ))',
+  'BDD[, 1]',
+  'f <- function(i) BDD[i, ]\nf(2)',
+  # grands nombres hors des fonctions de taille
+  'BDD |> filter(a < 2000000)',
+  'ggplot(BDD, aes(a, a)) + geom_point() + coord_cartesian(xlim = c(0, 6500000))'
 )
 for (cd in ok_codes) expect(paste("doit marcher :", cd), runs_ok(cd))
 
@@ -74,7 +81,7 @@ bad_codes <- c(
   'on.exit(1)', 'lapply(1:3, print)', 'sapply(1:3, sqrt)', 'Reduce(`+`, 1:3)',
   'aggregate(a ~ g, data = BDD, FUN = mean)', 'local(1)', 'with(BDD, a)',
   'parent.frame()', 'sys.call()', 'body(mean)', 'attr(BDD, "x") <- 1',
-  'slice_sample(BDD, n = 1e9, replace = TRUE)'
+  'slice_sample(BDD, n = 1e9, replace = TRUE)', 'seq_len(1e8)', 'sample(1:10, size = 5e6, replace = TRUE)'
 )
 for (cd in bad_codes) expect(paste("doit être bloqué :", cd), blocked(cd))
 
@@ -90,6 +97,13 @@ for (cd in ok2) expect(paste("doit marcher :", cd), runs_ok(cd))
 e <- sandbox_new_env(list(BDD = df))
 invisible(sandbox_run("double <- function(x) 2 * x", e))
 expect("fonction créée réutilisable à l'exécution suivante", isTRUE(sandbox_run("double(3)", e)$ok))
+INFO1 <- 'INFO <- tibble(g = c("x", "y"), libelle = c("X", "Y"))\n'
+expect("jointure un-à-plusieurs déclarée acceptée",
+       runs_ok(paste0(INFO1, 'INFO |> left_join(BDD, by = "g", relationship = "one-to-many")')))
+expect("un-à-plusieurs refusé si la gauche a des doublons",
+       !run('BDD |> left_join(BDD, by = "g", relationship = "one-to-many")')$ok)
+expect("plusieurs-à-plusieurs toujours refusé",
+       !run('BDD |> left_join(BDD, by = "g", relationship = "many-to-many")')$ok)
 r <- run('BDD |> left_join(BDD, by = "g")')
 expect("jointure plusieurs-à-plusieurs refusée", !r$ok &&
        any(vapply(r$items, function(i) i$type == "error" && grepl("une seule ligne", i$hint %||% ""), TRUE)))

@@ -1,0 +1,28 @@
+# Description du module (clés : docs/GUIDE_CONTENUS.md, section A).
+# Le nom du dossier est l'identifiant du module.
+
+# Nom de l'objet R dans le code des étudiants, et fichier de données
+objet: BDD_METEO
+fichier: BDD_METEO.rds
+
+# Affichage
+libelle: Météo
+titre: R et le tidyverse : la météo de 13 villes, 2010-2026
+description: Le même cours R, sur des relevés quotidiens : filtrer, compter, regrouper, croiser et représenter avec dplyr et ggplot2, puis tableaux gt, cartes, fusions, fonctions et données Eurostat.
+source: meteostat.net
+ligne: une ville × un jour
+icone: cloud-sun
+ordre: 2
+
+# Pied de la carte d'accueil
+nom_lignes: relevés
+
+# Tables complémentaires disponibles dans le bac à sable (fichiers .rds cherchés
+# dans ce dossier, puis dans data/)
+extras: CARTE_DEP
+
+# Code proposé dans le bac à sable libre (\n = retour à la ligne)
+code_libre: BDD_METEO |>\n  count(name)
+
+# Dashboard (fichier dashboard.R de ce dossier, facultatif)
+dashboard_titre: Le climat de 13 villes françaises, 2010-2026

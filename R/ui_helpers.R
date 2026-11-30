@@ -2,8 +2,7 @@
 # ui_helpers.R — éléments d'interface partagés
 # ============================================================================
 
-# page_navbar() compatible avec les versions anciennes (< 0.9) et récentes de
-# bslib (navbar_options() remplace les arguments bg / inverse)
+# page_navbar() pour bslib < 0.9 (bg, inverse) et >= 0.9 (navbar_options)
 atelier_page_navbar <- function(..., title, id, theme, header, window_title, lang = "fr") {
   args <- list(..., title = title, id = id, theme = theme, header = header,
                window_title = window_title, fillable = FALSE, lang = lang)
@@ -43,15 +42,14 @@ atelier_theme <- function() {
   )
 }
 
-# Bouton qui envoie le contenu de l'éditeur AVEC le clic (évite le décalage
-# entre la frappe et l'envoi de la valeur). Côté serveur : input[[id]]$code.
+# Bouton qui envoie le contenu de l'éditeur avec le clic : input[[id]]$code
 ace_button <- function(id, editor_id, label, class = "btn-primary btn-sm") {
   tags$button(type = "button", id = id, class = paste("btn ace-send", class),
               `data-editor` = editor_id, `data-input` = id, label)
 }
 
-# Liste de boutons de navigation latérale (leçons, pistes, exercices)
-# items : data.frame(id, label, sub, group, status)
+# Liste latérale (leçons, pistes, exercices) ; items : data.frame(id, num,
+# label, sub, group[, status])
 side_list <- function(input_id, items, active = NULL) {
   groups <- unique(items$group)
   htmltools::div(
@@ -80,8 +78,8 @@ side_list <- function(input_id, items, active = NULL) {
 }
 
 # Fenêtre « Dictionnaire des variables »
-dico_modal <- function(base) {
-  B <- info(base)
+dico_modal <- function(module) {
+  B <- info(module)
   d <- B$dico
   shiny::modalDialog(
     title = tr("dico.titre", objet = B$objet),
@@ -106,25 +104,23 @@ dico_modal <- function(base) {
 
 # Fenêtre « Fonctions autorisées »
 fonctions_modal <- function() {
-  groupes <- list(
-    "Verbes du tidyverse" = c(SANDBOX_ALLOWED$dplyr, SANDBOX_ALLOWED$tidyr),
-    "Jointures" = names(SANDBOX_WRAPPERS),
-    "Boucles et fonctions" = c("for", "function", "return", "break", "next"),
-    "Dates (lubridate)" = SANDBOX_ALLOWED$lubridate,
-    "Texte et facteurs" = c(SANDBOX_ALLOWED$stringr, SANDBOX_ALLOWED$forcats),
-    "R base et statistiques" = setdiff(c(SANDBOX_ALLOWED$base, SANDBOX_ALLOWED$stats,
-                                         SANDBOX_ALLOWED$utils),
-                                       c("(", "{", "<-", "=", "if", "[", "[[", "$",
-                                         "for", "function", "return", "break", "next")),
-    "Graphiques de base" = SANDBOX_ALLOWED$graphics,
-    "ggplot2" = c("ggplot", "aes", "geom_*", "stat_*", "scale_*", "labs",
-                  "theme_*", "facet_wrap", "facet_grid", "coord_*", "..."),
-    "Échelles (scales)" = SANDBOX_ALLOWED$scales,
-    "Tableaux (gt, affichés dans le Viewer)" = SANDBOX_ALLOWED$gt
-  )
-  names(groupes) <- c(tr("fn.g_verbes"), tr("fn.g_jointures"), tr("fn.g_boucles"),
-                      tr("fn.g_dates"), tr("fn.g_texte"), tr("fn.g_base"), tr("fn.g_graphiques"),
-                      "ggplot2", tr("fn.g_echelles"), tr("fn.g_gt"))
+  boucles <- c("for", "function", "return", "break", "next")
+  groupes <- stats::setNames(list(
+    c(SANDBOX_ALLOWED$dplyr, SANDBOX_ALLOWED$tidyr),
+    names(SANDBOX_WRAPPERS),
+    boucles,
+    SANDBOX_ALLOWED$lubridate,
+    c(SANDBOX_ALLOWED$stringr, SANDBOX_ALLOWED$forcats),
+    setdiff(c(SANDBOX_ALLOWED$base, SANDBOX_ALLOWED$stats, SANDBOX_ALLOWED$utils),
+            c("(", "{", "<-", "=", "if", "[", "[[", "$", boucles)),
+    SANDBOX_ALLOWED$graphics,
+    c("ggplot", "aes", "geom_*", "stat_*", "scale_*", "labs",
+      "theme_*", "facet_wrap", "facet_grid", "coord_*", "..."),
+    SANDBOX_ALLOWED$scales,
+    SANDBOX_ALLOWED$gt
+  ), c(tr("fn.g_verbes"), tr("fn.g_jointures"), tr("fn.g_boucles"), tr("fn.g_dates"),
+       tr("fn.g_texte"), tr("fn.g_base"), tr("fn.g_graphiques"), "ggplot2",
+       tr("fn.g_echelles"), tr("fn.g_gt")))
   shiny::modalDialog(
     title = tr("fn.titre"),
     size = "l", easyClose = TRUE, footer = shiny::modalButton(tr("commun.fermer")),
@@ -139,14 +135,6 @@ fonctions_modal <- function() {
     htmltools::div(class = "callout callout-piege mt-3",
                    htmltools::HTML(tr("fn.interdits")))
   )
-}
-
-# Petit en-tête de page (titre + sous-titre)
-page_head <- function(titre, sous_titre = NULL, ...) {
-  htmltools::div(class = "page-head",
-                 htmltools::div(htmltools::h2(titre),
-                                if (!is.null(sous_titre)) htmltools::p(class = "lead-sub", sous_titre)),
-                 htmltools::div(class = "page-head-tools", ...))
 }
 
 # Tableau des objets d'un environnement de travail
@@ -170,31 +158,30 @@ env_objects_ui <- function(env) {
   )
 }
 
-# Message « pas de contenu » (base sans cours, sans exercices…)
+# Message « pas de contenu » (module sans cours, sans exercices…)
 aucun_contenu <- function(titre, texte = NULL) {
   htmltools::div(class = "lesson-head",
                  htmltools::h2(titre),
                  if (!is.null(texte)) htmltools::p(class = "lead-sub", texte))
 }
 
-# Sélecteur de base de la barre du haut : boutons radio pour peu de bases,
-# liste déroulante au-delà
-base_selector <- function(input_id = "base") {
-  ids <- names(BASES)
+# Sélecteur de module : boutons jusqu'à trois modules, liste déroulante au-delà
+module_selector <- function(input_id = "module") {
+  ids <- names(MODULES)
   if (length(ids) <= 3) {
     shiny::radioButtons(
       input_id, NULL, inline = TRUE,
-      choiceNames = lapply(ids, function(b) htmltools::tagList(shiny::icon(BASES[[b]]$icone),
+      choiceNames = lapply(ids, function(b) htmltools::tagList(shiny::icon(MODULES[[b]]$icone),
                                                                info(b)$libelle)),
       choiceValues = as.list(ids))
   } else {
-    htmltools::div(class = "base-select",
+    htmltools::div(class = "module-select",
                    shiny::selectInput(input_id, NULL, width = "200px",
                                       choices = stats::setNames(ids, vapply(ids, function(b) info(b)$libelle, ""))))
   }
 }
 
-# Fenêtre « Python dans l'atelier » (à la place des fonctions autorisées)
+# Fenêtre « Python dans l'atelier » (pendant de « Fonctions autorisées »)
 python_modal <- function() {
   shiny::modalDialog(
     title = tr("py.titre"),
@@ -210,3 +197,13 @@ python_modal <- function() {
                    htmltools::HTML(paste0("<p>", tr("py.attention"), "</p>")))
   )
 }
+
+# Adresse d'un fichier de www/ suivie d'une empreinte du code client : après
+# une mise à jour, les navigateurs rechargent CSS et JS au lieu de leur cache.
+ASSETS_VERSION <- local({
+  f <- sort(list.files("www", pattern = "\\.(css|js|py)$", recursive = TRUE, full.names = TRUE))
+  tmp <- tempfile(); writeLines(tools::md5sum(f), tmp)
+  on.exit(unlink(tmp))
+  substr(unname(tools::md5sum(tmp)), 1, 8)
+})
+asset <- function(f) paste0(f, "?v=", ASSETS_VERSION)

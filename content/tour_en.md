@@ -1,11 +1,7 @@
 <!--
-Visite guidée. Une section = une étape, dans l'ordre du fichier.
-  tab:    onglet à ouvrir (accueil, cours, decouverte, exercices, dashboard)
-  target: sélecteur CSS de l'élément à entourer (facultatif -> bulle centrée)
-  ##      titre de la bulle, le reste est du markdown
-  {base}  nom de l'objet de la base choisie (ex. BDD_NAIS), {titre_base} son titre
-  {liste_bases} la liste des bases disponibles, {nb_bases} leur nombre
-Si la cible n'est pas visible à l'écran, la bulle s'affiche au centre.
+Visite guidée : une section « # » par étape (format : docs/GUIDE_CONTENUS.md,
+section 8). Variables : {module}, {titre_module}, {liste_modules},
+{nb_modules}, {titre_app}.
 -->
 
 
@@ -16,12 +12,12 @@ This workshop helps you learn to analyse a dataset with R or Python.
 
 This tour presents the interface in a few steps. Use **Next**, the arrow keys, or **Esc** to quit.
 
-# 02-base
-target: #base
-## Choose your dataset
-Available datasets: {liste_bases}.
+# 02-module
+target: .module-select, #module
+## Choose your module
+Available modules: {liste_modules}.
 
-You are currently working on **{base}** ({titre_base}). Changing the dataset updates **all** the tabs.
+You are currently working in **{module}** ({titre_module}). Changing the module updates **all** the tabs.
 
 # 03-dico
 target: #btn_dico

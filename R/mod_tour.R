@@ -1,21 +1,6 @@
 # ============================================================================
-# mod_tour.R — visite guidée (même principe que vizsurvey)
-#
-# Les étapes sont écrites dans content/tour_fr.md :
-#
-#   # 03-lecons
-#   tab: cours
-#   target: #cours-lessons
-#   ## Titre de la bulle
-#   Texte en markdown. {base} est remplacé par la base choisie, {titre_base}
-#   par son titre, {liste_bases} par la liste des bases, {nb_bases} par
-#   leur nombre.
-#
-#   tab    : onglet à ouvrir (facultatif ; valeur d'un nav_panel)
-#   target : sélecteur CSS de l'élément à entourer (facultatif -> bulle centrée)
-#
-# Le fichier est relu à chaque lancement : on peut le corriger sans
-# redémarrer l'application. Flèches du clavier et Échap fonctionnent.
+# mod_tour.R — visite guidée. Étapes : content/tour_<langue>.md (format dans
+# docs/GUIDE_CONTENUS.md), relu à chaque lancement de la visite.
 # ============================================================================
 
 tour_assets <- function() {
@@ -76,7 +61,7 @@ tour_assets <- function() {
   "))
 }
 
-mod_tour_server <- function(start, base, main_session) {
+mod_tour_server <- function(start, module, main_session) {
   rv <- reactiveValues(steps = list(), i = 0)
   session <- main_session
 
@@ -87,11 +72,11 @@ mod_tour_server <- function(start, base, main_session) {
   show_step <- function(i) {
     s <- rv$steps[[i]]
     if (!is.null(s$tab) && nzchar(s$tab)) bslib::nav_select("onglets", s$tab, session = session)
-    B <- info(base())
-    infos <- lapply(names(BASES), info)
-    vals <- list(base = if (est_python(base())) B$libelle else B$objet, titre_base = B$titre,
-                 nb_bases = length(BASES), titre_app = atelier_reglages()$titre,
-                 liste_bases = paste0("**", vapply(infos, `[[`, "", "libelle"), "** (",
+    B <- info(module())
+    infos <- lapply(names(MODULES), info)
+    vals <- list(module = if (est_python(module())) B$libelle else B$objet, titre_module = B$titre,
+                 nb_modules = length(MODULES), titre_app = atelier_reglages()$titre,
+                 liste_modules = paste0("**", vapply(infos, `[[`, "", "libelle"), "** (",
                                       vapply(infos, `[[`, "", "titre"), ")", collapse = ", "))
     fill <- function(x) { for (k in names(vals)) x <- gsub(paste0("{", k, "}"), vals[[k]], x, fixed = TRUE); x }
     session$sendCustomMessage("atelier_tour", list(
@@ -104,10 +89,9 @@ mod_tour_server <- function(start, base, main_session) {
     ))
   }
   observeEvent(start(), {
-    # la visite dans la langue de la session (content/tour_nl.md…), sinon en français
     f <- file.path("content", paste0("tour_", langue(), ".md"))
     if (!file.exists(f)) f <- "content/tour_fr.md"
-    # sans tableau de bord, l'étape qui le présente est sautée
+    # sans tableau de bord, son étape est sautée
     rv$steps <- Filter(function(s) !identical(s$tab, "dashboard") || a_des_dashboards(), read_tour(f))
     if (!length(rv$steps)) return()
     rv$i <- 1; show_step(1)

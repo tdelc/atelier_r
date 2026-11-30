@@ -1,11 +1,7 @@
 <!--
-Visite guidée. Une section = une étape, dans l'ordre du fichier.
-  tab:    onglet à ouvrir (accueil, cours, decouverte, exercices, dashboard)
-  target: sélecteur CSS de l'élément à entourer (facultatif -> bulle centrée)
-  ##      titre de la bulle, le reste est du markdown
-  {base}  nom de l'objet de la base choisie (ex. BDD_NAIS), {titre_base} son titre, {titre_app} le nom de l'atelier
-  {liste_bases} la liste des bases disponibles, {nb_bases} leur nombre
-Si la cible n'est pas visible à l'écran, la bulle s'affiche au centre.
+Visite guidée : une section « # » par étape (format : docs/GUIDE_CONTENUS.md,
+section 8). Variables : {module}, {titre_module}, {liste_modules},
+{nb_modules}, {titre_app}.
 -->
 
 # 01-bienvenue
@@ -15,17 +11,17 @@ Cet atelier vous accompagne pour apprendre à analyser une base de données.
 
 Cette visite présente l'interface en quelques étapes. Utilisez **Suivant**, les flèches du clavier, ou **Échap** pour quitter.
 
-# 02-base
-target: #base
-## Choisissez votre base
-Bases disponibles : {liste_bases}.
+# 02-module
+target: .module-select, #module
+## Choisissez votre module
+Modules disponibles : {liste_modules}.
 
-Vous travaillez actuellement sur **{base}** ({titre_base}). Changer de base met à jour **tous** les volets.
+Vous travaillez actuellement sur **{module}** ({titre_module}). Changer de module met à jour **tous** les volets.
 
 # 03-dico
 target: #btn_dico
 ## Le dictionnaire des variables
-À tout moment, ce bouton affiche la liste des colonnes de la base, leur signification et leurs codes. Gardez le réflexe : une variable ne se devine pas, elle se lit dans la documentation.
+À tout moment, ce bouton affiche la liste des colonnes des données, leur signification et leurs codes. Gardez le réflexe : une variable ne se devine pas, elle se lit dans la documentation.
 
 # 04-cours
 tab: cours
@@ -37,7 +33,7 @@ Les leçons vont des premières commandes jusqu'à une **étude de cas complète
 tab: cours
 target: .lesson-card
 ## Une carte = une notion
-Chaque carte présente une explication, le **code**, son **résultat** (réellement calculé sur la base), puis un commentaire. Les encadrés orange signalent les pièges classiques.
+Chaque carte présente une explication, le **code**, son **résultat** (réellement calculé sur les données), puis un commentaire. Les encadrés orange signalent les pièges classiques.
 
 Passez d'une carte à l'autre avec les boutons ou les **flèches du clavier**.
 
@@ -57,7 +53,7 @@ Des pistes guidées, chacune avec un code de départ et des idées à tester. Et
 tab: decouverte
 target: .editor-card
 ## L'éditeur de code
-Modifiez le code, puis cliquez sur **Exécuter** ou tapez **Ctrl + Entrée**. Le code s'exécute dans un espace protégé : vous ne pouvez rien casser, et la base d'origine reste intacte.
+Modifiez le code, puis cliquez sur **Exécuter** ou tapez **Ctrl + Entrée**. Le code s'exécute dans un espace protégé : vous ne pouvez rien casser, et les données d’origine restent intactes.
 
 # 09-objets
 tab: decouverte

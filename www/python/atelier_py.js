@@ -1,27 +1,24 @@
 // ===========================================================================
-// atelier_py.js — Python dans l'atelier (côté page)
+// atelier_py.js — Python dans la page : pilote le Web Worker (py_worker.js)
+// et affiche ses résultats avec les styles des résultats R.
 //
-// Pilote le Web Worker (py_worker.js) qui exécute Python dans le navigateur
-// et affiche les résultats avec les mêmes styles que les résultats R.
-//
-// Messages envoyés par le serveur Shiny (session$sendCustomMessage) :
-//   py_init    {base}                            préparer Python à l'avance
-//   py_chunks  {base, key, chunks}               exécuter une leçon (ou une
-//              correction) dans l'ordre ; les résultats remplissent les
-//              emplacements <div class="py-out" data-key data-idx>
-//   py_run     {base, ns, code, target, fresh, setup, objets, reply}
-//   py_reset   {base, ns, setup, objets}
-//   py_check   {base, key, prep, correction, code, target, reply}
+// Messages du serveur :
+//   py_init    {module}                         charger Python à l'avance
+//   py_chunks  {module, key, chunks}            exécuter une leçon ou une
+//              correction ; remplit les <div class="py-out" data-key data-idx>
+//   py_run     {module, ns, code, target, fresh, setup, objets, reply}
+//   py_reset   {module, ns, setup, objets}
+//   py_check   {module, key, prep, correction, code, target, reply}
+//   py_clear   [id…]
 // ===========================================================================
 
 (function () {
-  const workers = {};       // base -> {worker, pending, nextId, ready}
-  // textes de l'interface dans la langue de la page (clés « js.* », injectés par le serveur)
+  const workers = {};       // module -> {worker, pending, nextId, ready}
   const T = (k) => (window.ATELIER_TXT || {})[k] || k;
   const chunkCache = {};    // key -> [html | undefined]  (résultats des leçons)
   const chunkRuns = {};     // key -> Promise
   const wurl = (document.currentScript && document.currentScript.src || "python/atelier_py.js")
-    .replace(/atelier_py\.js.*$/, "py_worker.js");
+    .replace("atelier_py.js", "py_worker.js");   // garde ?v= (cache)
 
   // --- Indicateur de chargement ---------------------------------------------
   function setStatus(text) {
@@ -36,10 +33,10 @@
   }
 
   // --- Worker -------------------------------------------------------------------
-  function getWorker(base) {
-    if (workers[base]) return workers[base];
-    const conf = (window.ATELIER_PY || {})[base];
-    if (!conf) throw new Error("Base Python inconnue : " + base);
+  function getWorker(module) {
+    if (workers[module]) return workers[module];
+    const conf = (window.ATELIER_PY || {})[module];
+    if (!conf) throw new Error("Module Python inconnu : " + module);
     const w = { worker: new Worker(wurl, { type: "module" }), pending: {}, nextId: 1 };
     w.worker.onmessage = (ev) => {
       const m = ev.data;
@@ -53,17 +50,16 @@
       w.pending[id] = { resolve, reject };
       w.worker.postMessage(Object.assign({ id: id, cmd: cmd }, payload || {}));
     });
-    // adresses absolues : le worker résoudrait les adresses relatives
-    // depuis son propre dossier (python/)
+    // adresses absolues : le worker résoudrait les relatives depuis python/
     const files = (conf.files || []).map((f) => ({ path: f.path, url: new URL(f.url, document.baseURI).href }));
     w.ready = w.call("init", { files: files, demarrage: conf.demarrage || null,
                                textes: window.ATELIER_PYTXT || null });
     w.ready.catch((e) => setStatus(T("js.py_echec") + " " + e.message));
-    workers[base] = w;
+    workers[module] = w;
     return w;
   }
-  async function call(base, cmd, payload) {
-    const w = getWorker(base);
+  async function call(module, cmd, payload) {
+    const w = getWorker(module);
     await w.ready;
     return w.call(cmd, payload);
   }
@@ -109,15 +105,15 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   function runChunks(msg) {
-    if (chunkRuns[msg.key] && !msg.force) return chunkRuns[msg.key];
+    if (chunkRuns[msg.key]) return chunkRuns[msg.key];
     chunkCache[msg.key] = [];
     chunkRuns[msg.key] = (async () => {
-      await call(msg.base, "reset", { ns: msg.key });
+      await call(msg.module, "reset", { ns: msg.key });
       for (let i = 0; i < msg.chunks.length; i++) {
         const c = msg.chunks[i];
         let html;
         try {
-          const r = await call(msg.base, "run", { ns: msg.key, code: c.code });
+          const r = await call(msg.module, "run", { ns: msg.key, code: c.code });
           html = renderItems(r.items);
         } catch (e) { html = '<div class="res-error">' + esc(e.message) + "</div>"; }
         chunkCache[msg.key][i] = c.mode === "setup" ? "" : html;
@@ -129,9 +125,9 @@
   }
 
   // --- Objets disponibles -------------------------------------------------------
-  async function showObjects(base, ns, target) {
+  async function showObjects(module, ns, target) {
     if (!target) return;
-    const objs = await call(base, "objects", { ns: ns });
+    const objs = await call(module, "objects", { ns: ns });
     setHtml(target, objs.length
       ? '<table class="table table-sm env-table"><tbody>' + objs.map((o) =>
           "<tr><td><code>" + esc(o.name) + '</code></td><td class="text-muted">' + esc(o.desc) + "</td></tr>").join("") +
@@ -140,22 +136,22 @@
   }
 
   async function resetNs(msg) {
-    await call(msg.base, "reset", { ns: msg.ns });
-    if (msg.setup) await call(msg.base, "run", { ns: msg.ns, code: msg.setup });
-    await showObjects(msg.base, msg.ns, msg.objets);
+    await call(msg.module, "reset", { ns: msg.ns });
+    if (msg.setup) await call(msg.module, "run", { ns: msg.ns, code: msg.setup });
+    await showObjects(msg.module, msg.ns, msg.objets);
   }
 
   async function runCode(msg) {
-    setHtml(msg.target, waiting(workers[msg.base] ? null : T("js.py_se_prepare")));
+    setHtml(msg.target, waiting(workers[msg.module] ? null : T("js.py_se_prepare")));
     const t0 = performance.now();
     try {
-      if (msg.fresh) await resetNs({ base: msg.base, ns: msg.ns, setup: msg.setup });
-      const r = await call(msg.base, "run", { ns: msg.ns, code: msg.code });
+      if (msg.fresh) await resetNs({ module: msg.module, ns: msg.ns, setup: msg.setup });
+      const r = await call(msg.module, "run", { ns: msg.ns, code: msg.code });
       const sec = ((performance.now() - t0) / 1000).toFixed(2);
       setHtml(msg.target, r.items.length ? '<div class="run-output">' + renderItems(r.items) + "</div>"
         : '<div class="empty-result">' + esc(T("js.rien_affiche_valeur")) + '</div>');
       if (msg.reply) Shiny.setInputValue(msg.reply, { ok: r.ok, seconds: +sec, ts: Date.now() }, { priority: "event" });
-      await showObjects(msg.base, msg.ns, msg.objets);
+      await showObjects(msg.module, msg.ns, msg.objets);
     } catch (e) {
       setHtml(msg.target, '<div class="res-error">' + esc(e.message) + "</div>");
     }
@@ -164,7 +160,7 @@
   async function checkCode(msg) {
     setHtml(msg.target, waiting());
     try {
-      const r = await call(msg.base, "check", msg);
+      const r = await call(msg.module, "check", msg);
       setHtml(msg.target, r.items.length ? '<div class="run-output">' + renderItems(r.items) + "</div>"
         : '<div class="empty-result">' + esc(T("js.rien_affiche")) + '</div>');
       Shiny.setInputValue(msg.reply, Object.assign({ ts: Date.now() }, r.feedback), { priority: "event" });
@@ -173,11 +169,10 @@
     }
   }
 
-  // Les gestionnaires ne renvoient JAMAIS de promesse : Shiny attendrait sa
-  // fin avant de traiter les messages suivants, et l'interface resterait
-  // figée pendant le chargement de Python.
+  // Les gestionnaires ne renvoient pas de promesse : Shiny l'attendrait et
+  // l'interface resterait figée pendant le chargement de Python.
   $(document).on("shiny:connected", function () {
-    Shiny.addCustomMessageHandler("py_init", (m) => { try { getWorker(m.base); } catch (e) {} });
+    Shiny.addCustomMessageHandler("py_init", (m) => { try { getWorker(m.module); } catch (e) {} });
     Shiny.addCustomMessageHandler("py_chunks", (m) => { runChunks(m); fillPlaceholders(); });
     Shiny.addCustomMessageHandler("py_run", (m) => { runCode(m); });
     Shiny.addCustomMessageHandler("py_reset", (m) => { resetNs(m).catch(() => {}); });
@@ -185,5 +180,5 @@
     Shiny.addCustomMessageHandler("py_clear", (ids) => [].concat(ids).forEach((id) => setHtml(id, "")));
   });
 
-  window.AtelierPy = { call: call, renderItems: renderItems };
+  window.AtelierPy = { call: call };   // tests/test_python_navigateur.js
 })();

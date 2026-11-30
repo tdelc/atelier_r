@@ -4,18 +4,18 @@
 # ============================================================================
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2); library(lubridate) })
 for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
-options(atelier.toutes_bases = TRUE)   # le moteur R est testé sur ses bases, même désactivées
-sandbox_init(); load_bases(); load_exercices()
+options(atelier.tous_modules = TRUE)   # le moteur R est testé sur ses modules, même inactifs
+sandbox_init(); load_modules(); load_exercices()
 ok <- 0; ko <- 0
 expect <- function(desc, cond) if (isTRUE(cond)) ok <<- ok + 1 else { ko <<- ko + 1; cat("ÉCHEC :", desc, "\n") }
-verdict <- function(base, id, code) {
-  e <- Filter(function(x) x$id == id, exercices_de(base, "fr"))[[1]]
-  env <- sandbox_new_env(base_datasets(base))
+verdict <- function(module, id, code) {
+  e <- Filter(function(x) x$id == id, exercices_de(module, "fr"))[[1]]
+  env <- sandbox_new_env(module_datasets(module))
   if (nzchar(e$preparation)) sandbox_run(e$preparation, env)
-  compare_results(sandbox_run(code, env)$value, solution_of(base, e)$value)$status
+  compare_results(sandbox_run(code, env)$value, solution_of(module, e)$value)$status
 }
 # Chaque correction est acceptée par la vérification
-for (b in Filter(function(b) !est_python(b), names(BASES))) for (e in exercices_de(b, "fr")) if (e$verif == "valeur")
+for (b in Filter(function(b) !est_python(b), names(MODULES))) for (e in exercices_de(b, "fr")) if (e$verif == "valeur")
   expect(paste("correction acceptée", b, e$id), verdict(b, e$id, e$correction) == "ok")
 
 # Réponses équivalentes écrites autrement
@@ -38,7 +38,7 @@ expect("seuil faux refusé", verdict("meteo", "ex03", 'BDD_METEO |> filter(name 
 
 # Limite de temps (abaissée à 1 s pour le test)
 SANDBOX_LIMITS$max_seconds <- 1
-env <- sandbox_new_env(base_datasets("naissances"))
+env <- sandbox_new_env(module_datasets("naissances"))
 r <- sandbox_run('for_test <- BDD_NAIS |> mutate(x = paste(DEPNAIS, AGEMERE, AGEPERE, MNAIS, SEXE)) |> group_by(x) |> summarise(m = median(AGEXACTM)) |> arrange(desc(m))\nX <- BDD_NAIS |> mutate(y = paste(x = DEPDOM, AMAR, ARECC, MNAIS)) |> count(y) |> arrange(y)\nY <- BDD_NAIS |> mutate(z = paste(AGEXACTP, AGEXACTM, DEPNAIS, DEPDOM, MNAIS, SEXE, NBENF)) |> count(z) |> arrange(z)', env)
 interrompu <- any(vapply(r$items, function(i) i$type == "error" && grepl("secondes", i$hint %||% ""), TRUE))
 cat(sprintf("Durée : %.1f s, interrompu : %s\n", r$seconds, interrompu))

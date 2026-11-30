@@ -1,0 +1,15 @@
+# Nederlandse versie van de module (alleen de vertaalde sleutels).
+# De rest komt uit de Franse module.txt.
+
+objet: gemeenten
+fichier: fichiers/gegevens/gemeenten_2026.csv
+separateur: ;
+demarrage_python: demarrage_nl.py
+
+libelle: Gemeenten
+titre: Python vanuit de tabel: de Belgische gemeenten
+description: Het referentietraject om van SAS of Excel over te stappen naar Python: elke les vertrekt van een resultaattabel die je wilt bekomen. Filteren, tellen, groeperen, kruisen, voorstellen, en daarna je bestanden inlezen, koppelen, opschonen en met SQL bevragen. Op de 565 Belgische gemeenten.
+source: Statbel (bevolking op 1 januari 2026, NUTS-nomenclatuur 2027)
+ligne: een gemeente
+nom_lignes: gemeenten
+code_libre: gemeenten.head()

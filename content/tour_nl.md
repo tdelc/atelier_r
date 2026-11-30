@@ -1,11 +1,7 @@
 <!--
-Visite guidée. Une section = une étape, dans l'ordre du fichier.
-  tab:    onglet à ouvrir (accueil, cours, decouverte, exercices, dashboard)
-  target: sélecteur CSS de l'élément à entourer (facultatif -> bulle centrée)
-  ##      titre de la bulle, le reste est du markdown
-  {base}  nom de l'objet de la base choisie (ex. BDD_NAIS), {titre_base} son titre
-  {liste_bases} la liste des bases disponibles, {nb_bases} leur nombre
-Si la cible n'est pas visible à l'écran, la bulle s'affiche au centre.
+Visite guidée : une section « # » par étape (format : docs/GUIDE_CONTENUS.md,
+section 8). Variables : {module}, {titre_module}, {liste_modules},
+{nb_modules}, {titre_app}.
 -->
 
 
@@ -16,12 +12,12 @@ Dit atelier helpt je om een databank te leren analyseren met R of Python.
 
 Deze rondleiding stelt de interface voor in enkele stappen. Gebruik **Volgende**, de pijltjestoetsen, of **Esc** om te stoppen.
 
-# 02-base
-target: #base
-## Kies je databank
-Beschikbare databanken: {liste_bases}.
+# 02-module
+target: .module-select, #module
+## Kies je module
+Beschikbare modules: {liste_modules}.
 
-Je werkt nu op **{base}** ({titre_base}). Een andere databank kiezen werkt **alle** tabbladen bij.
+Je werkt nu in **{module}** ({titre_module}). Een andere module kiezen werkt **alle** tabbladen bij.
 
 # 03-dico
 target: #btn_dico

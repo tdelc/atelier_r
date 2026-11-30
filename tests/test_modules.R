@@ -1,0 +1,117 @@
+# ============================================================================
+# Tests du chargement des modules (dossier modules/) :
+#  - chaque module a une description valide, ses données et son contenu
+#  - chaque tableau de bord se construit
+#  - un nouveau module minimal (module.txt + un CSV) est reconnue
+#   Rscript tests/test_modules.R
+# ============================================================================
+suppressPackageStartupMessages({
+  library(shiny); library(dplyr); library(tidyr); library(ggplot2); library(lubridate)
+})
+for (f in list.files("R", full.names = TRUE)) source(f, encoding = "UTF-8")
+ok <- 0; ko <- 0
+expect <- function(desc, cond) if (isTRUE(cond)) ok <<- ok + 1 else { ko <<- ko + 1; cat("ÉCHEC :", desc, "\n") }
+
+sandbox_init(); load_modules(); load_dashboards()
+load_cours(); load_pistes(); load_exercices()
+cat("Modules trouvés :", paste(names(MODULES), collapse = ", "), "\n")
+expect("au moins un module", length(MODULES) >= 1)
+expect("modules inactifs non chargés", !any(c("naissances", "meteo") %in% names(MODULES)) ||
+         all(vapply(file.path("modules", intersect(c("naissances", "meteo"), names(MODULES))), module_actif, TRUE)))
+for (b in names(MODULES)) {
+  B <- MODULES[[b]]
+  expect(paste(b, ": données = tableau"), is.data.frame(B$data) && nrow(B$data) > 0)
+  expect(paste(b, ": dictionnaire"), is.data.frame(B$dico) && "variable" %in% names(B$dico))
+  expect(paste(b, ": objet dans le bac à sable"), B$objet %in% names(module_datasets(b)))
+  if (est_python(b)) {
+    expect(paste(b, ": dossier Python"), dir.exists(module_path(b, B$dossier_python)))
+    expect(paste(b, ": leçons en Python"), all(vapply(unlist(lapply(cours_de(b, "fr"), function(L)
+      Filter(function(s) s$type == "code", unlist(lapply(L$cards, `[[`, "segments"), recursive = FALSE))),
+      recursive = FALSE), function(s) s$lang == "python", TRUE)))
+  }
+  if (!est_python(b)) expect(paste(b, ": code libre exécutable"),
+         { r <- sandbox_run(B$code_libre, sandbox_new_env(module_datasets(b))); isTRUE(r$ok) && !length(r$blocked) })
+  if (!is.null(B$dash_env)) {
+    ui <- tryCatch(B$dash_env$dashboard_ui(b), error = function(e) e)
+    expect(paste(b, ": interface du dashboard"), !inherits(ui, "error"))
+    if (exists("DASH_CODE", envir = B$dash_env, inherits = FALSE))
+      cat(sprintf("  %s : dashboard, %d graphiques\n", b, length(B$dash_env$DASH_CODE)))
+  }
+  cat(sprintf("  %s : %d leçons, %d pistes, %d exercices\n", b, length(cours_de(b, "fr")),
+              length(pistes_de(b, "fr")), length(exercices_de(b, "fr"))))
+}
+# Chaque image citée (« images/… ») existe dans le module ou sa traduction
+for (b in names(MODULES)) {
+  dir <- MODULES[[b]]$dir
+  for (f in list.files(dir, pattern = "\\.md$", recursive = TRUE, full.names = TRUE)) {
+    txt <- paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+    cites <- unique(sub('^(\\]\\(|src=")images/', "", regmatches(txt, gregexpr('(\\]\\(|src=")images/[^)" ]+', txt))[[1]]))
+    lang <- sub("/.*", "", sub(paste0("^", dir, "/"), "", f))
+    for (img in utils::URLdecode(cites))
+      expect(paste(b, ":", basename(f), "cite", img),
+             file.exists(file.path(dir, "images", img)) ||
+             (lang %in% names(LANGUES) && file.exists(file.path(dir, lang, "images", img))))
+  }
+}
+if (a_des_dashboards()) expect("interface de l'onglet Dashboard", !inherits(tryCatch(mod_dashboard_ui("dashboard"), error = function(e) e), "error"))
+expect("configuration Python", is.list(py_config("fr")) && is.list(py_config("nl")))
+expect("textes d'interface", nzchar(tr("cours.suivante", lang = "nl")) && tr("cours.n_cartes", n = 3, lang = "en") == "3 cards")
+expect("sélecteur de module", !inherits(tryCatch(module_selector("module"), error = function(e) e), "error"))
+
+# --- Un nouveau module minimal, dans un dossier temporaire ---------------------
+app <- file.path(tempdir(), "app_test"); unlink(app, recursive = TRUE)
+dir.create(file.path(app, "modules", "fruits"), recursive = TRUE)
+dir.create(file.path(app, "data"))
+writeLines(c("# un module de test", "objet: BDD_FRUITS", "fichier: fruits.csv",
+             "titre: Des fruits", "ordre: 1"),
+           file.path(app, "modules", "fruits", "module.txt"))
+writeLines(c("nom;couleur;prix", "pomme;rouge;2,5", "banane;jaune;1,2", "fraise;rouge;4"),
+           file.path(app, "modules", "fruits", "fruits.csv"))
+# un second module sans module.txt : ignorée
+dir.create(file.path(app, "modules", "brouillon"))
+# une troisième, désactivée (« actif: non ») : ignorée, sauf si on demande tout
+dir.create(file.path(app, "modules", "archive"))
+writeLines(c("objet: BDD_ARCHIVE", "fichier: archive.csv", "actif: non"), file.path(app, "modules", "archive", "module.txt"))
+writeLines(c("a;b", "1;2"), file.path(app, "modules", "archive", "archive.csv"))
+expect("module inactif listé sur demande", setequal(basename(list_modules(app, inactifs = TRUE)), c("archive", "fruits")))
+BASES_SAUVE <- MODULES
+load_modules(app)
+expect("nouveau module trouvé", identical(names(MODULES), "fruits"))
+expect("CSV lu avec le bon séparateur", identical(MODULES$fruits$data$prix, c(2.5, 1.2, 4)))
+expect("dictionnaire automatique", identical(MODULES$fruits$dico$variable, c("nom", "couleur", "prix")))
+expect("libellé par défaut", identical(MODULES$fruits$libelle, "fruits"))
+expect("code libre par défaut", grepl("BDD_FRUITS", MODULES$fruits$code_libre))
+r <- sandbox_run('BDD_FRUITS |> filter(couleur == "rouge") |> summarise(m = mean(prix))',
+                 sandbox_new_env(module_datasets("fruits")))
+expect("nouveau module utilisable dans le bac à sable", isTRUE(r$ok) && abs(r$value$m - 3.25) < 1e-9)
+expect("message read_csv cite les données", any(grepl("BDD_FRUITS", sandbox_check('read_csv("x.csv")'))))
+dir.create(file.path(app, "modules", "fruits", "images"))
+dir.create(file.path(app, "modules", "fruits", "nl", "images"), recursive = TRUE)
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "images", "pomme.png"))
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "nl", "images", "pomme.png"))
+writeBin(as.raw(1:4), file.path(app, "modules", "fruits", "images", "poire.png"))
+h <- as.character(md_to_html('![Une pomme](images/pomme.png "Source : le verger")', "fruits", "fr"))
+expect("image du module servie", grepl('src="images-fruits/pomme.png"', h, fixed = TRUE))
+expect("titre de l'image en légende", grepl("<figcaption>Source : le verger</figcaption>", h, fixed = TRUE))
+expect("image traduite si elle existe",
+       grepl('src="images-fruits-nl/pomme.png"', as.character(md_to_html("![](images/pomme.png)", "fruits", "nl")), fixed = TRUE))
+expect("sinon image française",
+       grepl('src="images-fruits/poire.png"', as.character(md_to_html("![](images/poire.png)", "fruits", "nl")), fixed = TRUE))
+expect("image dans le texte sans légende",
+       !grepl("figure", as.character(md_to_html("Voir ![](images/poire.png) ici", "fruits", "fr"))))
+expect("réglages par défaut sans atelier.txt", identical(atelier_reglages(app)$titre, "Atelier R"))
+writeLines(c("titre: Mon atelier", "icone: python"), file.path(app, "atelier.txt"))
+expect("réglages lus dans atelier.txt", identical(atelier_reglages(app)[c("titre", "icone")], list(titre = "Mon atelier", icone = "python")))
+expect("tous les langages par défaut", length(atelier_reglages(app)$langages) == 0)
+dir.create(file.path(app, "modules", "serpent"))
+writeLines(c("objet: serpent", "fichier: serpent.csv", "langage: python"), file.path(app, "modules", "serpent", "module.txt"))
+writeLines(c("a;b", "1;2"), file.path(app, "modules", "serpent", "serpent.csv"))
+expect("sans « langages: », R et Python chargés", setequal(basename(list_modules(app)), c("fruits", "serpent")))
+writeLines(c("titre: Mon atelier", "langages: python"), file.path(app, "atelier.txt"))
+expect("« langages: python » ne charge que Python", identical(basename(list_modules(app)), "serpent"))
+writeLines(c("titre: Mon atelier", "langages: R, python"), file.path(app, "atelier.txt"))
+expect("« langages: R, python » charge les deux", setequal(basename(list_modules(app)), c("fruits", "serpent")))
+expect("les tests chargent tout", setequal(basename(list_modules(app, inactifs = TRUE)), c("archive", "fruits", "serpent")))
+MODULES <- BASES_SAUVE
+
+cat(sprintf("\n%d tests réussis, %d échecs\n", ok, ko)); if (ko) quit(status = 1)

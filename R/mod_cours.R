@@ -1,24 +1,22 @@
 # ============================================================================
-# mod_cours.R — volet COURS : des leçons en cartes, une par une
+# mod_cours.R — volet COURS : les leçons, carte par carte
 #
-# Chaque leçon est un fichier markdown (bases/<base>/cours/). Les cartes
-# s'affichent une à une : explication, code, résultat, commentaire. Le code
-# est réellement exécuté (dans le bac à sable) la première fois qu'une leçon
-# est ouverte, puis le rendu est gardé en mémoire pour tous les étudiants.
+# Le code R d'une leçon est exécuté une fois (bac à sable), à la première
+# ouverture, puis le rendu est gardé pour toutes les sessions. Le code Python
+# s'exécute dans le navigateur, qui remplit les emplacements <div class="py-out">.
 # ============================================================================
 
-COURS <- new.env()       # leçons lues (par base et par langue)
-COURS_CACHE <- new.env() # rendus HTML des leçons (par langue/base/leçon)
+COURS <- new.env()       # leçons lues, par module et langue
+COURS_CACHE <- new.env() # HTML des cartes, par langue, module et leçon
 
-# Les leçons d'une base dans une langue : chaque leçon traduite remplace la
-# leçon française du même nom de fichier ; les autres restent en français
-# (lesson$traduit vaut FALSE). L'ordre est celui des fichiers français.
-cours_de <- function(base, lang = langue()) {
-  key <- paste(base, lang)
+# Leçons d'un module dans une langue : une leçon traduite remplace la leçon
+# française du même nom ($traduit) ; l'ordre est celui des fichiers français.
+cours_de <- function(module, lang = langue()) {
+  key <- paste(module, lang)
   if (is.null(COURS[[key]])) {
-    fr <- read_course(base_path(base, "cours"))
+    fr <- read_course(module_path(module, "cours"))
     for (id in names(fr)) fr[[id]]$traduit <- identical(lang, LANGUE_SOURCE)
-    d <- file.path(BASES[[base]]$dir, lang, "cours")
+    d <- module_path(module, lang, "cours")
     if (!identical(lang, LANGUE_SOURCE) && dir.exists(d)) {
       trad <- read_course(d)
       for (id in intersect(names(fr), names(trad))) {
@@ -32,59 +30,92 @@ cours_de <- function(base, lang = langue()) {
 }
 
 load_cours <- function() {
-  for (b in names(BASES)) for (l in names(LANGUES)) cours_de(b, l)
+  for (b in names(MODULES)) for (l in names(LANGUES)) cours_de(b, l)
 }
 
-# Leçon en Python : le code s'exécute dans le navigateur (www/python/). Les
-# cartes contiennent des emplacements <div class="py-out"> que le navigateur
-# remplit ; py_lesson_chunks() donne la liste des blocs à exécuter, dans le
-# même ordre que ces emplacements.
-py_lesson_key <- function(base, lesson, lang = langue()) paste("cours", lang, base, lesson$id, sep = "/")
+py_lesson_key <- function(module, lesson, lang = langue()) paste("cours", lang, module, lesson$id, sep = "/")
 
+# Blocs Python à exécuter, dans l'ordre des emplacements py-out
 py_lesson_chunks <- function(lesson) {
   segs <- unlist(lapply(lesson$cards, `[[`, "segments"), recursive = FALSE)
   segs <- Filter(function(s) s$type == "code" && s$mode != "norun", segs)
   lapply(segs, function(s) list(code = s$code, mode = s$mode))
 }
 
-render_lesson_py <- function(base, lesson) {
-  key <- py_lesson_key(base, lesson)
-  idx <- -1L
-  lapply(lesson$cards, function(card) {
-    parts <- lapply(card$segments, function(s) {
-      if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md)))
-      if (s$mode == "norun")
-        return(htmltools::div(class = "chunk chunk-norun", code_block(s$code, lang = "python"),
-                              htmltools::div(class = "chunk-badge", tr("cours.non_execute"))))
-      idx <<- idx + 1L
-      if (s$mode == "setup") return(NULL)
-      htmltools::div(class = "chunk", code_block(s$code, copy = TRUE, lang = "python"),
-                     htmltools::div(class = "py-out", `data-key` = key, `data-idx` = idx))
-    })
-    as.character(htmltools::tagList(parts))
-  })
+# --- Diapositives : « format: slide » (carte) ou « format: slides » (leçon) ----
+est_diaporama <- function(card, lesson) {
+  f <- tolower(card$meta$format %||% lesson$format %||% "")
+  f %in% c("slide", "slides", "diapo", "diapos")
 }
 
-# Exécute toute une leçon et renvoie le HTML de chaque carte
-render_lesson <- function(base, lesson, lang = langue()) {
-  key <- paste(lang, base, lesson$id, sep = "/")
+# Segments d'une carte répartis en diapositives (séparateur : ligne « --- »)
+slide_frames <- function(segments) {
+  frames <- list(list()); cur <- 1
+  for (s in segments) {
+    if (s$type != "text") { frames[[cur]][[length(frames[[cur]]) + 1]] <- s; next }
+    lines <- strsplit(s$md, "\n", fixed = TRUE)[[1]]
+    sep <- grepl("^---\\s*$", lines)
+    morceaux <- split(lines[!sep], cumsum(sep)[!sep])
+    for (k in seq_len(max(cumsum(sep)) + 1) - 1) {
+      if (k > 0) { cur <- cur + 1; frames[[cur]] <- list() }
+      md <- paste(morceaux[[as.character(k)]] %||% character(), collapse = "\n")
+      if (nzchar(trimws(md)))
+        frames[[cur]][[length(frames[[cur]]) + 1]] <- list(type = "text", md = md)
+    }
+  }
+  Filter(length, frames)
+}
+
+render_slides <- function(frames, render_segment) {
+  n <- length(frames)
+  sections <- lapply(seq_len(n), function(i)
+    htmltools::tags$section(class = paste("slide-frame", if (i == 1) "active"),
+                            htmltools::div(class = "slide-inner", lapply(frames[[i]], render_segment))))
+  btn <- function(action, ic, titre, ...) htmltools::tags$button(
+    type = "button", class = "btn btn-sm slide-btn", `data-slide` = action, title = titre,
+    shiny::icon(ic), ...)
+  htmltools::div(
+    class = "slide-deck", tabindex = "-1",
+    htmltools::div(class = "slide-stage", sections),
+    htmltools::div(class = "slide-controls",
+                   btn("prev", "chevron-left", tr("diapo.precedente")),
+                   htmltools::span(class = "slide-count", sprintf("1 / %d", n)),
+                   btn("next", "chevron-right", tr("diapo.suivante")),
+                   htmltools::div(class = "slide-bar", htmltools::div(class = "slide-bar-fill",
+                                                                      style = sprintf("width:%.1f%%", 100 / n))),
+                   btn("notes", "comment", tr("diapo.notes_aide"), " ", tr("diapo.notes")),
+                   btn("plein", "expand", tr("diapo.plein_ecran"))))
+}
+
+# HTML de chaque carte d'une leçon
+render_lesson <- function(module, lesson, lang = langue()) {
+  key <- paste(lang, module, lesson$id, sep = "/")
   if (!is.null(COURS_CACHE[[key]])) return(COURS_CACHE[[key]])
-  if (est_python(base)) return(COURS_CACHE[[key]] <- render_lesson_py(base, lesson))
-  env <- sandbox_new_env(base_datasets(base))
-  cards <- lapply(lesson$cards, function(card) {
-    parts <- lapply(card$segments, function(s) {
-      if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md)))
-      if (s$mode == "norun")
-        return(htmltools::div(class = "chunk chunk-norun", code_block(s$code),
-                              htmltools::div(class = "chunk-badge", tr("cours.non_execute"))))
-      run <- sandbox_run(s$code, env)
+  python <- est_python(module)
+  langage <- module_lang(module)
+  env <- if (!python) sandbox_new_env(module_datasets(module))
+  py_key <- py_lesson_key(module, lesson, lang)
+  py_idx <- -1L
+  render_segment <- function(s) {
+    if (s$type == "text") return(htmltools::div(class = "card-text", md_to_html(s$md, module, lang)))
+    if (s$mode == "norun")
+      return(htmltools::div(class = "chunk chunk-norun", code_block(s$code, lang = langage),
+                            htmltools::div(class = "chunk-badge", tr("cours.non_execute"))))
+    if (python) {
+      py_idx <<- py_idx + 1L
       if (s$mode == "setup") return(NULL)
-      htmltools::div(class = "chunk", render_run(run, show_source = TRUE, copy = TRUE))
-    })
-    as.character(htmltools::tagList(parts))
+      return(htmltools::div(class = "chunk", code_block(s$code, copy = TRUE, lang = "python"),
+                            htmltools::div(class = "py-out", `data-key` = py_key, `data-idx` = py_idx)))
+    }
+    run <- sandbox_run(s$code, env)
+    if (s$mode == "setup") return(NULL)
+    htmltools::div(class = "chunk", render_run(run, show_source = TRUE, copy = TRUE))
+  }
+  COURS_CACHE[[key]] <- lapply(lesson$cards, function(card) {
+    as.character(if (est_diaporama(card, lesson))
+      render_slides(slide_frames(card$segments), render_segment)
+    else htmltools::tagList(lapply(card$segments, render_segment)))
   })
-  COURS_CACHE[[key]] <- cards
-  cards
 }
 
 mod_cours_ui <- function(id) {
@@ -104,14 +135,14 @@ mod_cours_ui <- function(id) {
   )
 }
 
-mod_cours_server <- function(id, base, bus, main_session) {
+mod_cours_server <- function(id, module, bus, main_session) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
     rv <- reactiveValues(lesson = NULL, card = 1)
 
-    lessons <- reactive(cours_de(base()))
+    lessons <- reactive(cours_de(module()))
 
-    observeEvent(base(), {
+    observeEvent(module(), {
       rv$lesson <- names(lessons())[1]
       rv$card <- 1
     })
@@ -126,19 +157,19 @@ mod_cours_server <- function(id, base, bus, main_session) {
     })
     n_cards <- reactive(length(current()$cards))
 
-    # Python : le navigateur exécute la leçon (une fois) dès qu'elle s'ouvre
+    # Python : le navigateur exécute la leçon dès qu'elle s'ouvre
     observeEvent(current(), {
-      if (est_python(base()))
+      if (est_python(module()))
         main_session$sendCustomMessage("py_chunks", list(
-          base = base(), key = py_lesson_key(base(), current()),
+          module = module(), key = py_lesson_key(module(), current()),
           chunks = py_lesson_chunks(current())))
     })
 
     rendered <- reactive({
       L <- current()
-      if (est_python(base())) return(render_lesson(base(), L))
+      if (est_python(module())) return(render_lesson(module(), L))
       shiny::withProgress(message = tr("cours.execution"), value = 0.5,
-                          render_lesson(base(), L))
+                          render_lesson(module(), L))
     })
 
     output$lessons <- renderUI({
@@ -158,12 +189,12 @@ mod_cours_server <- function(id, base, bus, main_session) {
     output$head <- renderUI({
       if (!length(lessons()))
         return(aucun_contenu(tr("cours.vide_titre"),
-                             tr("cours.vide_texte", dossier = base_path(base(), "cours"))))
+                             tr("cours.vide_texte", dossier = module_path(module(), "cours"))))
       L <- current(); k <- rv$card; n <- n_cards()
       idx <- which(names(lessons()) == rv$lesson)
       div(class = "lesson-head",
           div(class = "lesson-kicker",
-              tr("cours.kicker", i = idx, n = length(lessons()), base = base_kicker(base()))),
+              tr("cours.kicker", i = idx, n = length(lessons()), module = module_kicker(module()))),
           h2(L$titre),
           if (!isTRUE(L$traduit)) div(class = "non-traduit", icon("language"), " ", tr("contenu.non_traduit")),
           p(class = "lead-sub", L$resume),
@@ -187,7 +218,7 @@ mod_cours_server <- function(id, base, bus, main_session) {
         if (i < length(ids)) { rv$lesson <- ids[i + 1]; rv$card <- 1 }
       }
     })
-    # flèches du clavier (envoyées par atelier.js)
+    # flèches du clavier (atelier.js)
     observeEvent(main_session$input$cours_key, {
       if (identical(main_session$input$cours_key$dir, "next")) {
         if (rv$card < n_cards()) rv$card <- rv$card + 1
@@ -230,8 +261,8 @@ mod_cours_server <- function(id, base, bus, main_session) {
       )
     })
 
-    # Envoi vers Découverte : le code de la carte + le code des cartes
-    # précédentes, rejoué en silence pour reconstituer l'environnement
+    # Vers Découverte : le code de la carte, et celui des cartes précédentes
+    # rejoué en silence pour reconstituer l'environnement
     observeEvent(input$try, {
       L <- current(); k <- rv$card
       prev <- unlist(lapply(L$cards[seq_len(k - 1)], card_code), use.names = FALSE)

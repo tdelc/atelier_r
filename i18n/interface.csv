@@ -3,11 +3,11 @@ cours.non_execute,Non exécuté dans l'atelier,Niet uitgevoerd in het atelier,No
 onglet.cours,Cours,Cursus,Course
 cours.lecons,Leçons,Lessen,Lessons
 cours.execution,Exécution du code de la leçon…,De code van de les wordt uitgevoerd…,Running the lesson code…
-cours.aucune_lecon,Aucune leçon pour cette base.,Geen lessen voor deze databank.,No lessons for this dataset.
+cours.aucune_lecon,Aucune leçon dans ce module.,Geen lessen in deze module.,No lessons in this module.
 cours.n_cartes,{n} cartes,{n} kaarten,{n} cards
-cours.vide_titre,Pas encore de cours pour cette base,Nog geen cursus voor deze databank,No course yet for this dataset
+cours.vide_titre,Pas encore de cours dans ce module,Nog geen cursus in deze module,No course in this module yet
 cours.vide_texte,Ajoutez des leçons dans le dossier {dossier}.,Voeg lessen toe in de map {dossier}.,Add lessons in the folder {dossier}.
-cours.kicker,Leçon {i} / {n} · {base},Les {i} / {n} · {base},Lesson {i} / {n} · {base}
+cours.kicker,Leçon {i} / {n} · {module},Les {i} / {n} · {module},Lesson {i} / {n} · {module}
 contenu.non_traduit,Ce contenu n'est pas encore traduit : il s'affiche en français.,Deze inhoud is nog niet vertaald: hij wordt in het Frans getoond.,This content is not translated yet: it is shown in French.
 cours.precedente,Précédente,Vorige,Previous
 cours.essayer,Modifier ce code dans Découverte,Deze code aanpassen in Ontdekken,Edit this code in Explore
@@ -23,7 +23,7 @@ commun.executer,Exécuter,Uitvoeren,Run
 dec.code_depart,Code de départ,Startcode,Starting code
 dec.code_depart_aide,Remettre le code de départ de la piste,De startcode van het spoor terugzetten,Restore the starting code of this path
 dec.nouvel_env,Nouvel environnement,Nieuwe omgeving,New environment
-dec.nouvel_env_aide,Effacer les objets créés et recharger les bases d'origine,De aangemaakte objecten wissen en de oorspronkelijke tabellen herladen,Delete the objects you created and reload the original tables
+dec.nouvel_env_aide,Effacer les objets créés et recharger les données d'origine,De aangemaakte objecten wissen en de oorspronkelijke tabellen herladen,Delete the objects you created and reload the original tables
 dec.resultat,Résultat,Resultaat,Result
 dec.objets,Objets disponibles,Beschikbare objecten,Available objects
 commun.dictionnaire,Dictionnaire,Woordenboek,Dictionary
@@ -37,7 +37,7 @@ dec.pistes_guidees,Pistes guidées,Begeleide sporen,Guided paths
 dec.propre_code,Votre propre code,Je eigen code,Your own code
 dec.espace_libre,Espace libre,Vrije ruimte,Free space
 dec.depuis_cours,Code venant du cours,Code uit de cursus,Code from the course
-dec.env_recharge,Nouvel environnement : les bases d'origine sont rechargées.,Nieuwe omgeving: de oorspronkelijke tabellen zijn herladen.,New environment: the original tables have been reloaded.
+dec.env_recharge,Nouvel environnement : les données d'origine sont rechargées.,Nieuwe omgeving: de oorspronkelijke tabellen zijn herladen.,New environment: the original tables have been reloaded.
 dec.cliquez_python,Cliquez sur « Exécuter » (ou Ctrl + Entrée) pour lancer le code. Python s'exécute dans votre navigateur.,Klik op « Uitvoeren » (of Ctrl + Enter) om de code te starten. Python draait in je browser.,Click « Run » (or Ctrl + Enter) to run the code. Python runs in your browser.
 dec.cliquez,Cliquez sur « Exécuter » (ou Ctrl + Entrée) pour lancer le code.,Klik op « Uitvoeren » (of Ctrl + Enter) om de code te starten.,Click « Run » (or Ctrl + Enter) to run the code.
 dec.rien_affiche,"Le code s'est exécuté sans rien afficher. Pour voir un objet, tapez son nom sur une ligne.",De code is uitgevoerd zonder iets te tonen. Typ de naam van een object op een regel om het te zien.,"The code ran without displaying anything. To see an object, type its name on a line."
@@ -53,9 +53,9 @@ ex.verifier,Vérifier,Controleren,Check
 ex.effacer,Effacer,Wissen,Clear
 ex.pas_de_verif,Pas de vérification automatique pour cet exercice : comparez avec la correction.,Geen automatische controle voor deze oefening: vergelijk met de oplossing.,No automatic check for this exercise: compare with the solution.
 verif.erreur,Votre code produit une erreur : corrigez-la d'abord (voir le résultat ci-dessous).,Je code geeft een fout: verbeter die eerst (zie het resultaat hieronder).,Your code produces an error: fix it first (see the result below).
-ex.aucun,Aucun exercice pour cette base.,Geen oefeningen voor deze databank.,No exercises for this dataset.
+ex.aucun,Aucun exercice dans ce module.,Geen oefeningen in deze module.,No exercises in this module.
 ex.reussis,Réussis,Geslaagd,Solved
-ex.vide_titre,Pas encore d'exercices pour cette base,Nog geen oefeningen voor deze databank,No exercises yet for this dataset
+ex.vide_titre,Pas encore d'exercices dans ce module,Nog geen oefeningen in deze module,No exercises in this module yet
 ex.vide_texte,Ajoutez-les dans le fichier {fichier}.,Voeg ze toe in het bestand {fichier}.,Add them in the file {fichier}.
 ex.niveau,Niveau {n},Niveau {n},Level {n}
 ex.preparation,Code déjà exécuté avant le vôtre,Code die vóór de jouwe al is uitgevoerd,Code already run before yours
@@ -79,7 +79,7 @@ dash.code_titre,Le code R derrière : {titre},De R-code achter: {titre},The R co
 dash.code_note,"<p>Pour rendre un graphique <code>ggplot2</code> interactif (survol, zoom), il suffit de le passer à <code>ggplotly()</code> du paquet <strong>plotly</strong>. Dans l'application Shiny, ce code est placé dans un <code>renderPlotly({ … })</code> : il est relancé automatiquement à chaque changement de filtre.</p>","<p>Om een <code>ggplot2</code>-grafiek interactief te maken (zweven, inzoomen), volstaat het om hem door te geven aan <code>ggplotly()</code> uit het pakket <strong>plotly</strong>. In de Shiny-toepassing staat deze code in een <code>renderPlotly({ … })</code>: hij wordt automatisch opnieuw uitgevoerd bij elke wijziging van een filter.</p>","<p>To make a <code>ggplot2</code> chart interactive (hover, zoom), simply pass it to <code>ggplotly()</code> from the <strong>plotly</strong> package. In the Shiny application, this code sits inside a <code>renderPlotly({ … })</code>: it reruns automatically whenever a filter changes.</p>"
 commun.fermer,Fermer,Sluiten,Close
 onglet.dashboard,Dashboard,Dashboard,Dashboard
-dash.vide_titre,Pas de tableau de bord pour cette base,Geen dashboard voor deze databank,No dashboard for this dataset
+dash.vide_titre,Pas de tableau de bord dans ce module,Geen dashboard in deze module,No dashboard in this module
 dash.vide_texte,"Pour en créer un, ajoutez un fichier {fichier} (voir docs/GUIDE_CONTENUS.md).",Voeg een bestand {fichier} toe om er een te maken (zie docs/GUIDE_CONTENUS.md).,"To create one, add a file {fichier} (see docs/GUIDE_CONTENUS.md)."
 dash.intro,"Ce tableau de bord est écrit en R, avec les outils du cours : les verbes du tidyverse pour préparer les données, ggplot2 pour les graphiques, plotly pour l'interactivité et Shiny pour l'application. Cliquez sur « Voir le code » sous chaque titre.","Dit dashboard is in R geschreven, met de hulpmiddelen van de cursus: de werkwoorden van de tidyverse om de gegevens voor te bereiden, ggplot2 voor de grafieken, plotly voor de interactiviteit en Shiny voor de toepassing. Klik op « Code bekijken » onder elke titel.","This dashboard is written in R, with the course tools: tidyverse verbs to prepare the data, ggplot2 for the charts, plotly for interactivity and Shiny for the application. Click « See the code » under each title."
 onglet.accueil,Accueil,Startpagina,Home
@@ -96,29 +96,22 @@ accueil.volet_cours,"Les leçons du cours, carte par carte : l'explication, le c
 accueil.volet_decouverte,Modifiez le code des exemples et observez ce qui change. Un bac à sable libre pour tester vos propres idées.,Pas de code van de voorbeelden aan en kijk wat er verandert. Een vrije zandbak om je eigen ideeën te testen.,Edit the code of the examples and see what changes. A free sandbox to test your own ideas.
 accueil.volet_exercices,"Des questions de plus en plus difficiles, avec indice, vérification automatique de votre résultat et correction commentée.","Steeds moeilijkere vragen, met een hint, automatische controle van je resultaat en een becommentarieerde oplossing.","Increasingly difficult questions, with a hint, an automatic check of your result and a commented solution."
 accueil.volet_dashboard,Un tableau de bord interactif écrit en R : ce que vous saurez faire avec les outils du cours.,Een interactief dashboard in R: wat je met de hulpmiddelen van de cursus zult kunnen maken.,An interactive dashboard written in R: what you will be able to build with the course tools.
-accueil.choisir_base,Choisissez la base en haut de l'écran : tous les volets s'adaptent.,Kies de databank bovenaan het scherm: alle onderdelen passen zich aan.,Choose the dataset at the top of the screen: every section adapts.
+accueil.choisir_module,Cliquez sur un module pour le choisir (ou utilisez le sélecteur en haut de l'écran) : tous les volets s'adaptent.,Klik op een module om ze te kiezen (of gebruik de keuzelijst bovenaan het scherm): alle onderdelen passen zich aan.,Click a module to choose it (or use the selector at the top of the screen): every section adapts.
 accueil.bon_a_savoir,Bon à savoir,Goed om te weten,Good to know
 accueil.protege_titre,Un espace protégé.,Een beschermde ruimte.,A protected space.
-accueil.protege_texte,"Votre code s'exécute dans un environnement isolé, et vous ne pouvez rien casser : les bases d'origine restent intactes. En Python, le code s'exécute dans votre propre navigateur.",Je code draait in een afgeschermde omgeving en je kunt niets stukmaken: de oorspronkelijke tabellen blijven ongewijzigd. In Python draait de code in je eigen browser.,"Your code runs in an isolated environment and you cannot break anything: the original tables stay intact. In Python, the code runs in your own browser."
+accueil.protege_texte,"Votre code s'exécute dans un environnement isolé, et vous ne pouvez rien casser : les données d'origine restent intactes. En Python, le code s'exécute dans votre propre navigateur.",Je code draait in een afgeschermde omgeving en je kunt niets stukmaken: de oorspronkelijke tabellen blijven ongewijzigd. In Python draait de code in je eigen browser.,"Your code runs in an isolated environment and you cannot break anything: the original tables stay intact. In Python, the code runs in your own browser."
 accueil.progression_titre,Votre progression reste dans votre navigateur.,Je vooruitgang blijft in je browser.,Your progress stays in your browser.
 accueil.progression_texte,"Les exercices réussis sont mémorisés sur cet ordinateur, rien n'est envoyé à l'enseignant.",Geslaagde oefeningen worden op deze computer bewaard; er wordt niets naar de lesgever gestuurd.,Solved exercises are remembered on this computer; nothing is sent to the teacher.
 accueil.rstudio_titre,Et sur votre poste ?,En op je eigen computer?,And on your own computer?
 accueil.rstudio_texte,"Tout le code de l'atelier fonctionne tel quel dans RStudio (après <code>library(tidyverse)</code>) ou dans Jupyter (après <code>import pandas as pd</code>), une fois vos fichiers importés.","Alle code van het atelier werkt zoals ze is in RStudio (na <code>library(tidyverse)</code>) of in Jupyter (na <code>import pandas as pd</code>), zodra je bestanden ingelezen zijn.","All the workshop code works as is in RStudio (after <code>library(tidyverse)</code>) or in Jupyter (after <code>import pandas as pd</code>), once your files are imported."
-accueil.une_ligne,une ligne =,één rij =,one row =
 accueil.variables,variables,variabelen,variables
+accueil.n_lecons,leçons,lessen,lessons
+accueil.n_pistes,pistes,sporen,tracks
+accueil.n_exercices,exercices,oefeningen,exercises
 accueil.source,Source :,Bron:,Source:
-accueil.selectionnee,Base sélectionnée,Geselecteerde databank,Selected dataset
-accueil.bases1,Une base de données,Eén databank,One dataset
-accueil.bases2,Deux bases de données,Twee databanken,Two datasets
-accueil.bases3,Trois bases de données,Drie databanken,Three datasets
-accueil.bases4,Quatre bases de données,Vier databanken,Four datasets
-accueil.bases5,Cinq bases de données,Vijf databanken,Five datasets
-accueil.bases6,Six bases de données,Zes databanken,Six datasets
-accueil.bases7,Sept bases de données,Zeven databanken,Seven datasets
-accueil.bases8,Huit bases de données,Acht databanken,Eight datasets
-accueil.bases9,Neuf bases de données,Negen databanken,Nine datasets
-accueil.bases10,Dix bases de données,Tien databanken,Ten datasets
-accueil.basesN,{n} bases de données,{n} databanken,{n} datasets
+accueil.selectionnee,Module sélectionné,Geselecteerde module,Selected module
+accueil.modules1,Un module,Eén module,One module
+accueil.modulesN,{n} modules,{n} modules,{n} modules
 dico.titre,Dictionnaire des variables — {objet},Woordenboek van de variabelen — {objet},Variable dictionary — {objet}
 dico.intro,{titre}. Source : {source}. Une ligne = {ligne}.,{titre}. Bron: {source}. Eén rij = {ligne}.,{titre}. Source: {source}. One row = {ligne}.
 dico.variable,Variable,Variabele,Variable
@@ -126,13 +119,13 @@ dico.contenu,Contenu,Inhoud,Content
 dico.type,Type,Type,Type
 dico.modalites,Modalités / unité,Waarden / eenheid,Values / unit
 fn.titre,Les fonctions disponibles dans l'atelier,De functies die in het atelier beschikbaar zijn,The functions available in the workshop
-fn.intro,"Pour des raisons de sécurité, le code est exécuté sur le serveur dans un espace protégé : seules les fonctions ci-dessous sont autorisées. Elles couvrent tout le cours. Les bases sont déjà chargées : pas besoin de <code>library()</code> ni de <code>read_csv()</code>.",Om veiligheidsredenen draait de code op de server in een beschermde ruimte: alleen de functies hieronder zijn toegestaan. Ze dekken de hele cursus. De tabellen zijn al geladen: <code>library()</code> of <code>read_csv()</code> is niet nodig.,"For security reasons, the code runs on the server in a protected space: only the functions below are allowed. They cover the whole course. The tables are already loaded: no need for <code>library()</code> or <code>read_csv()</code>."
-fn.interdits,"<p>Non disponibles ici : lire ou écrire des fichiers, <code>library()</code>, <code>::</code>, les boucles <code>while</code> et <code>repeat</code>, les fonctions récursives, <code>&lt;&lt;-</code>. La base de droite d'une jointure doit avoir une seule ligne par clé. Le calcul est interrompu au-delà de 15 secondes.</p>","<p>Hier niet beschikbaar: bestanden lezen of schrijven, <code>library()</code>, <code>::</code>, de lussen <code>while</code> en <code>repeat</code>, recursieve functies, <code>&lt;&lt;-</code>. De rechtertabel van een koppeling moet één rij per sleutel hebben. Een berekening wordt na 15 seconden onderbroken.</p>","<p>Not available here: reading or writing files, <code>library()</code>, <code>::</code>, <code>while</code> and <code>repeat</code> loops, recursive functions, <code>&lt;&lt;-</code>. The right-hand table of a join must have one row per key. A calculation is stopped after 15 seconds.</p>"
+fn.intro,"Pour des raisons de sécurité, le code est exécuté sur le serveur dans un espace protégé : seules les fonctions ci-dessous sont autorisées. Elles couvrent tout le cours. Les données sont déjà chargées : pas besoin de <code>library()</code> ni de <code>read_csv()</code>.",Om veiligheidsredenen draait de code op de server in een beschermde ruimte: alleen de functies hieronder zijn toegestaan. Ze dekken de hele cursus. De tabellen zijn al geladen: <code>library()</code> of <code>read_csv()</code> is niet nodig.,"For security reasons, the code runs on the server in a protected space: only the functions below are allowed. They cover the whole course. The tables are already loaded: no need for <code>library()</code> or <code>read_csv()</code>."
+fn.interdits,"<p>Non disponibles ici : lire ou écrire des fichiers, <code>library()</code>, <code>::</code>, les boucles <code>while</code> et <code>repeat</code>, les fonctions récursives, <code>&lt;&lt;-</code>. La base de droite d'une jointure doit avoir une seule ligne par clé (ou la base de gauche, avec <code>relationship = ""one-to-many""</code>). Le calcul est interrompu au-delà de 15 secondes.</p>","<p>Hier niet beschikbaar: bestanden lezen of schrijven, <code>library()</code>, <code>::</code>, de lussen <code>while</code> en <code>repeat</code>, recursieve functies, <code>&lt;&lt;-</code>. De rechtertabel van een koppeling moet één rij per sleutel hebben (of de linkertabel, met <code>relationship = ""one-to-many""</code>). Een berekening wordt na 15 seconden onderbroken.</p>","<p>Not available here: reading or writing files, <code>library()</code>, <code>::</code>, <code>while</code> and <code>repeat</code> loops, recursive functions, <code>&lt;&lt;-</code>. The right-hand table of a join must have one row per key (or the left-hand one, with <code>relationship = ""one-to-many""</code>). A calculation is stopped after 15 seconds.</p>"
 objets.aucun,Aucun objet.,Geen objecten.,No objects.
 objets.tableau,tableau : {l} × {c},tabel: {l} × {c},table: {l} × {c}
 objets.ggplot,graphique ggplot,ggplot-grafiek,ggplot chart
 py.titre,Python dans l'atelier,Python in het atelier,Python in the workshop
-py.intro,"Pour cette base, le code Python s'exécute <strong>dans votre navigateur</strong> (avec Pyodide), et non sur le serveur : toutes les fonctions de Python sont disponibles.",Voor deze databank draait de Python-code <strong>in je browser</strong> (met Pyodide) en niet op de server: alle functies van Python zijn beschikbaar.,"For this dataset, the Python code runs <strong>in your browser</strong> (with Pyodide), not on the server: all Python functions are available."
+py.intro,"Dans ce module, le code Python s'exécute <strong>dans votre navigateur</strong> (avec Pyodide), et non sur le serveur : toutes les fonctions de Python sont disponibles.",In deze module draait de Python-code <strong>in je browser</strong> (met Pyodide) en niet op de server: alle functies van Python zijn beschikbaar.,"In this module, the Python code runs <strong>in your browser</strong> (with Pyodide), not on the server: all Python functions are available."
 py.paquets,Paquets disponibles,Beschikbare pakketten,Available packages
 py.fichiers,Vos fichiers,Je bestanden,Your files
 py.fichiers_texte,Les fichiers du cours sont dans <code>donnees/</code> et <code>referentiels/</code>. Ce que vous écrivez va dans <code>sortie/</code> : ces fichiers restent dans votre navigateur et disparaissent quand vous fermez la page.,"De bestanden van de cursus staan in <code>gegevens/</code> en <code>referenties/</code>. Wat je schrijft, komt in <code>uitvoer/</code>: die bestanden blijven in je browser en verdwijnen wanneer je de pagina sluit.",The course files are in <code>donnees/</code> and <code>referentiels/</code>. What you write goes to <code>sortie/</code>: these files stay in your browser and disappear when you close the page.
@@ -201,3 +194,9 @@ js.rien_affiche_valeur,"Le code s'est exécuté sans rien afficher. Pour voir un
 js.rien_affiche,Le code s'est exécuté sans rien afficher.,De code is uitgevoerd zonder iets te tonen.,The code ran without displaying anything.
 app.description,"Apprendre l'analyse de bases de données avec R et Python : cours, découverte, exercices et dashboard.","Leren databanken analyseren met R en Python: cursus, ontdekken, oefeningen en dashboard.","Learn to analyse datasets with R and Python: course, exploration, exercises and dashboard."
 nav.visite,Visite,Rondleiding,Tour
+diapo.precedente,Diapositive précédente (←),Vorige dia (←),Previous slide (←)
+diapo.suivante,Diapositive suivante (→),Volgende dia (→),Next slide (→)
+diapo.notes,Notes,Notities,Notes
+diapo.notes_aide,Notes de l'orateur (N),Sprekersnotities (N),Speaker notes (N)
+diapo.plein_ecran,Plein écran (F),Volledig scherm (F),Full screen (F)
+diapo.notes_titre,Notes de l'orateur,Sprekersnotities,Speaker notes
