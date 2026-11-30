@@ -3989,449 +3989,486 @@
         "Built": "R 4.5.0; x86_64-w64-mingw32; 2025-06-18 00:26:50 UTC; windows",
         "Archs": "x64"
       }
+    },
+    "R.methodsS3": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "R.methodsS3",
+        "Version": "1.8.2",
+        "Depends": "R (>= 2.13.0)",
+        "Imports": "utils",
+        "Suggests": "codetools",
+        "Title": "S3 Methods Simplified",
+        "Authors@R": "c(person(\"Henrik\", \"Bengtsson\", role=c(\"aut\", \"cre\", \"cph\"),\n                                          email = \"henrikb@braju.com\"))",
+        "Author": "Henrik Bengtsson [aut, cre, cph]",
+        "Maintainer": "Henrik Bengtsson <henrikb@braju.com>",
+        "Description": "Methods that simplify the setup of S3 generic functions and S3 methods.  Major effort has been made in making definition of methods as simple as possible with a minimum of maintenance for package developers.  For example, generic functions are created automatically, if missing, and naming conflict are automatically solved, if possible.  The method setMethodS3() is a good start for those who in the future may want to migrate to S4.  This is a cross-platform package implemented in pure R that generates standard S3 methods.",
+        "License": "LGPL (>= 2.1)",
+        "LazyLoad": "TRUE",
+        "URL": "https://github.com/HenrikBengtsson/R.methodsS3",
+        "BugReports": "https://github.com/HenrikBengtsson/R.methodsS3/issues",
+        "NeedsCompilation": "no",
+        "Packaged": "2022-06-13 18:23:35 UTC; hb",
+        "Repository": "CRAN",
+        "Date/Publication": "2022-06-13 22:00:14 UTC",
+        "Built": "R 4.2.0; ; 'Fri, 24 Jun 2022 08:44:19 +0200'; unix"
+      }
+    },
+    "R.oo": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "R.oo",
+        "Version": "1.26.0",
+        "Depends": "R (>= 2.13.0), R.methodsS3 (>= 1.8.2)",
+        "Imports": "methods, utils",
+        "Suggests": "tools",
+        "Title": "R Object-Oriented Programming with or without References",
+        "Authors@R": "c(person(\"Henrik\", \"Bengtsson\", role=c(\"aut\", \"cre\", \"cph\"),\n                                          email = \"henrikb@braju.com\"))",
+        "Author": "Henrik Bengtsson [aut, cre, cph]",
+        "Maintainer": "Henrik Bengtsson <henrikb@braju.com>",
+        "Description": "Methods and classes for object-oriented programming in R with or without references.  Large effort has been made on making definition of methods as simple as possible with a minimum of maintenance for package developers.  The package has been developed since 2001 and is now considered very stable.  This is a cross-platform package implemented in pure R that defines standard S3 classes without any tricks.",
+        "License": "LGPL (>= 2.1)",
+        "LazyLoad": "TRUE",
+        "URL": "https://github.com/HenrikBengtsson/R.oo",
+        "BugReports": "https://github.com/HenrikBengtsson/R.oo/issues",
+        "NeedsCompilation": "no",
+        "Packaged": "2024-01-24 02:17:13 UTC; henrik",
+        "Repository": "CRAN",
+        "Date/Publication": "2024-01-24 05:12:50 UTC",
+        "Built": "R 4.3.2; ; 'Wed, 31 Jan 2024 21:57:08 +0100'; unix"
+      }
+    },
+    "R.utils": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "R.utils",
+        "Version": "2.12.3",
+        "Depends": "R (>= 2.14.0), R.oo",
+        "Imports": "methods, utils, tools, R.methodsS3",
+        "Suggests": "datasets, digest (>= 0.6.10)",
+        "Title": "Various Programming Utilities",
+        "Authors@R": "c(person(\"Henrik\", \"Bengtsson\", role=c(\"aut\", \"cre\", \"cph\"),\n                                          email = \"henrikb@braju.com\"))",
+        "Author": "Henrik Bengtsson [aut, cre, cph]",
+        "Maintainer": "Henrik Bengtsson <henrikb@braju.com>",
+        "Description": "Utility functions useful when programming and developing R packages.",
+        "License": "LGPL (>= 2.1)",
+        "LazyLoad": "TRUE",
+        "URL": "https://henrikbengtsson.github.io/R.utils/,\nhttps://github.com/HenrikBengtsson/R.utils",
+        "BugReports": "https://github.com/HenrikBengtsson/R.utils/issues",
+        "NeedsCompilation": "no",
+        "Packaged": "2023-11-17 05:13:25 UTC; henrik",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-11-18 01:00:02 UTC",
+        "Built": "R 4.3.2; ; 'Fri, 24 Nov 2023 08:57:36 +0100'; unix"
+      }
+    },
+    "giscoR": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Type": "Package",
+        "Package": "giscoR",
+        "Title": "Download 'Eurostat' 'GISCO' Spatial Data",
+        "Version": "1.3.1",
+        "Authors@R": "c(\n    person(\"Diego\", \"Hernangómez\", , \"diego.hernangomezherrero@gmail.com\", role = c(\"aut\", \"cre\", \"cph\"),\n           comment = c(ORCID = \"0000-0001-8457-4658\")),\n    person(\"Eurostat\", role = \"cph\",\n           comment = c(ROR = \"033d3q980\")),\n    person(\"EuroGeographics\", role = \"cph\")\n  )",
+        "Description": "Tools to download global and European spatial data from the\n    'Eurostat' 'GISCO' (Geographic Information System of the Commission)\n    data distribution <https://ec.europa.eu/eurostat/web/gisco>. The\n    package provides helpers for country boundaries, Nomenclature of\n    Territorial Units for Statistics ('NUTS') regions, administrative\n    units, statistical units, transport networks, basic service locations\n    and other 'GISCO' datasets. This package is neither affiliated with\n    nor endorsed by 'Eurostat'.",
+        "License": "GPL-3",
+        "URL": "https://ropengov.github.io/giscoR/,\nhttps://github.com/rOpenGov/giscoR",
+        "BugReports": "https://github.com/rOpenGov/giscoR/issues",
+        "Depends": "R (>= 4.2)",
+        "Imports": "cli, countrycode (>= 1.2.0), httr2 (>= 1.2.0), jsonlite,\nlifecycle, rappdirs (>= 0.3.0), sf (>= 1.0.0), tibble, tools,\nutils",
+        "Suggests": "dplyr, eurostat, ggplot2 (>= 3.5.0), knitr, quarto, stats,\ntestthat (>= 3.0.0), withr",
+        "VignetteBuilder": "quarto",
+        "Config/roxygen2/markdown": "TRUE",
+        "Config/roxygen2/version": "8.1.1",
+        "Config/testthat/edition": "3",
+        "Config/testthat/parallel": "true",
+        "Copyright": "The general copyright notice and license policy from\nEurostat applies (see file COPYRIGHTS). Some datasets have\nadditional download and usage provisions. See\n<https://ec.europa.eu/eurostat/web/gisco/geodata>.",
+        "Encoding": "UTF-8",
+        "LazyData": "true",
+        "X-schema.org-applicationCategory": "cartography",
+        "X-schema.org-isPartOf": "https://ropengov.org/",
+        "X-schema.org-keywords": "ropengov, r, spatial, api-wrapper, rstats,\nr-package, eurostat, gisco, thematic-maps, eurostat-data, cran,\nggplot2, gis, cran-r",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-11-10 11:44:15 UTC; diego",
+        "Author": "Diego Hernangómez [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0001-8457-4658>),\n  Eurostat [cph] (ROR: <https://ror.org/033d3q980>),\n  EuroGeographics [cph]",
+        "Maintainer": "Diego Hernangómez <diego.hernangomezherrero@gmail.com>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-11-10 15:50:12 UTC",
+        "Built": "R 4.3.3; ; 2026-11-30 10:42:05 UTC; unix"
+      }
+    },
+    "s2": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "s2",
+        "Title": "Spherical Geometry Operators Using the S2 Geometry Library",
+        "Version": "1.1.6",
+        "Authors@R": "c(\n     person(given = \"Dewey\",\n           family = \"Dunnington\",\n           role = c(\"aut\"),\n           email = \"dewey@fishandwhistle.net\",\n           comment = c(ORCID = \"0000-0002-9415-4582\")),\n     person(given = \"Edzer\",\n             family = \"Pebesma\",\n             role = c(\"aut\", \"cre\"),\n             email = \"edzer.pebesma@uni-muenster.de\",\n             comment = c(ORCID = \"0000-0001-8049-7069\")),\n    person(\"Ege\", \"Rubak\", email=\"rubak@math.aau.dk\", role = c(\"aut\")),\n    person(\"Jeroen\", \"Ooms\", , \"jeroen.ooms@stat.ucla.edu\", role = \"ctb\", comment = \"configure script\"),\n    person(family = \"Google, Inc.\", role = \"cph\", comment = \"Original s2geometry.io source code\")\n  )",
+        "Description": "Provides R bindings for Google's s2 library for geometric calculations on\n    the sphere. High-performance constructors and exporters provide high compatibility\n    with existing spatial packages, transformers construct new geometries from existing\n    geometries, predicates provide a means to select geometries based on spatial \n    relationships, and accessors extract information about geometries.",
+        "License": "Apache License (== 2.0)",
+        "Encoding": "UTF-8",
+        "LazyData": "true",
+        "RoxygenNote": "7.2.3",
+        "SystemRequirements": "OpenSSL >= 1.0.1",
+        "LinkingTo": "Rcpp, wk",
+        "Imports": "Rcpp, wk (>= 0.6.0)",
+        "Suggests": "bit64, testthat (>= 3.0.0), vctrs",
+        "URL": "https://r-spatial.github.io/s2/, https://github.com/r-spatial/s2,\nhttp://s2geometry.io/",
+        "BugReports": "https://github.com/r-spatial/s2/issues",
+        "Depends": "R (>= 3.0.0)",
+        "Config/testthat/edition": "3",
+        "NeedsCompilation": "yes",
+        "Packaged": "2023-12-19 14:38:19 UTC; edzer",
+        "Author": "Dewey Dunnington [aut] (<https://orcid.org/0000-0002-9415-4582>),\n  Edzer Pebesma [aut, cre] (<https://orcid.org/0000-0001-8049-7069>),\n  Ege Rubak [aut],\n  Jeroen Ooms [ctb] (configure script),\n  Google, Inc. [cph] (Original s2geometry.io source code)",
+        "Maintainer": "Edzer Pebesma <edzer.pebesma@uni-muenster.de>",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-12-19 17:20:05 UTC",
+        "Built": "R 4.3.3; x86_64-pc-linux-gnu; 'Mon, 01 Apr 2024 18:33:21 +1100'; unix"
+      }
+    },
+    "sf": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "sf",
+        "Version": "1.0-15",
+        "Title": "Simple Features for R",
+        "Authors@R": "\n    c(person(given = \"Edzer\",\n             family = \"Pebesma\",\n             role = c(\"aut\", \"cre\"),\n             email = \"edzer.pebesma@uni-muenster.de\",\n             comment = c(ORCID = \"0000-0001-8049-7069\")),\n      person(given = \"Roger\",\n             family = \"Bivand\",\n             role = \"ctb\",\n             comment = c(ORCID = \"0000-0003-2392-6140\")),\n      person(given = \"Etienne\",\n             family = \"Racine\",\n             role = \"ctb\"),\n      person(given = \"Michael\",\n             family = \"Sumner\",\n             role = \"ctb\"),\n      person(given = \"Ian\",\n             family = \"Cook\",\n             role = \"ctb\"),\n      person(given = \"Tim\",\n             family = \"Keitt\",\n             role = \"ctb\"),\n      person(given = \"Robin\",\n             family = \"Lovelace\",\n             role = \"ctb\"),\n      person(given = \"Hadley\",\n             family = \"Wickham\",\n             role = \"ctb\"),\n      person(given = \"Jeroen\",\n             family = \"Ooms\",\n             role = \"ctb\",\n             comment = c(ORCID = \"0000-0002-4035-0289\")),\n      person(given = \"Kirill\",\n             family = \"M\\u00fcller\",\n             role = \"ctb\"),\n      person(given = \"Thomas Lin\",\n             family = \"Pedersen\",\n             role = \"ctb\"),\n      person(given = \"Dan\",\n             family = \"Baston\",\n             role = \"ctb\"),\n      person(given = \"Dewey\",\n             family = \"Dunnington\",\n             role = \"ctb\",\n             comment = c(ORCID = \"0000-0002-9415-4582\"))\n\t\t\t )",
+        "Description": "Support for simple features, a standardized way to\n    encode spatial vector data. Binds to 'GDAL' for reading and writing\n    data, to 'GEOS' for geometrical operations, and to 'PROJ' for\n    projection conversions and datum transformations. Uses by default the 's2'\n    package for spherical geometry operations on ellipsoidal (long/lat) coordinates.",
+        "License": "GPL-2 | MIT + file LICENSE",
+        "URL": "https://r-spatial.github.io/sf/, https://github.com/r-spatial/sf",
+        "BugReports": "https://github.com/r-spatial/sf/issues",
+        "Depends": "methods, R (>= 3.3.0)",
+        "Imports": "classInt (>= 0.4-1), DBI (>= 0.8), graphics, grDevices, grid,\nmagrittr, Rcpp (>= 0.12.18), s2 (>= 1.1.0), stats, tools, units\n(>= 0.7-0), utils",
+        "Suggests": "blob, nanoarrow, covr, dplyr (>= 0.8-3), ggplot2, knitr,\nlwgeom (>= 0.2-1), maps, mapview, Matrix, microbenchmark, odbc,\npbapply, pillar, pool, raster, rlang, rmarkdown, RPostgres (>=\n1.1.0), RPostgreSQL, RSQLite, sp (>= 1.2-4), spatstat (>=\n2.0-1), spatstat.geom, spatstat.random, spatstat.linnet,\nspatstat.utils, stars (>= 0.2-0), terra, testthat (>= 3.0.0),\ntibble (>= 1.4.1), tidyr (>= 1.2.0), tidyselect (>= 1.0.0),\ntmap (>= 2.0), vctrs, wk (>= 0.9.0)",
+        "LinkingTo": "Rcpp",
+        "VignetteBuilder": "knitr",
+        "Encoding": "UTF-8",
+        "RoxygenNote": "7.2.3",
+        "Config/testthat/edition": "2",
+        "SystemRequirements": "GDAL (>= 2.0.1), GEOS (>= 3.4.0), PROJ (>= 4.8.0),\nsqlite3",
+        "Collate": "'RcppExports.R' 'init.R' 'crs.R' 'bbox.R' 'read.R' 'db.R'\n'sfc.R' 'sfg.R' 'sf.R' 'bind.R' 'wkb.R' 'wkt.R' 'plot.R'\n'geom-measures.R' 'geom-predicates.R' 'geom-transformers.R'\n'transform.R' 'proj.R' 'sp.R' 'grid.R' 'arith.R' 'tidyverse.R'\n'tidyverse-vctrs.R' 'cast_sfg.R' 'cast_sfc.R' 'graticule.R'\n'datasets.R' 'aggregate.R' 'agr.R' 'maps.R' 'join.R' 'sample.R'\n'valid.R' 'collection_extract.R' 'jitter.R' 'sgbp.R'\n'spatstat.R' 'stars.R' 'crop.R' 'gdal_utils.R' 'nearest.R'\n'normalize.R' 'sf-package.R' 'defunct.R' 'z_range.R'\n'm_range.R' 'shift_longitude.R' 'make_grid.R' 's2.R' 'terra.R'\n'geos-overlayng.R' 'break_antimeridian.R'",
+        "NeedsCompilation": "yes",
+        "Packaged": "2023-12-15 09:13:08 UTC; edzer",
+        "Author": "Edzer Pebesma [aut, cre] (<https://orcid.org/0000-0001-8049-7069>),\n  Roger Bivand [ctb] (<https://orcid.org/0000-0003-2392-6140>),\n  Etienne Racine [ctb],\n  Michael Sumner [ctb],\n  Ian Cook [ctb],\n  Tim Keitt [ctb],\n  Robin Lovelace [ctb],\n  Hadley Wickham [ctb],\n  Jeroen Ooms [ctb] (<https://orcid.org/0000-0002-4035-0289>),\n  Kirill Müller [ctb],\n  Thomas Lin Pedersen [ctb],\n  Dan Baston [ctb],\n  Dewey Dunnington [ctb] (<https://orcid.org/0000-0002-9415-4582>)",
+        "Maintainer": "Edzer Pebesma <edzer.pebesma@uni-muenster.de>",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-12-18 16:50:02 UTC",
+        "Built": "R 4.3.3; x86_64-pc-linux-gnu; 'Mon, 01 Apr 2024 18:34:57 +1100'; unix"
+      }
+    },
+    "units": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "units",
+        "Version": "0.8-5",
+        "Title": "Measurement Units for R Vectors",
+        "Authors@R": "c(person(\"Edzer\", \"Pebesma\", role = c(\"aut\", \"cre\"), email = \"edzer.pebesma@uni-muenster.de\", comment = c(ORCID = \"0000-0001-8049-7069\")),\n    person(\"Thomas\", \"Mailund\", role = \"aut\", email = \"mailund@birc.au.dk\"),\n    person(\"Tomasz\", \"Kalinowski\", role = \"aut\"),\n    person(\"James\", \"Hiebert\", role = \"ctb\"),\n    person(\"Iñaki\", \"Ucar\", role = \"aut\", email = \"iucar@fedoraproject.org\", comment = c(ORCID = \"0000-0001-6403-5550\")),\n    person(\"Thomas Lin\", \"Pedersen\", role = \"ctb\")\n    )",
+        "Depends": "R (>= 3.0.2)",
+        "Imports": "Rcpp",
+        "LinkingTo": "Rcpp (>= 0.12.10)",
+        "Suggests": "NISTunits, measurements, xml2, magrittr, pillar (>= 1.3.0),\ndplyr (>= 1.0.0), vctrs (>= 0.3.1), ggplot2 (> 3.2.1), testthat\n(>= 3.0.0), vdiffr, knitr, rmarkdown",
+        "VignetteBuilder": "knitr",
+        "Description": "Support for measurement units in R vectors, matrices\n    and arrays: automatic propagation, conversion, derivation\n    and simplification of units; raising errors in case of unit\n    incompatibility. Compatible with the POSIXct, Date and difftime \n    classes. Uses the UNIDATA udunits library and unit database for \n    unit compatibility checking and conversion.\n    Documentation about 'units' is provided in the paper by Pebesma, Mailund &\n    Hiebert (2016, <doi:10.32614/RJ-2016-061>), included in this package as a\n    vignette; see 'citation(\"units\")' for details.",
+        "SystemRequirements": "udunits-2",
+        "License": "GPL-2",
+        "URL": "https://r-quantities.github.io/units/,\nhttps://github.com/r-quantities/units",
+        "BugReports": "https://github.com/r-quantities/units/issues",
+        "RoxygenNote": "7.2.3",
+        "Encoding": "UTF-8",
+        "Config/testthat/edition": "3",
+        "NeedsCompilation": "yes",
+        "Packaged": "2023-11-28 13:38:39 UTC; edzer",
+        "Author": "Edzer Pebesma [aut, cre] (<https://orcid.org/0000-0001-8049-7069>),\n  Thomas Mailund [aut],\n  Tomasz Kalinowski [aut],\n  James Hiebert [ctb],\n  Iñaki Ucar [aut] (<https://orcid.org/0000-0001-6403-5550>),\n  Thomas Lin Pedersen [ctb]",
+        "Maintainer": "Edzer Pebesma <edzer.pebesma@uni-muenster.de>",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-11-28 16:10:02 UTC",
+        "Built": "R 4.3.2; x86_64-pc-linux-gnu; 'Tue, 09 Jan 2024 09:45:55 +0100'; unix"
+      }
+    },
+    "wk": {
+      "Source": "CRAN",
+      "Repository": "https://cloud.r-project.org",
+      "description": {
+        "Package": "wk",
+        "Title": "Lightweight Well-Known Geometry Parsing",
+        "Version": "0.9.1",
+        "Authors@R": "\n    c(\n      person(given = \"Dewey\",\n             family = \"Dunnington\",\n             role = c(\"aut\", \"cre\"),\n             email = \"dewey@fishandwhistle.net\",\n             comment = c(ORCID = \"0000-0002-9415-4582\")),\n       person(given = \"Edzer\",\n              family = \"Pebesma\",\n              role = c(\"aut\"),\n              email = \"edzer.pebesma@uni-muenster.de\",\n              comment = c(ORCID = \"0000-0001-8049-7069\")),\n      person(given = \"Anthony\",\n             family = \"North\",\n             email = \"anthony.jl.north@gmail.com\",\n             role = c(\"ctb\"))\n    )",
+        "Maintainer": "Dewey Dunnington <dewey@fishandwhistle.net>",
+        "Description": "Provides a minimal R and C++ API for parsing\n  well-known binary and well-known text representation of\n  geometries to and from R-native formats.\n  Well-known binary is compact\n  and fast to parse; well-known text is human-readable\n  and is useful for writing tests. These formats are\n  useful in R only if the information they contain can be\n  accessed in R, for which high-performance functions\n  are provided here.",
+        "License": "MIT + file LICENSE",
+        "Encoding": "UTF-8",
+        "RoxygenNote": "7.2.3",
+        "Suggests": "testthat (>= 3.0.0), vctrs (>= 0.3.0), sf, tibble, readr",
+        "URL": "https://paleolimbot.github.io/wk/,\nhttps://github.com/paleolimbot/wk",
+        "BugReports": "https://github.com/paleolimbot/wk/issues",
+        "Config/testthat/edition": "3",
+        "Depends": "R (>= 2.10)",
+        "LazyData": "true",
+        "NeedsCompilation": "yes",
+        "Packaged": "2023-11-29 02:12:31 UTC; deweydunnington",
+        "Author": "Dewey Dunnington [aut, cre] (<https://orcid.org/0000-0002-9415-4582>),\n  Edzer Pebesma [aut] (<https://orcid.org/0000-0001-8049-7069>),\n  Anthony North [ctb]",
+        "Repository": "CRAN",
+        "Date/Publication": "2023-11-29 05:30:02 UTC",
+        "Built": "R 4.3.2; x86_64-pc-linux-gnu; 'Tue, 19 Dec 2023 11:23:18 +0100'; unix"
+      }
     }
   },
   "files": {
-    ".claude/worktrees/integrate-zip-update-98116a/.claude/launch.json": {
-      "checksum": "79db3aeedaa7dedf3231721e66045b16"
+    "R/compare.R": {
+      "checksum": "6b127d9b4966d370b060d00096774a8d"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/.gitattributes": {
-      "checksum": "dcb240655dcbf79b8706d11c8c2a169c"
+    "R/content.R": {
+      "checksum": "4afd6f01717176fe555f78a8bd0f27f9"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/app.R": {
-      "checksum": "396c843cdd768922ff8c7601e6d294d8"
+    "R/data.R": {
+      "checksum": "37aa3ad9d450839c0549ef23683c4e3c"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/01-mise-en-route.md": {
-      "checksum": "183c6d025d210685af2056c02027b3bc"
+    "R/i18n.R": {
+      "checksum": "8681f5c97ccfd068e774eb903b072fe3"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/02-filtrer-selectionner.md": {
-      "checksum": "c13f0eebb5f4deddc93680c6852cc901"
+    "R/mod_accueil.R": {
+      "checksum": "8734ce540549d5628b01318d44971916"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/03-calculer-compter.md": {
-      "checksum": "74b2b0ea3c8c7219a0fc2c588b4a45df"
+    "R/mod_cours.R": {
+      "checksum": "88bb255af72bfeac3e037f28fa8c2417"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/04-explorer-variable.md": {
-      "checksum": "fc12b1b841772e227df0ce0cacff9066"
+    "R/mod_dashboard.R": {
+      "checksum": "fd746485c7f4735dde7a9317b02b905d"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/05-group-by.md": {
-      "checksum": "ac2c1514ad2b566aac789eb5a0a8ce2d"
+    "R/mod_decouverte.R": {
+      "checksum": "b13f24e8a5986a2b76dd541c8b216e9c"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/06-creer-variables.md": {
-      "checksum": "b200710e62ff8e9b3dd50ab5cdb16ef5"
+    "R/mod_exercices.R": {
+      "checksum": "a6e93921c1b6084e3d7d8673a77478d9"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/07-mettre-en-forme.md": {
-      "checksum": "66ccd26501ee412c00e178638ad72bef"
+    "R/mod_tour.R": {
+      "checksum": "02e8d29b87c4f2829b8c077b56cf0418"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/07-pourcentages-tableaux-croises.md": {
-      "checksum": "3a469aeafb5456b2b00b816fd0a8688f"
+    "R/render.R": {
+      "checksum": "d923a01db71c1a91bf4b0f33490be76a"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/08-traduire-une-phrase.md": {
-      "checksum": "1a42f34fdfc91d7235f6571edbdb8118"
+    "R/sandbox.R": {
+      "checksum": "6a730aa137ade40995b3e108c7d83e38"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/09-graphiques.md": {
-      "checksum": "2f5558dba82776c8dde8df4d237009f0"
+    "R/ui_helpers.R": {
+      "checksum": "587c9a0ec875a219cc13e19055d0adc0"
     },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/10-analyse-a-z.md": {
-      "checksum": "7bea602911a967e3f33de3b5d18bc9e5"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/11-graphiques-ggplot2.md": {
-      "checksum": "3ae5cb30331f75490d9da219587875bc"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/12-tableaux-gt.md": {
-      "checksum": "39d1e6dea4115af223abca742c1e2199"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/13-ajouter-fusionner.md": {
-      "checksum": "3be733391b69399af6b46ae699f8d924"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/14-cartes.md": {
-      "checksum": "c4db1ff9093f244a407ad055b8698a7f"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/15-boucles-fonctions.md": {
-      "checksum": "f648a2ea469c013735a64a847926a58d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/meteo/16-eurostat.md": {
-      "checksum": "4517b50c445d59991c179cb9e7f9dfbc"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/01-mise-en-route.md": {
-      "checksum": "0a4ba8df3d9ab18c87527a6de3aa5f0a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/02-filtrer-selectionner.md": {
-      "checksum": "3b46987105c7c40b0b3f3902b27484b0"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/03-calculer-compter.md": {
-      "checksum": "6c9102856a27d7e885973bfc8770518e"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/04-explorer-variable.md": {
-      "checksum": "1de8095489a93340ef48b305313d6860"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/05-group-by.md": {
-      "checksum": "c5ff712543e71e2d7f931d64c906ffd6"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/06-creer-variables.md": {
-      "checksum": "79e27a46f0d515e6c3d35b187c8f674d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/07-mettre-en-forme.md": {
-      "checksum": "7de0cd2978b02dbe23d0cda138536725"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/07-pourcentages-tableaux-croises.md": {
-      "checksum": "5fb61d28cf51a8b3520872fd02c9dd8a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/08-traduire-une-phrase.md": {
-      "checksum": "4edce513e9829ff60044d4e27d19bf27"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/09-graphiques.md": {
-      "checksum": "8ecf1bab428685ca645aaf02d4a063af"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/10-analyse-a-z.md": {
-      "checksum": "2e7472bb4aa2c882e2acd5c033184391"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/11-graphiques-ggplot2.md": {
-      "checksum": "0fbbb2bda964e88c90c9ee5f3b3deda4"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/12-tableaux-gt.md": {
-      "checksum": "67f357aef0f1a44ef3d2ce9e194efea6"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/13-ajouter-fusionner.md": {
-      "checksum": "bc1010b07814276fe91a62a7bdbb97ab"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/14-cartes.md": {
-      "checksum": "246b6e61083cdff16a61b47a3780d3c0"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/15-boucles-fonctions.md": {
-      "checksum": "303789c8c76d5705a4a5087250cb79b6"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/cours/naissances/16-eurostat.md": {
-      "checksum": "4517b50c445d59991c179cb9e7f9dfbc"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/decouverte/meteo.md": {
-      "checksum": "a1a31fefae5311d68ec0b368691ac5bd"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/decouverte/naissances.md": {
-      "checksum": "39780b7141f1664e4acf83a3a7e702f6"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/dictionnaires/meteo.csv": {
-      "checksum": "ded8c7da63663753b880ddff54c4413d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/dictionnaires/naissances.csv": {
-      "checksum": "367d0a0433e02e0c594a2cce2c8bbf4d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/exercices/meteo.md": {
-      "checksum": "2f5c70cbd970081a54064013934f493d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/exercices/naissances.md": {
-      "checksum": "2a100097b727dbea49e131619f9a36f0"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/content/tour_fr.md": {
-      "checksum": "53a2cac5f9013096dcad6cd27e817791"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data-raw/departements-france.csv": {
-      "checksum": "5a87e37320501064d7aee042166c4c53"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data-raw/preparer_donnees.R": {
-      "checksum": "71dc6da08babc6d6bbfb629cd53a6239"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/BDD_METEO.rds": {
-      "checksum": "5e359a0fb07b0c00de289a8384096f9a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/BDD_NAIS.rds": {
-      "checksum": "98e0309bf209800fbd3d4451f45d3abb"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/CARTE_DEP.rds": {
-      "checksum": "845c22382a5d709fba4d251b7a5d7ba7"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/departements.csv": {
-      "checksum": "618fb8811ad8a53d6acad62906560e0b"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/departements.geojson": {
-      "checksum": "7999bd8fa3567d938032da52f6a9bfdf"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/data/INFO_DEPARTEMENTS.rds": {
-      "checksum": "5fca7c25b0c086af5c840a12d91f3c79"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/docs/GUIDE_CONTENUS.md": {
-      "checksum": "f9b943601d703304523bc15cc1033969"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/compare.R": {
-      "checksum": "1fd8221c7e589c6d958e22b2fd2b5a20"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/content.R": {
-      "checksum": "8b9ff44fed8c8b4d31c712c745f1481a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/dash_code.R": {
-      "checksum": "107dc7c99cbd92dd54624931e09c4658"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/data.R": {
-      "checksum": "398261fb7e82cdf235386f4fd53e8256"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_accueil.R": {
-      "checksum": "7b885781b7d1cbb698445103aec196b0"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_cours.R": {
-      "checksum": "8041be130a9738c7da6f06f6198d87a7"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_dashboard.R": {
-      "checksum": "f03dfe356146787005ddcfce0027269f"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_decouverte.R": {
-      "checksum": "3422672f36fee3b193b95619c9566ff2"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_exercices.R": {
-      "checksum": "7828edbee1f1ca1804dea6f729c12938"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/mod_tour.R": {
-      "checksum": "53000374a26131107a03f6a3940c7b4d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/render.R": {
-      "checksum": "cbb2f185bf1f0357e7f43e70bf940dc4"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/sandbox.R": {
-      "checksum": "d90be14a20bfaf2a1cc1c070c1392b7a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/ui_helpers.R": {
-      "checksum": "b9839c841ff9e9bb96c9361d9af1396a"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/R/viewer.R": {
-      "checksum": "dd6f9d357008ad1a045c38642b6fdf14"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/README.md": {
-      "checksum": "e0ce9cdb33f54bc4f80e010d2f65b5ab"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/tests/test_contenus.R": {
-      "checksum": "562a7555ce50ef8be3cd5d5a73959faa"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/tests/test_sandbox.R": {
-      "checksum": "c0c6ef0019e8803c6c004fc7d4138b0d"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/tests/test_verification.R": {
-      "checksum": "382ce100d24fa83f52e6ca82d49c1df2"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/www/atelier.css": {
-      "checksum": "f9dc34884f5e55721cb78fe4fb17b239"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/www/atelier.js": {
-      "checksum": "ef8d4a852ae7d4f9f746ce19f31b9444"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/www/topojson/world_110m.json": {
-      "checksum": "0e2123ccdd11302864757cc96a1939fd"
-    },
-    ".claude/worktrees/integrate-zip-update-98116a/www/topojson/world_50m.json": {
-      "checksum": "a6c042a672b8ab45f6985673d0a126e9"
-    },
-    ".gitattributes": {
-      "checksum": "dcb240655dcbf79b8706d11c8c2a169c"
+    "R/viewer.R": {
+      "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "app.R": {
-      "checksum": "58d64c501e0e8cfc41cb9e0e6f335c3c"
+      "checksum": "fff903c058f569cd874dccbe6bbb2b81"
     },
-    "content/cours/meteo/01-mise-en-route.md": {
-      "checksum": "183c6d025d210685af2056c02027b3bc"
+    "atelier.txt": {
+      "checksum": "ff3a20e6458440a6b61943c74ba8c829"
     },
-    "content/cours/meteo/02-filtrer-selectionner.md": {
-      "checksum": "c13f0eebb5f4deddc93680c6852cc901"
-    },
-    "content/cours/meteo/03-calculer-compter.md": {
-      "checksum": "74b2b0ea3c8c7219a0fc2c588b4a45df"
-    },
-    "content/cours/meteo/04-explorer-variable.md": {
-      "checksum": "fc12b1b841772e227df0ce0cacff9066"
-    },
-    "content/cours/meteo/05-group-by.md": {
-      "checksum": "ac2c1514ad2b566aac789eb5a0a8ce2d"
-    },
-    "content/cours/meteo/06-creer-variables.md": {
-      "checksum": "b200710e62ff8e9b3dd50ab5cdb16ef5"
-    },
-    "content/cours/meteo/07-mettre-en-forme.md": {
-      "checksum": "66ccd26501ee412c00e178638ad72bef"
-    },
-    "content/cours/meteo/07-pourcentages-tableaux-croises.md": {
-      "checksum": "3a469aeafb5456b2b00b816fd0a8688f"
-    },
-    "content/cours/meteo/08-traduire-une-phrase.md": {
-      "checksum": "1a42f34fdfc91d7235f6571edbdb8118"
-    },
-    "content/cours/meteo/09-graphiques.md": {
-      "checksum": "2f5558dba82776c8dde8df4d237009f0"
-    },
-    "content/cours/meteo/10-analyse-a-z.md": {
-      "checksum": "7bea602911a967e3f33de3b5d18bc9e5"
-    },
-    "content/cours/meteo/11-graphiques-ggplot2.md": {
-      "checksum": "73277cfd25fbc181f368eca4da2a1cce"
-    },
-    "content/cours/meteo/12-tableaux-gt.md": {
-      "checksum": "aaf1eecb18cbcc194095f71f49bb27af"
-    },
-    "content/cours/meteo/13-ajouter-fusionner.md": {
-      "checksum": "3be733391b69399af6b46ae699f8d924"
-    },
-    "content/cours/meteo/14-cartes.md": {
-      "checksum": "c4db1ff9093f244a407ad055b8698a7f"
-    },
-    "content/cours/meteo/15-boucles-fonctions.md": {
-      "checksum": "f648a2ea469c013735a64a847926a58d"
-    },
-    "content/cours/meteo/16-eurostat.md": {
-      "checksum": "a7f5f8f572fe47e5f2870969a8eab19c"
-    },
-    "content/cours/naissances/01-mise-en-route.md": {
-      "checksum": "0a4ba8df3d9ab18c87527a6de3aa5f0a"
-    },
-    "content/cours/naissances/02-filtrer-selectionner.md": {
-      "checksum": "3b46987105c7c40b0b3f3902b27484b0"
-    },
-    "content/cours/naissances/03-calculer-compter.md": {
-      "checksum": "6c9102856a27d7e885973bfc8770518e"
-    },
-    "content/cours/naissances/04-explorer-variable.md": {
-      "checksum": "1de8095489a93340ef48b305313d6860"
-    },
-    "content/cours/naissances/05-group-by.md": {
-      "checksum": "c5ff712543e71e2d7f931d64c906ffd6"
-    },
-    "content/cours/naissances/06-creer-variables.md": {
-      "checksum": "79e27a46f0d515e6c3d35b187c8f674d"
-    },
-    "content/cours/naissances/07-mettre-en-forme.md": {
-      "checksum": "7de0cd2978b02dbe23d0cda138536725"
-    },
-    "content/cours/naissances/07-pourcentages-tableaux-croises.md": {
-      "checksum": "5fb61d28cf51a8b3520872fd02c9dd8a"
-    },
-    "content/cours/naissances/08-traduire-une-phrase.md": {
-      "checksum": "4edce513e9829ff60044d4e27d19bf27"
-    },
-    "content/cours/naissances/09-graphiques.md": {
-      "checksum": "fa02774a37c20c9cffb256bdfb53da63"
-    },
-    "content/cours/naissances/10-analyse-a-z.md": {
-      "checksum": "2e7472bb4aa2c882e2acd5c033184391"
-    },
-    "content/cours/naissances/11-graphiques-ggplot2.md": {
-      "checksum": "53fcaa0c7bd72e8485bdaf03e039f50a"
-    },
-    "content/cours/naissances/12-tableaux-gt.md": {
-      "checksum": "712446f394246c5e3a3a45378b0e0788"
-    },
-    "content/cours/naissances/13-ajouter-fusionner.md": {
-      "checksum": "bc1010b07814276fe91a62a7bdbb97ab"
-    },
-    "content/cours/naissances/14-cartes.md": {
-      "checksum": "1fa874bcc25387fc1265ef86b2bd102c"
-    },
-    "content/cours/naissances/15-boucles-fonctions.md": {
-      "checksum": "303789c8c76d5705a4a5087250cb79b6"
-    },
-    "content/cours/naissances/16-eurostat.md": {
-      "checksum": "eb1e25be4a6d3b6a2475a9f1c16c2429"
-    },
-    "content/decouverte/meteo.md": {
-      "checksum": "a1a31fefae5311d68ec0b368691ac5bd"
-    },
-    "content/decouverte/naissances.md": {
-      "checksum": "39780b7141f1664e4acf83a3a7e702f6"
-    },
-    "content/dictionnaires/meteo.csv": {
-      "checksum": "ded8c7da63663753b880ddff54c4413d"
-    },
-    "content/dictionnaires/naissances.csv": {
-      "checksum": "367d0a0433e02e0c594a2cce2c8bbf4d"
-    },
-    "content/exercices/meteo.md": {
-      "checksum": "a3e65a26fe18bd7983d5004a1e3fe755"
-    },
-    "content/exercices/naissances.md": {
-      "checksum": "f9b40cc42ff5f7911b592b45c924bbb3"
+    "content/tour_en.md": {
+      "checksum": "e880438a4fcdce160522469d0aa25b96"
     },
     "content/tour_fr.md": {
-      "checksum": "53a2cac5f9013096dcad6cd27e817791"
+      "checksum": "6e2c9b2f622b39737f8e122d85b74c17"
     },
-    "data-raw/departements-france.csv": {
-      "checksum": "5a87e37320501064d7aee042166c4c53"
-    },
-    "data-raw/preparer_donnees.R": {
-      "checksum": "71dc6da08babc6d6bbfb629cd53a6239"
-    },
-    "data/BDD_METEO.rds": {
-      "checksum": "5e359a0fb07b0c00de289a8384096f9a"
-    },
-    "data/BDD_NAIS.rds": {
-      "checksum": "98e0309bf209800fbd3d4451f45d3abb"
+    "content/tour_nl.md": {
+      "checksum": "ba11a937432ffcb752c818c9d4764708"
     },
     "data/CARTE_DEP.rds": {
       "checksum": "845c22382a5d709fba4d251b7a5d7ba7"
     },
+    "data/INFO_DEPARTEMENTS.rds": {
+      "checksum": "5fca7c25b0c086af5c840a12d91f3c79"
+    },
     "data/departements.csv": {
-      "checksum": "618fb8811ad8a53d6acad62906560e0b"
+      "checksum": "0a9405a00b13a621153e80c60e0fc065"
     },
     "data/departements.geojson": {
       "checksum": "7999bd8fa3567d938032da52f6a9bfdf"
     },
-    "data/INFO_DEPARTEMENTS.rds": {
-      "checksum": "5fca7c25b0c086af5c840a12d91f3c79"
+    "i18n/glossaire.csv": {
+      "checksum": "425b08c8825c54a7d577dd8b9ed34df8"
     },
-    "docs/GUIDE_CONTENUS.md": {
-      "checksum": "f9b943601d703304523bc15cc1033969"
+    "i18n/interface.csv": {
+      "checksum": "710ebf7cfe19ba5c6a3d21c64cd1ed6b"
     },
-    "R/compare.R": {
-      "checksum": "1fd8221c7e589c6d958e22b2fd2b5a20"
+    "modules/meteo/BDD_METEO.rds": {
+      "checksum": "5e359a0fb07b0c00de289a8384096f9a"
     },
-    "R/content.R": {
-      "checksum": "8b9ff44fed8c8b4d31c712c745f1481a"
+    "modules/meteo/cours/01-mise-en-route.md": {
+      "checksum": "ce2e88b077803e1014e5d0d0e1ed746c"
     },
-    "R/dash_code.R": {
-      "checksum": "107dc7c99cbd92dd54624931e09c4658"
+    "modules/meteo/cours/02-filtrer-selectionner.md": {
+      "checksum": "f71d51149169c36108f937b988bde4f0"
     },
-    "R/data.R": {
-      "checksum": "398261fb7e82cdf235386f4fd53e8256"
+    "modules/meteo/cours/03-calculer-compter.md": {
+      "checksum": "97535f4cde4b02176b9b6b5796d3284a"
     },
-    "R/mod_accueil.R": {
-      "checksum": "7b885781b7d1cbb698445103aec196b0"
+    "modules/meteo/cours/04-explorer-variable.md": {
+      "checksum": "ee7b507d5ed8522ad99d57b4f62001ed"
     },
-    "R/mod_cours.R": {
-      "checksum": "8041be130a9738c7da6f06f6198d87a7"
+    "modules/meteo/cours/05-group-by.md": {
+      "checksum": "d74422ac4b70ead3f4b15247e6d43b0c"
     },
-    "R/mod_dashboard.R": {
-      "checksum": "f03dfe356146787005ddcfce0027269f"
+    "modules/meteo/cours/06-creer-variables.md": {
+      "checksum": "1f9030464561606039cbf471471d768b"
     },
-    "R/mod_decouverte.R": {
-      "checksum": "3422672f36fee3b193b95619c9566ff2"
+    "modules/meteo/cours/07-mettre-en-forme.md": {
+      "checksum": "aec1ba6e20dc65e2e8b9eaa98955bce3"
     },
-    "R/mod_exercices.R": {
-      "checksum": "7828edbee1f1ca1804dea6f729c12938"
+    "modules/meteo/cours/07-pourcentages-tableaux-croises.md": {
+      "checksum": "4709c2803376d8508e1c6a682f643e1a"
     },
-    "R/mod_tour.R": {
-      "checksum": "53000374a26131107a03f6a3940c7b4d"
+    "modules/meteo/cours/08-traduire-une-phrase.md": {
+      "checksum": "a07a23df8aa0485f474808d25f33c648"
     },
-    "R/render.R": {
-      "checksum": "cbb2f185bf1f0357e7f43e70bf940dc4"
+    "modules/meteo/cours/09-graphiques.md": {
+      "checksum": "6e277536c35e9a8549ca59499c93c636"
     },
-    "R/sandbox.R": {
-      "checksum": "f667ac38d4da62815547068d18602216"
+    "modules/meteo/cours/10-analyse-a-z.md": {
+      "checksum": "31daa03dcc07f7f6c161ad1ce29fb62b"
     },
-    "R/ui_helpers.R": {
-      "checksum": "b9839c841ff9e9bb96c9361d9af1396a"
+    "modules/meteo/cours/11-graphiques-ggplot2.md": {
+      "checksum": "22a679dbc9c357fe6f0c90f42579bad0"
     },
-    "R/viewer.R": {
-      "checksum": "0bacd3fde30479b839c15d6bb6534ceb"
+    "modules/meteo/cours/12-tableaux-gt.md": {
+      "checksum": "0f8741f6e151dbddf3ecc286e1082e5d"
     },
-    "README.md": {
-      "checksum": "e0ce9cdb33f54bc4f80e010d2f65b5ab"
+    "modules/meteo/cours/13-ajouter-fusionner.md": {
+      "checksum": "e4ac080658571cc80db8e067169a7ddd"
     },
-    "tests/test_contenus.R": {
-      "checksum": "562a7555ce50ef8be3cd5d5a73959faa"
+    "modules/meteo/cours/14-cartes.md": {
+      "checksum": "6b033200f6131025d143c6838db471a2"
     },
-    "tests/test_sandbox.R": {
-      "checksum": "c0c6ef0019e8803c6c004fc7d4138b0d"
+    "modules/meteo/cours/15-boucles-fonctions.md": {
+      "checksum": "c57980ee27d72a4ac7797ddd81bd588b"
     },
-    "tests/test_verification.R": {
-      "checksum": "382ce100d24fa83f52e6ca82d49c1df2"
+    "modules/meteo/cours/16-eurostat.md": {
+      "checksum": "f79dd2a4fb78ee32f447c33a76df9e52"
+    },
+    "modules/meteo/dashboard.R": {
+      "checksum": "9c724474f2d9ec2785bd6449638f7c7e"
+    },
+    "modules/meteo/decouverte.md": {
+      "checksum": "507f3846d6809e8504dc55653155fbe0"
+    },
+    "modules/meteo/dictionnaire.csv": {
+      "checksum": "cf4d80fee07445d3a76b1e8fe10a9927"
+    },
+    "modules/meteo/exercices.md": {
+      "checksum": "2f5c70cbd970081a54064013934f493d"
+    },
+    "modules/meteo/module.txt": {
+      "checksum": "8c39456ea916dbe1b81c528843daa28e"
+    },
+    "modules/naissances/BDD_NAIS.rds": {
+      "checksum": "98e0309bf209800fbd3d4451f45d3abb"
+    },
+    "modules/naissances/cours/01-mise-en-route.md": {
+      "checksum": "4935a4a93eff1d9535e7184a78785fb8"
+    },
+    "modules/naissances/cours/02-filtrer-selectionner.md": {
+      "checksum": "b97df454c8ccdd6dba0a9f3f008726b6"
+    },
+    "modules/naissances/cours/03-calculer-compter.md": {
+      "checksum": "aaadbc6229b81730b4ccfa5d062aad1d"
+    },
+    "modules/naissances/cours/04-explorer-variable.md": {
+      "checksum": "b5f3d9cde17f5eb8e5c14d401239cc35"
+    },
+    "modules/naissances/cours/05-group-by.md": {
+      "checksum": "b9eb5c29e2f98281d54c12feeb518530"
+    },
+    "modules/naissances/cours/06-creer-variables.md": {
+      "checksum": "14375171a3b4941a6a6383b4499690ed"
+    },
+    "modules/naissances/cours/07-mettre-en-forme.md": {
+      "checksum": "81094625c9b6e5b43a396d2d094106d9"
+    },
+    "modules/naissances/cours/07-pourcentages-tableaux-croises.md": {
+      "checksum": "05a91a115893d4a6085ca4a63a9c80bc"
+    },
+    "modules/naissances/cours/08-traduire-une-phrase.md": {
+      "checksum": "f2d9e766f6d633acb9c6204606ddc429"
+    },
+    "modules/naissances/cours/09-graphiques.md": {
+      "checksum": "4793d4c6b6d41b6c38b9df8eb1417dc0"
+    },
+    "modules/naissances/cours/10-analyse-a-z.md": {
+      "checksum": "130e0af2c5242cedc43d4302f6b92420"
+    },
+    "modules/naissances/cours/11-graphiques-ggplot2.md": {
+      "checksum": "02f76b4cfb81f59cc457ac5cde053683"
+    },
+    "modules/naissances/cours/12-tableaux-gt.md": {
+      "checksum": "c0e064da932ad312e30b83adbada9dd5"
+    },
+    "modules/naissances/cours/13-ajouter-fusionner.md": {
+      "checksum": "398eb5f0857d12a770fb3e157bfa4caf"
+    },
+    "modules/naissances/cours/14-cartes.md": {
+      "checksum": "234c64ef405166d72dccef920d92b37d"
+    },
+    "modules/naissances/cours/15-boucles-fonctions.md": {
+      "checksum": "8ad4e999adc8ba5f511dce68b385501a"
+    },
+    "modules/naissances/cours/16-eurostat.md": {
+      "checksum": "f79dd2a4fb78ee32f447c33a76df9e52"
+    },
+    "modules/naissances/dashboard.R": {
+      "checksum": "8782900e61b4b10cf9f73ec0527671dc"
+    },
+    "modules/naissances/decouverte.md": {
+      "checksum": "1a94f39c4f6cb7a0744aa7b09d2f74c2"
+    },
+    "modules/naissances/dictionnaire.csv": {
+      "checksum": "3a730301c7dd45e9150b1303c45f05d0"
+    },
+    "modules/naissances/exercices.md": {
+      "checksum": "2a100097b727dbea49e131619f9a36f0"
+    },
+    "modules/naissances/module.txt": {
+      "checksum": "ace10c6d1adf97e9f1744d348fc2f793"
+    },
+    "modules/statactivisme/cours/01-introduction-generale.md": {
+      "checksum": "84474bfd1bb6e4d8b0bbd020c59821ba"
+    },
+    "modules/statactivisme/cours/A-01-source.md": {
+      "checksum": "2d707a0274d345facbe84690051e2dce"
+    },
+    "modules/statactivisme/cours/A-02-eurostat.md": {
+      "checksum": "077fcd4630571aa2f14743a0bd517e6d"
+    },
+    "modules/statactivisme/cours/A-03-filtrer.md": {
+      "checksum": "d56bc8526bcf79eaec8bcf5792ae5eb2"
+    },
+    "modules/statactivisme/cours/A-04-pivoter.md": {
+      "checksum": "edf671109b00985d175109288e91c2a9"
+    },
+    "modules/statactivisme/cours/A-05-tracer.md": {
+      "checksum": "84e7308761ae13a88a59ad0ca5c0ed11"
+    },
+    "modules/statactivisme/cours/A-06-lire.md": {
+      "checksum": "a8d8c82e275aba5f24aeab911109f032"
+    },
+    "modules/statactivisme/db_nais.rds": {
+      "checksum": "98e0309bf209800fbd3d4451f45d3abb"
+    },
+    "modules/statactivisme/dependances.R": {
+      "checksum": "28a5c235de756e9cb0ca8b74a1b00140"
+    },
+    "modules/statactivisme/module.txt": {
+      "checksum": "e4e22cc3861ea8b789228c5c23feccd7"
     },
     "www/atelier.css": {
-      "checksum": "f9dc34884f5e55721cb78fe4fb17b239"
+      "checksum": "d424199a8b525e5ceadc0c95cde203c8"
     },
     "www/atelier.js": {
-      "checksum": "ef8d4a852ae7d4f9f746ce19f31b9444"
+      "checksum": "f7f149eaa4e04fd750588c33b7dadb8f"
     },
     "www/topojson/world_110m.json": {
       "checksum": "0e2123ccdd11302864757cc96a1939fd"
