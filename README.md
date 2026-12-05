@@ -9,7 +9,7 @@ Application Shiny (bslib) pour apprendre l'analyse de données avec R ou Python,
 | **Exercices** | Des questions en cinq niveaux, avec indice, vérification automatique du résultat et correction commentée |
 | **Dashboard** | Un tableau de bord interactif dont chaque graphique montre son code (facultatif) |
 
-S'y ajoutent une visite guidée, un dictionnaire des variables, un sélecteur de module et trois langues (français, néerlandais, anglais).
+S'y ajoutent une visite guidée, un dictionnaire des variables, un sélecteur de module, trois langues (français, néerlandais, anglais) et un **syllabus** : le bouton du même nom télécharge tout le module dans un fichier HTML autonome (leçons et diapositives avec leurs résultats, exercices, pistes, corrections et dictionnaire en annexe), à imprimer en PDF depuis le navigateur.
 
 Modules livrés :
 
@@ -146,6 +146,7 @@ R/mod_*.R           un module Shiny par volet (accueil, cours, découverte, exer
 R/sandbox.R         exécution sécurisée du code R
 R/compare.R         vérification automatique des exercices R
 R/render.R          coloration syntaxique, résultats, markdown et encadrés
+R/syllabus.R        le syllabus d'un module (fichier HTML imprimable)
 R/viewer.R          le Viewer (tableaux gt)
 R/i18n.R            langues de l'interface
 R/ui_helpers.R      éléments d'interface partagés

@@ -68,6 +68,8 @@ ui <- function(req) {
   bslib::nav_item(module_selector("module")),
   bslib::nav_item(actionButton("btn_dico", tagList(icon("table-list"), tr("commun.dictionnaire")),
                                class = "btn-sm btn-nav")),
+  bslib::nav_item(actionButton("btn_syllabus", tagList(icon("file-arrow-down"), tr("syllabus.bouton")),
+                               class = "btn-sm btn-nav", title = tr("syllabus.titre_bouton"))),
   bslib::nav_item(actionButton("btn_tour", tagList(icon("compass"), tr("nav.visite")),
                                class = "btn-sm btn-nav")),
   bslib::nav_item(langue_selecteur(lang))
@@ -94,6 +96,12 @@ server <- function(input, output, session) {
   if (a_des_dashboards()) mod_dashboard_server("dashboard", module)
 
   observeEvent(input$btn_dico, showModal(dico_modal(module())))
+
+  # Syllabus : construit ici, complété (Python, images) et téléchargé par le navigateur
+  observeEvent(input$btn_syllabus, {
+    doc <- withProgress(message = tr("syllabus.prepare"), value = 0.5, syllabus_document(module()))
+    session$sendCustomMessage("atelier_syllabus", doc)
+  })
 
   # Python se charge dans le navigateur dès qu'un module Python est choisi
   observeEvent(module(), {

@@ -180,5 +180,6 @@
     Shiny.addCustomMessageHandler("py_clear", (ids) => [].concat(ids).forEach((id) => setHtml(id, "")));
   });
 
-  window.AtelierPy = { call: call };   // tests/test_python_navigateur.js
+  // tests/test_python_navigateur.js ; syllabus (www/atelier.js)
+  window.AtelierPy = { call: call, runChunks: runChunks, resultats: (key) => chunkCache[key] || [] };
 })();

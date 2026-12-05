@@ -1,6 +1,6 @@
 // ===========================================================================
 // atelier.js — comportements côté navigateur : Viewer, « Copier », éditeur,
-// diapositives et flèches du cours, progression (localStorage), langue
+// diapositives et flèches du cours, progression (localStorage), langue, syllabus
 // ===========================================================================
 
 (function () {
@@ -177,4 +177,72 @@
       if (l && l !== "fr") { params.set("lang", l); window.location.replace("?" + params.toString()); }
     }
   } catch (err) {}
+})();
+
+// --- Syllabus : résultats Python, tableaux et images intégrés, puis fichier --
+(function () {
+  var T = function (k) { return (window.ATELIER_TXT || {})[k] || k; };
+  function statut(txt) {
+    var el = document.getElementById("syllabus-status");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "syllabus-status"; el.className = "py-status";
+      document.body.appendChild(el);
+    }
+    el.textContent = txt || "";
+    el.style.display = txt ? "block" : "none";
+  }
+  function versDataUrl(url) {
+    return fetch(url).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+      return b && new Promise(function (ok) {
+        var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b);
+      });
+    }).catch(function () { return null; });
+  }
+  async function syllabus(doc) {
+    var py = doc.py || [];
+    for (var i = 0; i < py.length; i++) {
+      statut(T("js.syllabus_python").replace("{i}", i + 1).replace("{n}", py.length));
+      await window.AtelierPy.runChunks(py[i]);
+    }
+    statut(T("js.syllabus_images"));
+    var d = new DOMParser().parseFromString(doc.html, "text/html");
+    d.querySelectorAll(".py-out[data-key]").forEach(function (el) {
+      var r = window.AtelierPy ? window.AtelierPy.resultats(el.dataset.key)[+el.dataset.idx] : undefined;
+      el.innerHTML = r || "";
+      el.removeAttribute("data-key"); el.removeAttribute("data-idx");
+    });
+    // un tableau gt s'affiche dans un cadre dont la hauteur se mesure à l'écran :
+    // dans le fichier, son contenu est recopié tel quel
+    d.querySelectorAll("iframe.viewer-frame").forEach(function (f) {
+      var page = new DOMParser().parseFromString(f.getAttribute("srcdoc") || "", "text/html");
+      var div = d.createElement("div");
+      div.className = "code-viewer-inline";
+      div.innerHTML = page.body.innerHTML;
+      f.replaceWith(div);
+    });
+    var images = Array.prototype.filter.call(d.querySelectorAll("img"), function (im) {
+      var s = im.getAttribute("src") || "";
+      return s && !/^(data:|https?:)/.test(s);
+    });
+    await Promise.all(images.map(function (im) {
+      return versDataUrl(im.getAttribute("src")).then(function (u) { if (u) im.setAttribute("src", u); });
+    }));
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + d.documentElement.outerHTML],
+                                          { type: "text/html;charset=utf-8" }));
+    a.download = doc.fichier;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    statut(T("js.syllabus_pret"));
+    setTimeout(function () { statut(""); }, 6000);
+  }
+  var pret = false;
+  $(document).on("shiny:connected", function () {
+    if (pret) return;
+    pret = true;
+    Shiny.addCustomMessageHandler("atelier_syllabus", function (doc) {
+      syllabus(doc).catch(function (e) { statut(e.message); setTimeout(function () { statut(""); }, 8000); });
+    });
+  });
 })();
