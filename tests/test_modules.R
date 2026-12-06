@@ -135,8 +135,24 @@ expect("« langages: python » ne charge que Python", identical(basename(list_mo
 writeLines(c("titre: Mon atelier", "langages: R, python"), file.path(app, "atelier.txt"))
 expect("« langages: R, python » charge les deux", setequal(basename(list_modules(app)), c("fruits", "serpent")))
 expect("les tests chargent tout", setequal(basename(list_modules(app, inactifs = TRUE)), c("archive", "fruits", "serpent")))
+dir.create(file.path(app, "modules", "fruits", "dictionnaires"))
+writeLines(c("# Une ligne par couleur.", "# Source : le verger.", "variable,libelle,type,modalites",
+             "couleur,Couleur du fruit,Texte,\"rouge, jaune\""),
+           file.path(app, "modules", "fruits", "dictionnaires", "couleurs.csv"))
+dir.create(file.path(app, "modules", "fruits", "nl", "dictionnaires"), recursive = TRUE)
+writeLines(c("variable,libelle,type,modalites", "kleur,Kleur,Tekst,"),
+           file.path(app, "modules", "fruits", "nl", "dictionnaires", "kleuren.csv"))
+load_modules(app)
+ds <- module_dicos("fruits", "fr")
+expect("plusieurs dictionnaires : la table principale d'abord", identical(names(ds), c("BDD_FRUITS", "couleurs")))
+expect("description lue dans les lignes « # »", identical(ds$couleurs$description, "Une ligne par couleur. Source : le verger."))
+expect("dictionnaire d'une table complémentaire lu", identical(ds$couleurs$dico$modalites, "rouge, jaune"))
+expect("dictionnaires traduits : le dossier de la langue remplace le français",
+       identical(names(module_dicos("fruits", "nl")), c("BDD_FRUITS", "kleuren")))
+expect("fenêtre à onglets", grepl("nav-pills", as.character(dico_modal("fruits")), fixed = TRUE))
 doc <- syllabus_document("fruits", "fr")
 expect("syllabus R : résultats calculés, sans code Python", length(doc$py) == 0 && grepl("Des fruits", doc$html, fixed = TRUE))
+expect("syllabus : un dictionnaire par table", grepl("<code>couleurs</code>", doc$html, fixed = TRUE))
 MODULES <- BASES_SAUVE
 
 cat(sprintf("\n%d tests réussis, %d échecs\n", ok, ko)); if (ko) quit(status = 1)

@@ -17,6 +17,6 @@ cours/14-nettoyer.md: c5c3dee82be1
 cours/15-sql-duckdb.md: 37c8fa642075
 cours/16-boucles-fonctions.md: 63c4a982a52c
 decouverte.md: dc964a22ce08
-dictionnaire.csv: 3bb56b8e49d0
+dictionnaire.csv: 6c54bcaf24ea
 exercices.md: 70feaf6edf7c
 module.txt: 810420fd3cde

@@ -113,6 +113,7 @@ accueil.selectionnee,Module sélectionné,Geselecteerde module,Selected module
 accueil.modules1,Un module,Eén module,One module
 accueil.modulesN,{n} modules,{n} modules,{n} modules
 dico.titre,Dictionnaire des variables — {objet},Woordenboek van de variabelen — {objet},Variable dictionary — {objet}
+dico.titre_n,Dictionnaires des variables — {n} tables,Woordenboeken van de variabelen — {n} tabellen,Variable dictionaries — {n} tables
 dico.intro,{titre}. Source : {source}. Une ligne = {ligne}.,{titre}. Bron: {source}. Eén rij = {ligne}.,{titre}. Source: {source}. One row = {ligne}.
 dico.variable,Variable,Variabele,Variable
 dico.contenu,Contenu,Inhoud,Content

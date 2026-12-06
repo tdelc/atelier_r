@@ -8,6 +8,7 @@ modules/
     module.txt        description du module (obligatoire)
     BDD_NAIS.rds      les données (.rds ou .csv)
     dictionnaire.csv  dictionnaire des variables (facultatif)
+    dictionnaires/    un dictionnaire par table complémentaire (facultatif, §8)
     cours/            une leçon par fichier .md (facultatif)
     decouverte.md     les pistes de découverte (facultatif)
     exercices.md      les exercices (facultatif)
@@ -566,6 +567,17 @@ EXPORT1 |>
 ## 8. Le dictionnaire et la visite guidée
 
 - **Dictionnaire** : `modules/<id>/dictionnaire.csv`, quatre colonnes (`variable,libelle,type,modalites`). Les valeurs contenant une virgule s'écrivent entre guillemets.
+- **Plusieurs tables dans un module** : un dictionnaire par table supplémentaire, dans `modules/<id>/dictionnaires/<table>.csv`, avec les mêmes quatre colonnes. Le nom du fichier est le nom de la table tel que les étudiants l'écrivent (`pop_sexe.csv`). Les premières lignes commençant par `#` décrivent la table (ce qu'est une ligne, la source…) :
+
+  ```
+  # Les mêmes chiffres que communes, en format long : une ligne par commune et par sexe.
+  # Source : Statbel, population au 1er janvier 2026.
+  variable,libelle,type,modalites
+  sexe,Sexe,Texte,"H = hommes, F = femmes"
+  ```
+
+  La fenêtre « Dictionnaire » montre alors un onglet par table, et le syllabus une section par table. Pour un module R, les tables de `extras:` sans fichier reçoivent un dictionnaire minimal (noms et types des colonnes). Exemple : `modules/communes_py/dictionnaires/`.
+- **Traduction** : `<langue>/dictionnaires/` **remplace** les dictionnaires français de ce dossier (les tables peuvent y porter un autre nom, comme `bevolking_geslacht` pour `pop_sexe`). Sans ce dossier, les dictionnaires français sont affichés.
 - **Visite guidée** : `content/tour_fr.md` (et `tour_nl.md`, `tour_en.md`). Une étape par titre `#`, avec `tab:` (l'onglet à ouvrir : `accueil`, `cours`, `decouverte`, `exercices`, `dashboard`) et `target:` (un sélecteur CSS de l'élément à entourer, facultatif ; si l'élément n'est pas visible, la bulle s'affiche au centre). `##` donne le titre de la bulle, le reste est du markdown. Dans le texte, `{module}`, `{titre_module}`, `{liste_modules}`, `{nb_modules}` et `{titre_app}` sont remplacés par le module choisi, son titre, la liste et le nombre des modules, et le nom de l'atelier. L'étape dont `tab:` est `dashboard` est sautée quand il n'y a pas de tableau de bord. Le fichier est relu à chaque lancement de la visite : pas besoin de redémarrer.
 
 ---

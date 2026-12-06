@@ -119,6 +119,8 @@ load_modules <- function(app_dir = ".") {
     B$extras_data <- lapply(B$extras, read_data_file)
     dico <- file.path(B$dir, "dictionnaire.csv")
     B$dico <- if (file.exists(dico)) read_dictionary(dico) else auto_dictionary(B$data)
+    B$dicos <- read_dictionaries(file.path(B$dir, "dictionnaires"))
+    B$dicos_auto <- lapply(B$extras_data, auto_dictionary)
     B$langs <- read_module_langs(B, app_dir)
     infos[[b]] <- B
   }
@@ -146,6 +148,8 @@ read_module_langs <- function(B, app_dir = ".") {
     dico <- file.path(d, "dictionnaire.csv")
     if (file.exists(dico)) L$dico <- read_dictionary(dico)
     else if (!is.null(L$data)) L$dico <- auto_dictionary(L$data)
+    if (dir.exists(file.path(d, "dictionnaires")))
+      L$dicos <- read_dictionaries(file.path(d, "dictionnaires"))
     out[[l]] <- L
   }
   out
@@ -164,7 +168,35 @@ info <- function(module, lang = langue()) {
   if (!is.null(m$demarrage_python)) B$meta$demarrage_python <- m$demarrage_python
   if (!is.null(L$data)) B$data <- L$data
   if (!is.null(L$dico)) B$dico <- L$dico
+  if (!is.null(L$dicos)) B$dicos <- L$dicos
   B
+}
+
+# Dictionnaires des autres tables du module : dictionnaires/<table>.csv, les
+# lignes « # » du début décrivent la table. Liste nommée par table.
+read_dictionaries <- function(dir) {
+  fs <- sort(list.files(dir, pattern = "\\.csv$", full.names = TRUE))
+  stats::setNames(lapply(fs, function(f) {
+    lignes <- read_utf8(f)
+    n <- match(FALSE, startsWith(lignes, "#"), nomatch = length(lignes) + 1) - 1
+    list(nom = tools::file_path_sans_ext(basename(f)),
+         description = paste(trimws(sub("^#", "", lignes[seq_len(n)])), collapse = " "),
+         dico = read_dictionary(text = if (n) lignes[-seq_len(n)] else lignes))
+  }), tools::file_path_sans_ext(basename(fs)))
+}
+
+# Tous les dictionnaires d'un module : la table principale, puis les tables
+# complémentaires (extras:, sans fichier : noms et types des colonnes), puis
+# les autres fichiers de dictionnaires/
+module_dicos <- function(module, lang = langue()) {
+  B <- info(module, lang)
+  principal <- list(nom = B$objet, dico = B$dico,
+                    description = tr("dico.intro", titre = B$titre, source = B$source, ligne = B$ligne))
+  autres <- B$dicos
+  for (x in names(B$dicos_auto)) if (is.null(autres[[x]]))
+    autres[[x]] <- list(nom = x, description = "", dico = B$dicos_auto[[x]])
+  ordre <- c(intersect(names(B$dicos_auto), names(autres)), setdiff(names(autres), names(B$dicos_auto)))
+  c(stats::setNames(list(principal), B$objet), autres[setdiff(ordre, B$objet)])
 }
 
 # Fichier de contenu traduit, sinon français : list(path, traduit)

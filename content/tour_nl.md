@@ -22,7 +22,7 @@ Je werkt nu in **{module}** ({titre_module}). Een andere module kiezen werkt **a
 # 03-dico
 target: #btn_dico
 ## Het woordenboek van de variabelen
-Deze knop toont op elk moment de lijst van de kolommen van de databank, hun betekenis en hun codes. Houd de reflex: een variabele raad je niet, je leest ze in de documentatie.
+Deze knop toont op elk moment de lijst van de kolommen van de databank, hun betekenis en hun codes. Heeft de module meerdere tabellen, dan heeft elke tabel haar eigen tabblad. Houd de reflex: een variabele raad je niet, je leest ze in de documentatie.
 
 # 04-cours
 tab: cours

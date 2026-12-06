@@ -66,12 +66,9 @@ ui <- function(req) {
   if (a_des_dashboards()) mod_dashboard_ui("dashboard"),
   bslib::nav_spacer(),
   bslib::nav_item(module_selector("module")),
-  bslib::nav_item(actionButton("btn_dico", tagList(icon("table-list"), tr("commun.dictionnaire")),
-                               class = "btn-sm btn-nav")),
-  bslib::nav_item(actionButton("btn_syllabus", tagList(icon("file-arrow-down"), tr("syllabus.bouton")),
-                               class = "btn-sm btn-nav", title = tr("syllabus.titre_bouton"))),
-  bslib::nav_item(actionButton("btn_tour", tagList(icon("compass"), tr("nav.visite")),
-                               class = "btn-sm btn-nav")),
+  bslib::nav_item(bouton_nav("btn_dico", "table-list", tr("commun.dictionnaire"))),
+  bslib::nav_item(bouton_nav("btn_syllabus", "file-arrow-down", tr("syllabus.bouton"), tr("syllabus.titre_bouton"))),
+  bslib::nav_item(bouton_nav("btn_tour", "compass", tr("nav.visite"))),
   bslib::nav_item(langue_selecteur(lang))
  )
  })

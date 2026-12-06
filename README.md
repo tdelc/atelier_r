@@ -51,6 +51,7 @@ modules/
     module.txt        description : objet R, fichier, titre, source…
     BDD_NAIS.rds      les données (.rds ou .csv)
     dictionnaire.csv  dictionnaire des variables     (facultatif)
+    dictionnaires/    un dictionnaire par autre table (facultatif)
     cours/01-….md     une leçon par fichier           (facultatif)
     decouverte.md     les pistes de découverte        (facultatif)
     exercices.md      les exercices                   (facultatif)

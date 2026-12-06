@@ -104,8 +104,8 @@ syllabus_document <- function(module, lang = langue()) {
     }))
   sec_dico <- T$section(class = "sy-section", id = "dictionnaire",
     T$h1(tr("syllabus.dictionnaire")),
-    T$p(class = "sy-resume", tr("dico.intro", titre = B$titre, source = B$source, ligne = B$ligne)),
-    dico_table(module))
+    lapply(module_dicos(module, lang), function(x) htmltools::div(class = "sy-dico",
+      T$h2(T$code(x$nom)), dico_bloc(x))))
 
   # --- Page de titre et sommaire ------------------------------------------------
   lien <- function(id, txt) T$li(T$a(href = paste0("#", id), txt))
