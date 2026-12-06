@@ -167,10 +167,10 @@ md_box <- function(box, box_buf, render) {
 md_images <- function(html, module, lang) {
   if (!is.null(module)) {
     m <- gregexpr('src="images/[^"]+"', html)
-    regmatches(html, m) <- lapply(regmatches(html, m), function(x) {
-      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", x))
+    regmatches(html, m) <- lapply(regmatches(html, m), function(x) vapply(x, function(src) {
+      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", src))
       sprintf('src="%s"', image_url(module, f, lang))
-    })
+    }, "", USE.NAMES = FALSE))
   }
   html <- gsub('<p>(<img [^>]*?) title="([^"]*)" />\\s*</p>',
                '<figure class="md-figure">\\1 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)

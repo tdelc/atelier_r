@@ -80,25 +80,30 @@ side_list <- function(input_id, items, active = NULL) {
 # Fenêtre « Dictionnaire des variables »
 dico_modal <- function(module) {
   B <- info(module)
-  d <- B$dico
   shiny::modalDialog(
     title = tr("dico.titre", objet = B$objet),
     size = "l", easyClose = TRUE, footer = shiny::modalButton(tr("commun.fermer")),
     htmltools::p(class = "text-muted",
                  tr("dico.intro", titre = B$titre, source = B$source, ligne = B$ligne)),
-    htmltools::tags$table(
-      class = "table table-sm dico-table",
-      htmltools::tags$thead(htmltools::tags$tr(
-        htmltools::tags$th(tr("dico.variable")), htmltools::tags$th(tr("dico.contenu")),
-        htmltools::tags$th(tr("dico.type")), htmltools::tags$th(tr("dico.modalites")))),
-      htmltools::tags$tbody(lapply(seq_len(nrow(d)), function(i) {
-        htmltools::tags$tr(
-          htmltools::tags$td(htmltools::tags$code(d$variable[i])),
-          htmltools::tags$td(d$libelle[i]),
-          htmltools::tags$td(class = "text-muted", d$type[i]),
-          htmltools::tags$td(d$modalites[i]))
-      }))
-    )
+    dico_table(module)
+  )
+}
+
+# Tableau des variables (fenêtre « Dictionnaire » et syllabus)
+dico_table <- function(module) {
+  d <- info(module)$dico
+  htmltools::tags$table(
+    class = "table table-sm dico-table",
+    htmltools::tags$thead(htmltools::tags$tr(
+      htmltools::tags$th(tr("dico.variable")), htmltools::tags$th(tr("dico.contenu")),
+      htmltools::tags$th(tr("dico.type")), htmltools::tags$th(tr("dico.modalites")))),
+    htmltools::tags$tbody(lapply(seq_len(nrow(d)), function(i) {
+      htmltools::tags$tr(
+        htmltools::tags$td(htmltools::tags$code(d$variable[i])),
+        htmltools::tags$td(d$libelle[i]),
+        htmltools::tags$td(class = "text-muted", d$type[i]),
+        htmltools::tags$td(d$modalites[i]))
+    }))
   )
 }
 

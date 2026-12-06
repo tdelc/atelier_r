@@ -53,6 +53,24 @@ for (b in names(MODULES)) {
              (lang %in% names(LANGUES) && file.exists(file.path(dir, lang, "images", img))))
   }
 }
+# Chaque langue traduite s'affiche (première leçon de chaque module Python)
+for (b in Filter(est_python, names(MODULES))) for (l in setdiff(names(MODULES[[b]]$langs), LANGUE_SOURCE)) {
+  L <- cours_de(b, l)[[1]]
+  expect(paste(b, ": leçon affichée en", l),
+         !inherits(tryCatch(render_lesson(b, L, l), error = function(e) e), "error"))
+}
+
+# Syllabus : document complet ; pour Python, un bloc par leçon, piste et correction
+if ("communes_py" %in% names(MODULES)) {
+  doc <- syllabus_document("communes_py", "fr")
+  n_ex <- length(exercices_de("communes_py", "fr")); n_pi <- length(pistes_de("communes_py", "fr"))
+  expect("syllabus Python : leçons, exercices, pistes, annexes",
+         all(vapply(c("sy-lecon", "sy-exercice", "sy-piste", 'id="corrections"', 'id="dictionnaire"', "dico-table"),
+                    grepl, TRUE, doc$html, fixed = TRUE)))
+  expect("syllabus Python : code à exécuter dans le navigateur",
+         length(doc$py) == length(cours_de("communes_py", "fr")) + n_ex + n_pi)
+  expect("syllabus : nom du fichier", identical(doc$fichier, "syllabus_communes_py_fr.html"))
+}
 if (a_des_dashboards()) expect("interface de l'onglet Dashboard", !inherits(tryCatch(mod_dashboard_ui("dashboard"), error = function(e) e), "error"))
 expect("configuration Python", is.list(py_config("fr")) && is.list(py_config("nl")))
 expect("textes d'interface", nzchar(tr("cours.suivante", lang = "nl")) && tr("cours.n_cartes", n = 3, lang = "en") == "3 cards")
@@ -97,6 +115,11 @@ expect("image traduite si elle existe",
        grepl('src="images-fruits-nl/pomme.png"', as.character(md_to_html("![](images/pomme.png)", "fruits", "nl")), fixed = TRUE))
 expect("sinon image française",
        grepl('src="images-fruits/poire.png"', as.character(md_to_html("![](images/poire.png)", "fruits", "nl")), fixed = TRUE))
+expect("texte sans image, en néerlandais",
+       identical(as.character(md_to_html("Gewoon tekst.", "fruits", "nl")), "<p>Gewoon tekst.</p>\n"))
+h2 <- as.character(md_to_html("![](images/pomme.png) et ![](images/poire.png)", "fruits", "nl"))
+expect("deux images dans un paragraphe, en néerlandais",
+       grepl("images-fruits-nl/pomme.png", h2, fixed = TRUE) && grepl("images-fruits/poire.png", h2, fixed = TRUE))
 expect("image dans le texte sans légende",
        !grepl("figure", as.character(md_to_html("Voir ![](images/poire.png) ici", "fruits", "fr"))))
 expect("réglages par défaut sans atelier.txt", identical(atelier_reglages(app)$titre, "Atelier R"))
@@ -112,6 +135,8 @@ expect("« langages: python » ne charge que Python", identical(basename(list_mo
 writeLines(c("titre: Mon atelier", "langages: R, python"), file.path(app, "atelier.txt"))
 expect("« langages: R, python » charge les deux", setequal(basename(list_modules(app)), c("fruits", "serpent")))
 expect("les tests chargent tout", setequal(basename(list_modules(app, inactifs = TRUE)), c("archive", "fruits", "serpent")))
+doc <- syllabus_document("fruits", "fr")
+expect("syllabus R : résultats calculés, sans code Python", length(doc$py) == 0 && grepl("Des fruits", doc$html, fixed = TRUE))
 MODULES <- BASES_SAUVE
 
 cat(sprintf("\n%d tests réussis, %d échecs\n", ok, ko)); if (ko) quit(status = 1)
