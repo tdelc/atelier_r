@@ -517,7 +517,7 @@ sandbox_run <- function(code, env, check = TRUE, plot_width = 7,
     probs <- sandbox_check(code, env)
     if (length(probs))
       return(list(ok = FALSE, blocked = probs, items = list(), value = NULL,
-                  seconds = 0))
+                  seconds = 0, code = code))
   }
   if (!nzchar(trimws(code)))
     return(list(ok = TRUE, blocked = character(), items = list(),

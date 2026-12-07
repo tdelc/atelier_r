@@ -114,7 +114,7 @@ Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisé
 
 | Branche | Rôle | `atelier.txt` |
 |---|---|---|
-| `dev` | version de travail : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
+| `dev` | version de travail, aussi déployée : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
 | `python` | déploiement des cours Python | `langages: python` |
 | `r` | déploiement des cours R | `langages: r` |
 | `main` | ancienne version, conservée telle quelle | |
@@ -128,7 +128,7 @@ Rscript deploiement/manifest.R
 git commit -am "manifest" && git push
 ```
 
-Seuls `atelier.txt` et `manifest.json` diffèrent d'une branche à l'autre : ne les modifiez pas sur `dev`, et le report ne crée pas de conflit. `deploiement/manifest.R` ne liste que les fichiers des modules chargés, avec les paquets et la version de R **de votre poste** : lancez-le là où l'application fonctionne. Sur `python` et `r`, les tests GitHub échouent si le manifest n'est plus à jour.
+Seuls `atelier.txt` et `manifest.json` diffèrent d'une branche à l'autre. `deploiement/manifest.R` ne liste que les fichiers des modules chargés, avec les paquets et la version de R **de votre poste** : lancez-le là où l'application fonctionne, **après chaque ajout de fichier ou de paquet**. Sur `dev`, `python` et `r`, les tests GitHub échouent si le manifest n'est plus à jour. Lors d'un report de `dev`, `manifest.json` peut entrer en conflit : gardez celui de la branche (`git checkout --ours manifest.json`), puis régénérez-le.
 
 Un paquet utilisé sans `library()` ni `paquet::fonction()` (par exemple via la liste du bac à sable) n'est pas détecté par le manifest : déclarez-le dans un fichier `dependances.R` du module (voir `modules/statactivisme/`).
 

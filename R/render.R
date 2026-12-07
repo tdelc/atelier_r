@@ -106,10 +106,13 @@ code_block <- function(code, copy = TRUE, lang = "r") {
 
 render_run <- function(run, show_source = TRUE, copy = FALSE) {
   if (length(run$blocked)) {
-    return(htmltools::div(
-      class = "res-blocked",
-      htmltools::tags$strong(tr("code.non_execute")),
-      htmltools::tags$ul(lapply(run$blocked, htmltools::tags$li))
+    return(htmltools::tagList(
+      if (show_source && nzchar(trimws(run$code %||% ""))) code_block(run$code, copy = copy),
+      htmltools::div(
+        class = "res-blocked",
+        htmltools::tags$strong(tr("code.non_execute")),
+        htmltools::tags$ul(lapply(run$blocked, htmltools::tags$li))
+      )
     ))
   }
   pieces <- list()
