@@ -243,6 +243,7 @@ sandbox_function_names <- function() {
 sandbox_build_funs_env <- function() {
   env <- new.env(parent = emptyenv())
   lst <- c(SANDBOX_ALLOWED, list(ggplot2 = sandbox_ggplot_names()))
+  manquantes <- character()   # fonction -> paquet absent ou trop ancien
 
   for (pkg in names(lst)) {
     for (fn in lst[[pkg]]) {
@@ -250,7 +251,7 @@ sandbox_build_funs_env <- function() {
       obj <- tryCatch(getExportedValue(pkg, fn), error = function(e) NULL)
       if (is.null(obj) && pkg == "base") obj <- get0(fn, envir = baseenv())
       if (is.null(obj)) {
-        warning("Fonction introuvable pour le bac à sable : ", pkg, "::", fn)
+        manquantes[fn] <- pkg
         next
       }
       assign(fn, obj, envir = env)
@@ -261,6 +262,13 @@ sandbox_build_funs_env <- function() {
   for (nm in names(SANDBOX_VALUES)) assign(nm, SANDBOX_VALUES[[nm]], envir = env)
 
   lockEnvironment(env, bindings = TRUE)
+  if (length(manquantes)) {
+    paquets <- unique(manquantes)
+    warning("Bac à sable : paquet(s) absent(s) ou trop ancien(s) : ", paste(paquets, collapse = ", "),
+            " (", paste(names(manquantes), collapse = ", "), "). Installez-les : install.packages(c(",
+            paste0('"', paquets, '"', collapse = ", "), ")), puis relancez l'application.", call. = FALSE)
+  }
+  attr(env, "manquantes") <- manquantes
   env
 }
 
@@ -387,6 +395,10 @@ sandbox_check <- function(code, env = NULL) {
                       if (exists("MODULES") && length(MODULES)) paste(modules_objets(), collapse = ", ") else "BDD_…"))
         } else if (fn %in% c("while", "repeat")) {
           add(sprintf("La boucle %s n'est pas autorisée dans l'atelier : utilisez une boucle for, dont le nombre de tours est connu.", fn))
+        } else if (fn %in% names(attr(SANDBOX$funs_env, "manquantes"))) {
+          pkg <- attr(SANDBOX$funs_env, "manquantes")[[fn]]
+          add(sprintf(paste("%s() vient du paquet %s, qui n'est pas installé (ou est trop ancien) sur le serveur de",
+                            "l'atelier. À installer par l'administrateur·rice : install.packages(\"%s\")."), fn, pkg, pkg))
         } else if (!fn %in% allowed) {
           add(sprintf("La fonction %s() n'est pas disponible dans l'atelier (voir la liste des fonctions autorisées).", fn))
         } else {

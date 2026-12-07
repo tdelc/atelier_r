@@ -21,6 +21,10 @@ run <- function(code, env = sandbox_new_env(list(BDD = df))) sandbox_run(code, e
 blocked <- function(code) length(sandbox_check(code)) > 0
 runs_ok <- function(code) { r <- run(code); isTRUE(r$ok) && !length(r$blocked) }
 
+manq <- attr(SANDBOX$funs_env, "manquantes")
+expect(paste("toutes les fonctions autorisées sont installées", if (length(manq)) paste0("(manquent : ", paste(names(manq), collapse = ", "), ")")),
+       !length(manq))
+
 # --- Ce qui doit fonctionner ---------------------------------------------------
 ok_codes <- c(
   'BDD |> filter(g == "x") |> summarise(m = mean(a, na.rm = T))',
