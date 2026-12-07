@@ -1,0 +1,9 @@
+variable,libelle,type,modalites
+TX_TITRE,Titre de l'actualité,Texte,
+TX_DATE,"Date de publication, telle qu'affichée sur le site",Texte,"Ex. « 4 décembre 2026 »"
+TX_CATEGORIE,Thème de l'actualité,Texte,"12 thèmes : Entreprises, Population, Prix à la consommation…"
+TX_RESUME,Résumé affiché dans la liste des actualités,Texte,Souvent tronqué (« … »)
+TX_TEXTE,Texte complet de l'article (page de l'actualité),Texte,
+TX_URL,Adresse de l'article,Texte,Lien extrait de la balise <a> du titre
+DT_PUBLICATION,"Date de publication, convertie en date",Date,Du 12 novembre au 4 décembre 2026
+NB_MOTS,Nombre de mots du texte complet,Numérique (entier),

@@ -540,6 +540,20 @@ Pensez à la mémoire : chaque table est chargée une fois pour tous les étudia
 
 ---
 
+### Des pages web, pour le webscraping
+
+Le bac à sable n'a pas accès à Internet. Pour un cours de webscraping, on copie les pages utilisées dans un dossier **`pages/`** du module, avec un fichier `index.csv` qui fait le lien entre chaque adresse et sa copie :
+
+```
+modules/webscraping/pages/
+  index.csv                   url,fichier,capture
+  statbel_nouvelles_0.html
+  wikipedia_france.html
+  …
+```
+
+Dans le code des étudiants, `read_html("https://statbel.fgov.be/fr/nouvelles")` lit alors la copie ; `read_html()` accepte aussi du HTML écrit dans un texte (`read_html("<ul><li>a</li></ul>")`). Toute autre adresse, et tout fichier, sont refusés avec un message ; `pages_disponibles()` liste les adresses copiées, et `Sys.sleep()` n'attend pas. Les copies se refont avec un script, qui retire scripts, menus et images pour alléger les pages : voir `data-raw/capturer_pages_webscraping.R`. Ajoutez une pause entre deux requêtes, et vérifiez que le site autorise la copie (leçon « Le cadre juridique »).
+
 ## 7. Le Viewer (tableaux gt)
 
 Dans RStudio, un tableau gt ne s'affiche pas dans la console mais dans le **Viewer**. L'atelier fait de même : dès qu'une commande **affiche** un tableau gt, il apparaît sous le code, dans un cadre blanc à la place du texte de la console. Cela vaut **partout, sans aucun réglage** : leçons, pistes de découverte, exercices (énoncé et correction) et code libre des étudiants.

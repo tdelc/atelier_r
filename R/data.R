@@ -121,6 +121,7 @@ load_modules <- function(app_dir = ".") {
     B$dico <- if (file.exists(dico)) read_dictionary(dico) else auto_dictionary(B$data)
     B$dicos <- read_dictionaries(file.path(B$dir, "dictionnaires"))
     B$dicos_auto <- lapply(B$extras_data, auto_dictionary)
+    if (file.exists(file.path(B$dir, "pages", "index.csv"))) sandbox_pages_register(file.path(B$dir, "pages"))
     B$langs <- read_module_langs(B, app_dir)
     infos[[b]] <- B
   }

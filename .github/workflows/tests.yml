@@ -48,6 +48,8 @@ jobs:
             any::commonmark
             any::jsonlite
             any::htmltools
+            any::rvest
+            any::purrr
             any::giscoR
             any::sf
       - name: Modules et dashboards
@@ -111,6 +113,8 @@ jobs:
             any::commonmark
             any::jsonlite
             any::htmltools
+            any::rvest
+            any::purrr
       - uses: actions/setup-node@v5
         with:
           node-version: 22

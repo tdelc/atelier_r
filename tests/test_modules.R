@@ -74,6 +74,9 @@ if ("communes_py" %in% names(MODULES)) {
 if (a_des_dashboards()) expect("interface de l'onglet Dashboard", !inherits(tryCatch(mod_dashboard_ui("dashboard"), error = function(e) e), "error"))
 expect("configuration Python", is.list(py_config("fr")) && is.list(py_config("nl")))
 expect("textes d'interface", nzchar(tr("cours.suivante", lang = "nl")) && tr("cours.n_cartes", n = 3, lang = "en") == "3 cards")
+expect("texte avec un argument nommé c", identical(tr("objets.tableau", l = "3", c = 2L, lang = "fr"), "tableau : 3 × 2"))
+expect("panneau des objets avec un tableau", !inherits(tryCatch(env_objects_ui(list2env(list(T1 = data.frame(a = 1)))),
+                                                                error = function(e) e), "error"))
 expect("sélecteur de module", !inherits(tryCatch(module_selector("module"), error = function(e) e), "error"))
 
 # --- Un nouveau module minimal, dans un dossier temporaire ---------------------

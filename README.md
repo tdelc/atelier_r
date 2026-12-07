@@ -21,6 +21,7 @@ Modules livrés :
 | `communes_be` | Python | Support d'origine, en cinq demi-journées (FR, NL) | Statbel |
 | `naissances`, `meteo` | R | Le cours tidyverse | INSEE, Meteostat |
 | `statactivisme` | R | Lire et produire des statistiques pour l'action militante (en cours d'écriture) | Eurostat |
+| `webscraping` | R | Le webscraping avec rvest : 12 leçons, 19 exercices, d'après le cours RPubs (2026) | Statbel, Wikipédia (copies des pages) |
 
 Les données fictives sont produites par `data-raw/preparer_entreprises_py.py` et `data-raw/preparer_citoyens_py.py` (graines fixes : elles se régénèrent à l'identique).
 
@@ -29,7 +30,7 @@ Les données fictives sont produites par `data-raw/preparer_entreprises_py.py` e
 ```r
 install.packages(c("shiny", "bslib", "dplyr", "tidyr", "readr", "ggplot2", "lubridate",
                    "stringr", "forcats", "scales", "plotly", "shinyAce", "gt", "eurostat",
-                   "evaluate", "commonmark", "jsonlite", "htmltools"))
+                   "evaluate", "commonmark", "jsonlite", "htmltools", "rvest", "purrr"))
 shiny::runApp("atelier_r")
 ```
 
