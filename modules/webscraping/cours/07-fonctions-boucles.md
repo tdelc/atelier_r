@@ -1,7 +1,7 @@
 ---
 titre: Une fonction, puis une boucle
 resume: Écrire la fonction actu_to_table(), qui transforme une actualité en ligne de tableau ; l'appliquer aux dix actualités avec une boucle for, puis avec map_df().
-partie: Une page statique : Statbel
+partie: 1. Une page statique : Statbel
 ---
 
 # Une fonction : actu_to_table()
@@ -12,16 +12,16 @@ Pour passer de une à dix actualités, seule une ligne change : `actu <- liste_a
 actu_to_table <- function(actu) {
 
   # Les informations de l'actualité
-  titre <- actu %>% html_element("h3") %>% html_text()
-  date <- actu %>% html_element("time") %>% html_text()
-  categorie <- actu %>% html_element("div.views-field-field-theme") %>% html_text()
-  resume <- actu %>% html_element("div.views-field-body") %>% html_text()
+  titre <- actu |> html_element("h3") |> html_text()
+  date <- actu |> html_element("time") |> html_text()
+  categorie <- actu |> html_element("div.views-field-field-theme") |> html_text()
+  resume <- actu |> html_element("div.views-field-body") |> html_text()
 
   # L'adresse de l'article, puis son texte
-  url_article <- actu %>% html_element("h3 a") %>% html_attr("href")
+  url_article <- actu |> html_element("h3 a") |> html_attr("href")
   page_article <- read_html(url_article)
   Sys.sleep(2)
-  texte_article <- page_article %>% html_element("div.field--name-body") %>% html_text()
+  texte_article <- page_article |> html_element("div.field--name-body") |> html_text()
 
   return(tibble(TX_TITRE = titre,
                 TX_DATE = date,
@@ -35,7 +35,7 @@ On la teste sur la troisième actualité :
 
 ```r
 page_actualites <- read_html("https://statbel.fgov.be/fr/nouvelles")
-liste_actu <- page_actualites %>% html_elements("div.view-news-list div.views-row")
+liste_actu <- page_actualites |> html_elements("div.view-news-list div.views-row")
 
 actu_to_table(liste_actu[[3]])
 ```
@@ -75,7 +75,7 @@ tableau_actu <- tibble(TX_TITRE = character(), TX_DATE = character(),
 
 for (i in 1:10) {
   print(i)    # l'avancement
-  tableau_actu <- tableau_actu %>% add_row(actu_to_table(liste_actu[[i]]))
+  tableau_actu <- tableau_actu |> add_row(actu_to_table(liste_actu[[i]]))
 }
 
 tableau_actu
@@ -86,19 +86,19 @@ tableau_actu
 `map()`, du paquet purrr (dans le tidyverse), applique une fonction à chaque élément d'un vecteur ou d'une liste, et renvoie une **liste** :
 
 ```r
-1:5 %>% map(sqrt)
+1:5 |> map(sqrt)
 ```
 
 `unlist()` transforme cette liste en vecteur :
 
 ```r
-1:5 %>% map(sqrt) %>% unlist()
+1:5 |> map(sqrt) |> unlist()
 ```
 
 `map_df()` va plus loin : chaque résultat est une ligne de tableau, et elle **empile** les lignes. Toute la boucle précédente tient en une ligne :
 
 ```r
-tableau_actu <- liste_actu %>% map_df(actu_to_table)
+tableau_actu <- liste_actu |> map_df(actu_to_table)
 tableau_actu
 ```
 

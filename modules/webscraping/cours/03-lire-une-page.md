@@ -1,7 +1,7 @@
 ---
 titre: Lire une page et son code source
 resume: read_html() pour lire une page, les balises HTML, l'inspecteur du navigateur, puis html_element() et html_elements() avec les sélecteurs CSS et XPath.
-partie: Une page statique : Statbel
+partie: 1. Une page statique : Statbel
 ---
 
 # L'objectif : les actualités de Statbel
@@ -64,24 +64,24 @@ Dans Chrome, Firefox ou Edge : **clic droit** sur l'élément qui vous intéress
 `html_element()` renvoie le **premier** élément qui correspond au sélecteur ; `html_elements()`, avec un **s**, les renvoie **tous**. Le sélecteur s'écrit en **CSS** (le plus simple) ou en **XPath** :
 
 ```r
-page_actualites %>% html_element("h3")               # CSS : la première balise h3
-page_actualites %>% html_element(xpath = "//h3")     # XPath : « // » = n'importe où dans la page
+page_actualites |> html_element("h3")               # CSS : la première balise h3
+page_actualites |> html_element(xpath = "//h3")     # XPath : « // » = n'importe où dans la page
 ```
 
 ```r
-page_actualites %>% html_elements("h3")
+page_actualites |> html_elements("h3")
 ```
 
 **Lecture :** dix balises `<h3>`, autant que d'actualités sur la page : bon signe.
 
 ::: usage
-`%>%` (le « pipe ») passe le résultat de gauche à la fonction de droite : il se lit « puis ». Dans RStudio, **Ctrl + Maj + M** l'écrit pour vous. Le pipe natif de R, `|>`, fait la même chose.
+`|>` (le « pipe ») passe le résultat de gauche à la fonction de droite : il se lit « puis ». Dans RStudio, **Ctrl + Maj + M** l'écrit pour vous. Le pipe du package tidyverse, `%>%`, fait la même chose.
 :::
 
 # Une requête trop large
 
 ```r
-page_actualites %>% html_elements("div")
+page_actualites |> html_elements("div")
 ```
 
 **Lecture :** 162 balises `<div>`. Inexploitable : une requête trop large ramène tout et n'importe quoi. Il faut **préciser** la balise visée avec ses attributs.
@@ -99,15 +99,15 @@ Deux attributs sont classiques : `id`, un identifiant **unique** dans la page, e
 Les titres des actualités, en CSS puis en XPath :
 
 ```r
-page_actualites %>% html_elements("h3.field-content")
-page_actualites %>% html_elements(xpath = "//h3[@class = 'field-content']")
+page_actualites |> html_elements("h3.field-content")
+page_actualites |> html_elements(xpath = "//h3[@class = 'field-content']")
 ```
 
 ::: piege
 Une balise peut avoir **plusieurs classes**, séparées par un espace : `class="views-field views-field-title"`. En CSS, on n'en indique **qu'une** (`div.views-field-title`). En XPath, `@class` doit contenir **toutes** les classes, sauf avec `contains()` :
 
 ```r
-page_actualites %>% html_elements(xpath = "//div[contains(@class, 'views-field-title')]")
+page_actualites |> html_elements(xpath = "//div[contains(@class, 'views-field-title')]")
 ```
 :::
 
@@ -116,8 +116,8 @@ page_actualites %>% html_elements(xpath = "//div[contains(@class, 'views-field-t
 Le HTML est un **arbre** : chaque balise est contenue dans une autre. On peut partir d'une balise facile à localiser pour descendre vers celle qu'on veut. En CSS, un **espace** signifie « contenu dans » :
 
 ```r
-page_actualites %>% html_elements("div.views-field-title h3")                        # CSS
-page_actualites %>% html_elements(xpath = "//div[contains(@class,'views-field-title')]/h3")   # XPath
+page_actualites |> html_elements("div.views-field-title h3")                        # CSS
+page_actualites |> html_elements(xpath = "//div[contains(@class,'views-field-title')]/h3")   # XPath
 ```
 
 ::: note

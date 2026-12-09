@@ -1,7 +1,7 @@
 ---
 titre: En dernier recours : simuler le clavier et la souris
 resume: Quand même l'émulateur est bloqué : piloter le clavier et la souris de l'ordinateur avec rJava ; l'exemple de SNCF Connect, ses limites, et la conclusion du cours.
-partie: Pour aller plus loin : les sites dynamiques
+partie: 3. Les sites web protégés
 ---
 
 # Quand l'émulateur est bloqué

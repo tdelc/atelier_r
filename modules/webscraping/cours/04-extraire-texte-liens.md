@@ -1,7 +1,7 @@
 ---
 titre: Extraire du texte et des liens
 resume: html_text() pour le texte affiché, html_attr() pour les liens ; trouver soi-même le thème, le résumé, la date et l'adresse de l'article.
-partie: Une page statique : Statbel
+partie: 1. Une page statique : Statbel
 ---
 
 # html_text() : le texte affiché
@@ -11,19 +11,19 @@ Une balise extraite contient tout ce qui se trouve entre son ouverture et sa fer
 ```r
 page_actualites <- read_html("https://statbel.fgov.be/fr/nouvelles")
 
-page_actualites %>% html_element("h3") %>% html_text()
+page_actualites |> html_element("h3") |> html_text()
 ```
 
 Et les dix titres, avec `html_elements()` :
 
 ```r
-page_actualites %>%
-  html_elements("h3") %>%
+page_actualites |>
+  html_elements("h3") |>
   html_text()
 ```
 
 ::: usage
-On passe à la ligne après chaque `%>%` : le code se lit de haut en bas, une étape par ligne.
+On passe à la ligne après chaque `|>` : le code se lit de haut en bas, une étape par ligne.
 :::
 
 # html_attr() : le contenu d'un attribut
@@ -31,7 +31,7 @@ On passe à la ligne après chaque `%>%` : le code se lit de haut en bas, une é
 `html_text()` donne ce qui est **affiché**, pas ce qui est **dans** la balise. Or l'information la plus utile d'un lien `<a>` est invisible : l'adresse de destination, dans l'attribut `href`. On l'extrait avec `html_attr()` :
 
 ```r
-page_actualites %>% html_elements("a") %>% html_attr("href") %>% head()
+page_actualites |> html_elements("a") |> html_attr("href") |> head()
 ```
 
 **Lecture :** des liens internes (`#page`, `/fr`), un lien externe (`https://www.belgium.be/fr`), puis les liens vers les articles, chacun deux fois (l'image et le titre mènent au même article).
@@ -53,7 +53,7 @@ Le point de départ, à compléter dans **Découverte** :
 
 ```r
 # Le thème : remplacez « h3 » par le bon sélecteur
-page_actualites %>% html_element("h3") %>% html_text()
+page_actualites |> html_element("h3") |> html_text()
 ```
 
 ::: note
@@ -64,16 +64,16 @@ La page copiée dans l'atelier est celle du 7 décembre 2026. Si vous l'inspecte
 
 ```r
 # Le thème
-page_actualites %>% html_element("div.views-field-field-theme") %>% html_text()
+page_actualites |> html_element("div.views-field-field-theme") |> html_text()
 
 # Le résumé
-page_actualites %>% html_element("div.views-field-body") %>% html_text()
+page_actualites |> html_element("div.views-field-body") |> html_text()
 
 # La date de publication
-page_actualites %>% html_element("div.field-content time") %>% html_text()
+page_actualites |> html_element("div.field-content time") |> html_text()
 
 # L'adresse de l'article
-page_actualites %>% html_element("h3 a") %>% html_attr("href")
+page_actualites |> html_element("h3 a") |> html_attr("href")
 ```
 
 **Lecture :** la première actualité, « Indicateurs conjoncturels », publiée le 4 décembre 2026. Le résumé commence par des espaces : on les retirera au moment de construire le tableau.

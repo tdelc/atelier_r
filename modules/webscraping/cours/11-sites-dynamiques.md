@@ -1,7 +1,7 @@
 ---
 titre: Les sites dynamiques : émuler un navigateur
 resume: Quand le code source arrive vide ; read_html_live() pour piloter un vrai navigateur, faire défiler la page, naviguer, cliquer, et s'identifier avec des cookies.
-partie: Pour aller plus loin : les sites dynamiques
+partie: 2. Un site dynamique : Bluesky et autres
 ---
 
 # Quand le code source arrive vide

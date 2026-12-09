@@ -1,7 +1,7 @@
 ---
 titre: Tout le site : la pagination
 resume: Comprendre l'adresse des pages suivantes, construire le vecteur des adresses avec paste(), puis tout collecter avec une double boucle ou avec map_df().
-partie: Une page statique : Statbel
+partie: 1. Une page statique : Statbel
 ---
 
 # Comment atteindre les pages suivantes ?
@@ -42,14 +42,14 @@ Une première boucle parcourt les pages ; dans chaque page, une seconde parcourt
 
 ```r setup
 actu_to_table <- function(actu) {
-  titre <- actu %>% html_element("h3") %>% html_text()
-  date <- actu %>% html_element("time") %>% html_text()
-  categorie <- actu %>% html_element("div.views-field-field-theme") %>% html_text()
-  resume <- actu %>% html_element("div.views-field-body") %>% html_text()
-  url_article <- actu %>% html_element("h3 a") %>% html_attr("href")
+  titre <- actu |> html_element("h3") |> html_text()
+  date <- actu |> html_element("time") |> html_text()
+  categorie <- actu |> html_element("div.views-field-field-theme") |> html_text()
+  resume <- actu |> html_element("div.views-field-body") |> html_text()
+  url_article <- actu |> html_element("h3 a") |> html_attr("href")
   page_article <- read_html(url_article)
   Sys.sleep(2)
-  texte_article <- page_article %>% html_element("div.field--name-body") %>% html_text()
+  texte_article <- page_article |> html_element("div.field--name-body") |> html_text()
   return(tibble(TX_TITRE = titre, TX_DATE = date, TX_CATEGORIE = categorie,
                 TX_RESUME = resume, TX_TEXTE = texte_article))
 }
@@ -64,10 +64,10 @@ for (url in vecteur_url) {
   print(url)                       # la page en cours
   page_actualites <- read_html(url)
   Sys.sleep(1)
-  liste_actu <- page_actualites %>% html_elements("div.view-news-list div.views-row")
+  liste_actu <- page_actualites |> html_elements("div.view-news-list div.views-row")
 
   for (i in 1:10) {
-    tableau_actu <- tableau_actu %>% add_row(actu_to_table(liste_actu[[i]]))
+    tableau_actu <- tableau_actu |> add_row(actu_to_table(liste_actu[[i]]))
   }
 }
 
@@ -84,12 +84,12 @@ Une seconde fonction, `url_to_table()`, reçoit l'adresse d'une page et renvoie 
 url_to_table <- function(url) {
   page_actualites <- read_html(url)
   Sys.sleep(1)
-  liste_actu <- page_actualites %>% html_elements("div.view-news-list div.views-row")
-  return(liste_actu %>% map_df(actu_to_table))
+  liste_actu <- page_actualites |> html_elements("div.view-news-list div.views-row")
+  return(liste_actu |> map_df(actu_to_table))
 }
 
-tableau_actu <- vecteur_url %>% map_df(url_to_table)
-tableau_actu %>% select(TX_TITRE, TX_DATE, TX_CATEGORIE)
+tableau_actu <- vecteur_url |> map_df(url_to_table)
+tableau_actu |> select(TX_TITRE, TX_DATE, TX_CATEGORIE)
 ```
 
 **Lecture :** toute la collecte tient en deux lignes : la liste des adresses, et `map_df()`. Les sélecteurs, eux, sont rangés dans les fonctions : si le site change, c'est là, et là seulement, qu'il faudra corriger.
@@ -99,15 +99,15 @@ tableau_actu %>% select(TX_TITRE, TX_DATE, TX_CATEGORIE)
 Le tableau collecté est celui du module : `ACTUS_STATBEL` contient ces 30 actualités, avec le texte nettoyé, l'adresse, la date convertie et le nombre de mots. Les thèmes les plus fréquents :
 
 ```r
-ACTUS_STATBEL %>% count(TX_CATEGORIE, sort = TRUE)
+ACTUS_STATBEL |> count(TX_CATEGORIE, sort = TRUE)
 ```
 
 Et les articles les plus longs :
 
 ```r
-ACTUS_STATBEL %>%
-  arrange(desc(NB_MOTS)) %>%
-  select(TX_TITRE, DT_PUBLICATION, NB_MOTS) %>%
+ACTUS_STATBEL |>
+  arrange(desc(NB_MOTS)) |>
+  select(TX_TITRE, DT_PUBLICATION, NB_MOTS) |>
   head(5)
 ```
 
