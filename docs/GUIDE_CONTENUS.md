@@ -243,7 +243,11 @@ Placez l'image dans le dossier **`images/`** du module, puis citez-la dans n'imp
 
 - Le texte entre crochets décrit l'image (lu par les lecteurs d'écran, affiché si l'image manque).
 - Le texte entre guillemets, facultatif, devient la **légende** sous l'image, quand l'image est seule dans son paragraphe.
-- L'image est réduite à la largeur de la carte ou de la diapositive. Pour la rendre plus petite : `<img src="images/provinces.png" alt="Carte" width="300">`.
+- L'image est réduite à la largeur de la carte ou de la diapositive. Pour choisir sa taille, ajoutez `{width=…}` juste après, sans espace : `{width=300}` (en pixels) ou `{width=50%}` (de la largeur de la carte). La légende est conservée :
+
+  ```markdown
+  ![Carte des provinces](images/provinces.png "Source : Statbel, 2026"){width=60%}
+  ```
 - Une version traduite se place dans `nl/images/`, sous **le même nom** ; sinon l'image française est utilisée.
 - Formats : `.png`, `.jpg`, `.svg`, `.gif`. Évitez les espaces et accents dans les noms de fichiers.
 - `Rscript tests/test_modules.R` signale toute image citée mais absente.

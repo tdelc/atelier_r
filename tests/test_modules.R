@@ -123,6 +123,9 @@ expect("texte sans image, en néerlandais",
 h2 <- as.character(md_to_html("![](images/pomme.png) et ![](images/poire.png)", "fruits", "nl"))
 expect("deux images dans un paragraphe, en néerlandais",
        grepl("images-fruits-nl/pomme.png", h2, fixed = TRUE) && grepl("images-fruits/poire.png", h2, fixed = TRUE))
+h3 <- as.character(md_to_html('![Une pomme](images/pomme.png "Le verger"){width=50%}', "fruits", "fr"))
+expect("taille d'une image, avec sa légende", grepl('style="width:50%"', h3, fixed = TRUE) && grepl("<figcaption>Le verger</figcaption>", h3, fixed = TRUE))
+expect("taille en pixels par défaut", grepl('style="width:300px"', as.character(md_to_html("![](images/poire.png){width=300}", "fruits", "fr")), fixed = TRUE))
 expect("image dans le texte sans légende",
        !grepl("figure", as.character(md_to_html("Voir ![](images/poire.png) ici", "fruits", "fr"))))
 expect("réglages par défaut sans atelier.txt", identical(atelier_reglages(app)$titre, "Atelier R"))
