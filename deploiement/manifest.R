@@ -36,6 +36,22 @@ local({
     Reduce(`|`, lapply(file.path("modules", modules), dans), FALSE)
   fichiers <- sort(suivis[garder])
 
+  # Empreintes comme dans le dépôt : sous Windows, git écrit les fichiers texte
+  # avec des fins de ligne CRLF, mais les garde (et Connect les reçoit) en LF
+  texte_lf <- tryCatch({
+    eol <- system2("git", c("ls-files", "--eol"), stdout = TRUE, stderr = FALSE)
+    sub("^\\S+\\s+\\S+\\s+\\S+\\s+", "", eol[startsWith(eol, "i/lf")])
+  }, error = function(e) character())
+  empreinte <- function(f) {
+    b <- readBin(f, "raw", file.size(f))
+    if (f %in% texte_lf && length(b) > 1) {
+      cr <- which(b[-length(b)] == as.raw(13) & b[-1] == as.raw(10))
+      if (length(cr)) b <- b[-cr]
+    }
+    tmp <- tempfile(); on.exit(unlink(tmp)); writeBin(b, tmp)
+    unname(tools::md5sum(tmp))
+  }
+
   cat("Modules :", paste(modules, collapse = ", "), "\n")
   cat("Fichiers :", length(fichiers), "\n")
 
@@ -46,7 +62,7 @@ local({
     manquants <- setdiff(fichiers, listes)
     en_trop <- setdiff(listes, fichiers)
     communs <- intersect(fichiers, listes)
-    modifies <- communs[unname(tools::md5sum(communs)) !=
+    modifies <- communs[vapply(communs, empreinte, "") !=
                           vapply(m$files[communs], function(x) x$checksum, "")]
     for (x in list(list("absents du manifest", manquants), list("listés mais inutiles", en_trop),
                    list("modifiés depuis le manifest", modifies)))
@@ -59,6 +75,14 @@ local({
     cat("manifest.json à jour.\n")
   } else {
     rsconnect::writeManifest(appDir = ".", appFiles = fichiers)
+    # empreintes recalculées sur les fichiers en LF (voir empreinte())
+    txt <- readLines("manifest.json", encoding = "UTF-8")
+    m <- jsonlite::read_json("manifest.json")
+    for (f in intersect(names(m$files), texte_lf)) {
+      avant <- m$files[[f]]$checksum; apres <- empreinte(f)
+      if (!identical(avant, apres)) txt <- gsub(avant, apres, txt, fixed = TRUE)
+    }
+    writeLines(txt, "manifest.json", useBytes = TRUE)
     cat("manifest.json écrit.\n")
   }
 })
