@@ -1,5 +1,5 @@
 ---
-titre: Retour d'expérience : Les prix des billets SNCF
+titre: Les prix des billets SNCF
 resume: Évolution des tarifs des trains sur la période de Noël 
 partie: Retour d'expérience
 ---
@@ -52,6 +52,7 @@ Nous pouvons ainsi reconstituer une partie de la stratégie tarifaire de la SNCF
 ::: incremental
 - Trains pour la période de noël
 - Un seul ordinateur
+- Perte d'une journée de données à cause d'un chat
 - Récupération des prix durant trois mois, quatre puis une fois par jour
 - Réécriture du code d'extraction durant la récupération
 :::
@@ -77,15 +78,14 @@ Nous pouvons ainsi reconstituer une partie de la stratégie tarifaire de la SNCF
 | Paris-Strasbourg-2023-12-24-16:16:00-19:00:00-1 | OUIGO | 04/10/23 03:54 | 2 | 35 |
 
 ---
-## Disponibilité des tarifs et des trains, selon le jour de réservation
 
-![Graphique d'accessibilité des tarifs](images/sncf_dispo.png "Accessibilité des tarifs selon le jour de réservation. Paris -> Lyon au du départ du 23 décembre 2023")
+![Graphique d'accessibilité des tarifs](images/sncf_dispo.png "Accessibilité des tarifs selon le jour de réservation. Paris -> Lyon au du départ du 23 décembre 2023"){width=60%}
 
 ---
-## Disponibilité des tarifs et des trains, selon le jour de réservation
 
-![Graphique d'accessibilité des tarifs](images/sncf_dispo_all.png "Accessibilité des tarifs selon le jour de réservation. Départ du 23 décembre 2023")
+![Graphique d'accessibilité des tarifs](images/sncf_dispo_all.png "Accessibilité des tarifs selon le jour de réservation. Départ du 23 décembre 2023"){width=50%}
 
+::: note
 Pour aller plus loin : https://blogs.mediapart.fr/tdelclite/blog/040524/analyse-de-la-politique-tarifaire-de-la-sncf
-
+:::
 

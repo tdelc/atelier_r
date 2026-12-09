@@ -5,35 +5,23 @@ partie: 2. Un site dynamique : Bluesky et autres
 ---
 
 # Quand le code source arrive vide
-format: slide
 
-## Statique ou dynamique ?
+Il y a deux grandes catégories de site web :
 
-::: colonnes
 **Site statique** (Statbel, Wikipédia)
+- Le code source contient tout le contenu. Les balises sont les mêmes d'une page à l'autre et dans le temps. `read_html()` suffit.
 
-Le code source contient tout le contenu. Les balises sont les mêmes d'une page à l'autre et dans le temps. `read_html()` suffit.
-|||
 **Site dynamique** (réseaux sociaux)
+- La page arrive **vide, ou presque** : le contenu est ajouté ensuite par JavaScript, souvent au fil du défilement (*infinite scroll*).
 
-La page arrive **vide, ou presque** : le contenu est ajouté ensuite par JavaScript, souvent au fil du défilement (*infinite scroll*).
-:::
-
----
-
-## Les reconnaître
-
-::: incremental
+Pour les reconnaître :
 - La page s'affiche avec un **temps de latence**, ou **progressivement** quand on fait défiler ;
 - le contenu dépend de l'utilisateur·rice, ou d'une **connexion** ;
 - `read_html()` renvoie un code source où l'information cherchée **n'existe pas**.
-:::
 
-::: centre
-Solution : **émuler un navigateur**, qui exécute le JavaScript comme le vôtre.
-:::
+Pour les sites web dynamiques, il faut **émuler un navigateur**, qui exécute le JavaScript comme le vôtre.
 
-::: notes
+::: piege
 L'émulation n'est pas pensée pour contourner des protections : un site qui personnalise son contenu ou le réserve à ses membres le fait pour ses utilisateurs. Le cours n'enseigne que l'accès à des contenus auxquels on a droit.
 :::
 

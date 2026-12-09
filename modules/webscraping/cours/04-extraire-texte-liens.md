@@ -26,9 +26,15 @@ page_actualites |>
 On passe à la ligne après chaque `|>` : le code se lit de haut en bas, une étape par ligne.
 :::
 
+# Le code source invisible à l'écran
+
+`html_text()` donne ce qui est **affiché**, pas ce qui est **dans** la balise. Or, pour un lien `<a>`, l'information la plus utile est invisible : l'adresse de destination, dans l'attribut `href`. 
+
+![Le code source du titre d'une actualité](images/statbel_code_source.jpg "Le code source de Statbel : l'url est dans un attribut de la balise a")
+
 # html_attr() : le contenu d'un attribut
 
-`html_text()` donne ce qui est **affiché**, pas ce qui est **dans** la balise. Or l'information la plus utile d'un lien `<a>` est invisible : l'adresse de destination, dans l'attribut `href`. On l'extrait avec `html_attr()` :
+Pour extraire un attribut d'une balise, on utilise `html_attr()` :
 
 ```r
 page_actualites |> html_elements("a") |> html_attr("href") |> head()

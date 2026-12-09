@@ -1,6 +1,6 @@
 ---
 titre: En dernier recours : simuler le clavier et la souris
-resume: Quand même l'émulateur est bloqué : piloter le clavier et la souris de l'ordinateur avec rJava ; l'exemple de SNCF Connect, ses limites, et la conclusion du cours.
+resume: Quand même l'émulateur est bloqué : piloter le clavier et la souris de l'ordinateur avec rJava ; l'exemple de SNCF Connect, ses limites
 partie: 3. Les sites web protégés
 ---
 
@@ -77,7 +77,6 @@ Les coordonnées sont **absolues** : elles dépendent de votre écran, de sa ré
 :::
 
 # L'exemple de SNCF Connect
-format: slide
 
 ## 1. Préparer la fenêtre
 
@@ -90,8 +89,6 @@ jrobot_mouseMove(800, 40); jrobot_click(0.1); jrobot_click(0.1)   # ouvrir le na
 jrobot_mouseMove(450, 90); jrobot_click(); Sys.sleep(5)           # le favori du site
 jrobot_mouseMove(1000, 800); jrobot_click()                       # accepter les cookies
 ```
-
----
 
 ## 2. Remplir la recherche
 
@@ -111,8 +108,6 @@ send_sentence(ville_arrivee); jrobot_enter()
 L'heure ne se tape pas : on la choisit par tranches de deux heures. Une petite fonction appuie sur « 4 » (la tranche la plus basse), puis sur la flèche du bas autant de fois que nécessaire.
 :::
 
----
-
 ## 3. Récupérer le code source
 
 R n'est plus relié au navigateur : on passe par la **console de développement** (touche F12), on copie le code de la page (« Copy outerHTML »), et on le lit depuis le presse-papiers.
@@ -125,8 +120,6 @@ jrobot_keyboard(123)                       # F12 : la console de développement
 my_data <- read_clip()
 page_html <- read_html(paste(my_data, collapse = " "))
 ```
-
----
 
 ## 4. Extraire, comme d'habitude
 
@@ -141,32 +134,6 @@ Cette méthode simule un humain au niveau du **système d'exploitation** : elle 
 Mais elle est **non portable** et **fragile** : la moindre différence d'écran, de fenêtre ou de mise en page du site, et le script clique au mauvais endroit. Chaque étape demande des tests et des vérifications.
 
 ::: piege
-À n'utiliser qu'en **dernier recours**, quand tout le reste a échoué, et pour une collecte limitée dans le temps. Dans tous les autres cas, préférez rvest, bien plus stable.
+À n'utiliser qu'en **dernier recours**, quand tout le reste a échoué, et pour une collecte limitée dans le temps. Dans tous les autres cas, préférez `rvest`, bien plus stable.
 :::
 
-# Conclusion
-format: slide
-
-## Ce que vous savez faire
-
-::: incremental
-- Lire le **code source** d'une page et y localiser une information avec les sélecteurs **CSS** et **XPath** ;
-- extraire **textes**, **liens** et **tableaux** avec rvest ;
-- extraire **par bloc**, pour des données cohérentes même quand une information manque ;
-- **automatiser** avec des fonctions, des boucles et `map_df()` : des centaines de pages en quelques lignes ;
-- recourir à l'**émulation** d'un navigateur, et en dernier recours au clavier et à la souris, pour les sites dynamiques.
-:::
-
----
-
-## Ce qu'il faut garder en tête
-
-::: incremental
-- Le webscraping s'inscrit dans un **cadre juridique et éthique** : accès licite, RGPD, serveurs ménagés, sources créditées ;
-- le web **change** : les scripts sont à entretenir, et les données à **horodater** ;
-- un tableau collecté n'est pas encore un tableau propre : prévoyez le **nettoyage**.
-:::
-
-::: centre
-D'une page web à un tableau de données : à vous de jouer.
-:::

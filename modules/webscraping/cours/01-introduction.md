@@ -207,6 +207,16 @@ L'atelier, lui, n'a **pas accès à Internet**. Les pages utilisées dans le cou
 ::: incremental
 1. **Une page statique.** Nous découvrons le webscraping avec l'extraction d'un site web statique
 2. **Une page dynamique.** Nous irons vers les cas plus complexes où les données ne sont pas accessibles directement
-3. **Un page protégée.** Nous parlerons du cas le plus complexe où les protections du site web s'accumulent.
-Chaque partie sera complétée par une présentation d'un retour d'expérience sur un cas concret
+3. **Un page protégée.** Nous parlerons du cas le plus complexe où les protections du site web s'accumulent
+:::
+
+---
+
+## Le plan de la formation
+
+Entre chaque partie, un retour d'expérience avec un cas concret :
+::: incremental
+1. **Le critère de Pareto.** Analyse lexicométrique du choix d'un mot dans un corpus d'articles scientifiques
+2. **Les prix des billets SNCF.** Évolution des tarifs des trains sur la période de Noël
+3. **Les mots des chaînes d’info.** Analyse lexicométrique des thématiques des chaînes d’info
 :::

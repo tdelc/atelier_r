@@ -1,5 +1,5 @@
 ---
-titre: Retour d'expérience : Le critère de Pareto
+titre: Le critère de Pareto
 resume: Analyse lexicométrique du choix d'un mot dans un corpus d'articles scientifiques 
 partie: Retour d'expérience
 ---
@@ -29,7 +29,11 @@ Est-ce que l'un a remplacé l'autre ? Est-ce lié à une école de pensée ?
 :::
 
 ---
-  
+
+![Site web Econlit](images/pareto_econlit.png "Site web Econlit"){width=80%}
+
+---
+
 ## Enjeux techniques autour de la collecte de données
 
 ::: incremental
@@ -41,17 +45,15 @@ Est-ce que l'un a remplacé l'autre ? Est-ce lié à une école de pensée ?
 - Articles scientifiques sous de nombreux formats : Html, PDF, PDF image
 :::
 
-pareto_econlit.png
-
 ---
 
 ## Une récupération en 2012
 
 ::: incremental
 - Trois mois d'extraction
-- 10.000 articles extrait
+- 10.000 articles extraits
 - Blocage temporaire du site web pour toute l'université...
-- Plusieurs milliers de fichier PDF à lire par OCR
+- Plusieurs milliers de fichiers PDF à lire par OCR
 :::
 
 ---
@@ -68,14 +70,9 @@ pareto_econlit.png
 8 | 2011 | Postl, Peter | Strategy-Proof Compromises. | B.E. Journal of Theoretical Economics | 0 | 1
 
 ---
-## Disponibilité des tarifs et des trains, selon le jour de réservation
 
-![Évolution temporelle de l'utilisation de la Pareto-optimalité et de la Pareto-efficacité](images/pareto_entonoir.png "Évolution temporelle de l'utilisation de la Pareto-optimalité et de la Pareto-efficacité")
+![Évolution temporelle de l'utilisation de la Pareto-optimalité et de la Pareto-efficacité](images/pareto_entonoir.png "Évolution temporelle de l'utilisation de la Pareto-optimalité et de la Pareto-efficacité"){width=50%}
 
----
-## Source
-  
 ::: note
 Pareto-Optimality or Pareto-Efficiency: Same Concept, Different Names? An Analysis Over a Century of Economic Literature (Berthonnet et Delclite, Book Series: Research in the History of Economic Thought and Methodology, volume 32, 2014)
 :::
-
