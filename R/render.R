@@ -175,8 +175,11 @@ md_images <- function(html, module, lang) {
       sprintf('src="%s"', image_url(module, f, lang))
     }, "", USE.NAMES = FALSE))
   }
-  html <- gsub('<p>(<img [^>]*?) title="([^"]*)" />\\s*</p>',
-               '<figure class="md-figure">\\1 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
+  # taille : ![…](images/x.png){width=300} (pixels) ou {width=50%}
+  html <- gsub('(<img [^>]*?) ?/>\\{width=([0-9.]+)(px|%|em)?\\}', '\\1 style="width:\\2\\3" />', html, perl = TRUE)
+  html <- gsub('style="width:([0-9.]+)" />', 'style="width:\\1px" />', html, fixed = FALSE)
+  html <- gsub('<p>(<img [^>]*?) title="([^"]*)"([^>]*?) />\\s*</p>',
+               '<figure class="md-figure">\\1\\3 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
   gsub("<img ", '<img class="md-img" loading="lazy" ', html, fixed = TRUE)
 }
 
