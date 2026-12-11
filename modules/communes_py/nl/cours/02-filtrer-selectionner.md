@@ -1,10 +1,48 @@
 ---
 titre: Filteren en selecteren
-resume: Bepaalde rijen behouden met query(), bepaalde kolommen met [[...]]; voorwaarden combineren.
+resume: Bepaalde rijen behouden met een voorwaarde tussen vierkante haken of met query(), bepaalde kolommen met [[...]]; voorwaarden combineren.
 partie: De basis
 ---
 
-# query(): de rijen behouden die aan een voorwaarde voldoen
+# Rijen filteren op voorwaarden
+
+Een voorwaarde op een kolom geeft een *Series* van booleans (`True` of `False`, één per rij). Tussen vierkante haken na de tabel behoudt ze de rijen die **waar** zijn.
+
+Welke gemeenten tellen meer dan 100 000 inwoners?
+
+```python
+gemeenten[gemeenten["totaal"] > 100000]
+```
+
+Om te combineren: `&` (en), `|` (of), `~` (niet), met **haakjes rond elke voorwaarde**. `.isin([...])` test of een waarde in een lijst staat.
+
+```python
+wallonie = gemeenten[(gemeenten["gewest"] == "Wallonië") & (gemeenten["totaal"] > 50000)]
+print(wallonie.shape)
+steden = gemeenten[gemeenten["gemeente"].isin(["Luik", "Namen", "Charleroi", "Bergen"])]
+print(steden.shape)
+buiten_vlaanderen = gemeenten[~(gemeenten["gewest"] == "Vlaanderen")]
+print(buiten_vlaanderen.shape)
+```
+
+Om in één keer te filteren **en** bepaalde kolommen te behouden: `.loc[rijen, kolommen]`.
+
+```python
+gemeenten.loc[(gemeenten["provincie"] == "Luik") & (gemeenten["totaal"] > 30000),
+              ["gemeente", "totaal"]]
+```
+
+::: piege
+Tussen twee voorwaarden werken `and` en `or` hier niet: je hebt `&` en `|` nodig. En zonder haakjes geeft `gemeenten["gewest"] == "Wallonië" & gemeenten["totaal"] > 50000` een fout, omdat `&` vóór `==` komt.
+:::
+
+::: sas
+`WHERE gewest = 'Wallonië' and totaal > 50000;`
+:::
+
+# Een alternatief: query()
+
+Hetzelfde kan ook met `.query()`: de voorwaarde is een zin tussen aanhalingstekens, zonder de naam van de tabel te herhalen.
 
 Welke gemeenten tellen meer dan 100 000 inwoners?
 
@@ -14,6 +52,10 @@ gemeenten.query("totaal > 100000")
 
 ::: usage
 `.query("voorwaarde")` behoudt de rijen waarvoor de voorwaarde **waar** is. De voorwaarde staat tussen aanhalingstekens, met de namen van de kolommen.
+:::
+
+::: note
+Beide schrijfwijzen geven hetzelfde resultaat. `query()` is korter en staat dichter bij de `WHERE` van SAS: de rest van de cursus gebruikt het vaak. De vierkante haken werken overal en zijn heel gangbaar in code die je online vindt: je moet ze allebei kunnen lezen.
 :::
 
 ::: sas
@@ -138,24 +180,6 @@ De stappen volgen elkaar op: de gemeenten van de provincie Luik met meer dan 30 
  .query("provincie == 'Luik' and totaal > 30000")
  [["gemeente", "totaal"]])
 ```
-
-# Een andere, heel gangbare schrijfwijze van de filter
-
-In code die je online vindt, zie je vaak een andere schrijfwijze: een voorwaarde op een kolom, tussen vierkante haken.
-
-```python
-gemeenten[gemeenten["totaal"] > 100000][["gemeente", "totaal"]]
-```
-
-Meerdere voorwaarden schrijf je dan met `&` (en), `|` (of), en **haakjes rond elke voorwaarde**:
-
-```python
-gemeenten[(gemeenten["gewest"] == "Wallonië") & (gemeenten["totaal"] > 50000)]
-```
-
-::: note
-Beide schrijfwijzen geven hetzelfde resultaat. In deze cursus geven we de voorkeur aan `query()`, dat leesbaarder is en dichter bij de `WHERE` van SAS staat. Maar je moet de andere kunnen lezen.
-:::
 
 # Voorwaarden op tekst
 

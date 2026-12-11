@@ -1,12 +1,50 @@
 ---
 titre: Filtrer et sélectionner
-resume: Garder des lignes avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des intervalles ; les valeurs manquantes.
+resume: Garder des lignes avec une condition entre crochets ou avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des intervalles ; les valeurs manquantes.
 partie: Les bases
 ---
 
-# Garder des lignes : query()
+# Filtrer les lignes selon des conditions
 
-`query()` garde les lignes qui respectent une **condition**, écrite comme une phrase entre guillemets.
+Une condition sur une colonne renvoie une *Series* de booléens (`True` ou `False`, un par ligne). Placée entre crochets après la table, elle garde les lignes **vraies**.
+
+```python
+personnes[personnes["statut"] == "chômeur"]
+```
+
+Pour combiner : `&` (et), `|` (ou), `~` (non), avec **des parenthèses autour de chaque condition**. `.isin([...])` teste l'appartenance à une liste.
+
+```python
+chomeurs_bxl = personnes[(personnes["statut"] == "chômeur") & (personnes["region"] == "Bruxelles")]
+print(chomeurs_bxl.shape)
+seniors_ou_retraites = personnes[(personnes["age"] >= 65) | (personnes["statut"] == "retraité")]
+print(seniors_ou_retraites.shape)
+actifs = personnes[personnes["statut"].isin(["en emploi", "chômeur"])]
+print(actifs.shape)
+inactifs = personnes[~personnes["statut"].isin(["en emploi", "chômeur"])]
+print(inactifs.shape)
+```
+
+Pour filtrer **et** garder certaines colonnes en une fois : `.loc[lignes, colonnes]`.
+
+```python
+monoparentales = personnes.loc[(personnes["type_menage"] == "famille monoparentale")
+                               & (personnes["region"] == "Wallonie"),
+                               ["id_menage", "age", "sexe", "statut", "revenu_equivalent"]]
+monoparentales.head(3)
+```
+
+::: piege
+Entre deux conditions, `and` et `or` ne marchent pas ici : il faut `&` et `|`. Et sans parenthèses, `personnes["statut"] == "chômeur" & personnes["region"] == "Bruxelles"` provoque une erreur, car `&` passe avant `==`.
+:::
+
+::: sas
+`WHERE statut = 'chômeur' and region = 'Bruxelles';`
+:::
+
+# Une alternative : query()
+
+La même chose s'écrit aussi avec `query()` : la condition est une phrase entre guillemets, sans répéter le nom de la table. C'est plus court et plus proche du `WHERE` de SAS ; la suite du cours l'utilise souvent.
 
 ```python
 personnes.query("statut == 'chômeur'")

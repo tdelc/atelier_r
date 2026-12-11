@@ -3545,7 +3545,7 @@
       "checksum": "5ae079b4ef6a374bc7301b16a1648eea"
     },
     "modules/citoyens_py/cours/02-filtrer-selectionner.md": {
-      "checksum": "41521c7d156078594fa45fc96ab54dcd"
+      "checksum": "93e67fa9123e289d9e6218995c204bd4"
     },
     "modules/citoyens_py/cours/03-calculer-compter.md": {
       "checksum": "ba7973a6b459816c7d9d72cb176cf912"
@@ -3797,7 +3797,7 @@
       "checksum": "d5c7d801fa65cd0e60dd6097f0bbb720"
     },
     "modules/communes_py/cours/02-filtrer-selectionner.md": {
-      "checksum": "f92168363ef114f093e7870124d2cb11"
+      "checksum": "9dc11db5ef8d8536f52594cfeddd253c"
     },
     "modules/communes_py/cours/03-calculer-compter.md": {
       "checksum": "a9c80e9bfc39804765ec35337202443d"
@@ -3920,7 +3920,7 @@
       "checksum": "b481a7e94298b51afa1ead53535aac19"
     },
     "modules/communes_py/nl/cours/02-filtrer-selectionner.md": {
-      "checksum": "d2dc730f7e5a52abeddfa07e7ee5fdcf"
+      "checksum": "e566c4c852a91e941a2a7edb51c0e759"
     },
     "modules/communes_py/nl/cours/03-calculer-compter.md": {
       "checksum": "d528affb3627bc6731126104230eae73"
@@ -3980,13 +3980,13 @@
       "checksum": "c61f7e1de789b9dc9e8bd978a0d1efff"
     },
     "modules/communes_py/nl/sources.txt": {
-      "checksum": "be0dc5432cedf17997e09993bd7259d7"
+      "checksum": "b6bde76c90e335b2a086080eaa59158c"
     },
     "modules/entreprises_py/cours/01-mise-en-route.md": {
       "checksum": "46be8e777c579d19df2d788206a9135a"
     },
     "modules/entreprises_py/cours/02-filtrer-selectionner.md": {
-      "checksum": "733494def0b2696ef9993bd5465da9a0"
+      "checksum": "249ecc8e77786c067a0e19937553a8b5"
     },
     "modules/entreprises_py/cours/03-calculer-compter.md": {
       "checksum": "078d5d4dc0a3ca527ff9423aa9b27ad4"

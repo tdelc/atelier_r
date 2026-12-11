@@ -1,12 +1,49 @@
 ---
 titre: Filtrer et sélectionner
-resume: Garder des lignes avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des débuts de code.
+resume: Garder des lignes avec une condition entre crochets ou avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des débuts de code.
 partie: Les bases
 ---
 
-# Garder des lignes : query()
+# Filtrer les lignes selon des conditions
 
-`query()` garde les lignes qui respectent une **condition**, écrite comme une phrase entre guillemets.
+Une condition sur une colonne renvoie une *Series* de booléens (`True` ou `False`, un par ligne). Placée entre crochets après la table, elle garde les lignes **vraies**.
+
+```python
+entreprises[entreprises["emploi"] >= 250]
+```
+
+Pour combiner : `&` (et), `|` (ou), `~` (non), avec **des parenthèses autour de chaque condition**. `.isin([...])` teste l'appartenance à une liste.
+
+```python
+bxl_horeca = entreprises[(entreprises["region"] == "Bruxelles") & (entreprises["section"] == "I")]
+print(bxl_horeca.shape)
+sa_ou_100 = entreprises[(entreprises["forme"] == "SA") | (entreprises["emploi"] >= 100)]
+print(sa_ou_100.shape)
+industrie_construction = entreprises[entreprises["section"].isin(["C", "F"])]
+print(industrie_construction.shape)
+autres = entreprises[~entreprises["section"].isin(["C", "F"])]
+print(autres.shape)
+```
+
+Pour filtrer **et** garder certaines colonnes en une fois : `.loc[lignes, colonnes]`.
+
+```python
+info_com = entreprises.loc[(entreprises["section"] == "J") & (entreprises["emploi"] >= 20),
+                           ["nace", "commune", "emploi", "ca"]]
+info_com.head(3)
+```
+
+::: piege
+Entre deux conditions, `and` et `or` ne marchent pas ici : il faut `&` et `|`. Et sans parenthèses, `entreprises["region"] == "Bruxelles" & entreprises["section"] == "I"` provoque une erreur, car `&` passe avant `==`.
+:::
+
+::: sas
+`WHERE region = 'Bruxelles' and section = 'I';`
+:::
+
+# Une alternative : query()
+
+La même chose s'écrit aussi avec `query()` : la condition est une phrase entre guillemets, sans répéter le nom de la table. C'est plus court et plus proche du `WHERE` de SAS ; la suite du cours l'utilise souvent.
 
 ```python
 entreprises.query("emploi >= 250")
