@@ -10,19 +10,19 @@ format: slide
 ## Réflexion initiale
 
 ::: incremental
-Débat médiatique actuel sur le positionnement idéologique de France Info
-Complément d’enquête contesté sur le pluralisme à CNEWS
-Commision d’enquête sur la neutralité de l’audiovisuel public
+- Débat médiatique actuel sur le positionnement idéologique de France Info
+- Complément d’enquête contesté sur le pluralisme à CNEWS
+- Commision d’enquête sur la neutralité de l’audiovisuel public
 :::
 
 ---
 
-## Réflexion initiale
+## Comment contribuer au débat
 
 ::: incremental
-Est-il possible d’analyser automatiquement et quantitativement les émissions de ces chaînes ?
-Proposition de RSF : analyse des bandeaux
-Projet actuel personnel : analyse des scripts des émissions
+- Est-il possible d'analyser automatiquement et quantitativement les émissions de ces chaînes ?
+- Proposition de RSF : analyse des bandeaux
+- Projet actuel personnel : analyse des scripts des émissions
 :::
 
 ---
@@ -35,7 +35,7 @@ Projet actuel personnel : analyse des scripts des émissions
 - Scripts des émissions accessibles avec les sous-titres automatiques
   - Textes avec erreurs
   - Corrections automatiques difficiles
-- Biais de couverture dans l'analyse possible
+- Biais de couverture dans l'analyse
   - Seulement les émissions diffusées
   - Seulement les playlists proposées
 :::
@@ -45,10 +45,18 @@ Projet actuel personnel : analyse des scripts des émissions
 ## Une récupération en 2025
 
 ::: incremental
-- Trains en période de vacances
-- Deux ordinateurs et cinq navigateurs en parallèle
-- Récupération des prix durant trois mois, six fois par jour
-- Réécriture du code d'extraction durant la récupération
+- Extraction durant 10 jours : 4.450 vidéos (environ 8,5 semaines de contenu)
+- Quatre chaînes d'info : France Info, BFMTV, LCI, CNEWS (Europe 1)
+- Récupération ciblée sur des playlists politiques
+- Traitement des sous-titres par Iramuteq
+:::
+
+---
+
+![Logiciel de lexicométrie iRaMuTeQ](images/iramuteq.png "Logiciel de lexicométrie iRaMuTeQ"){width=60%}
+
+::: note
+Source : https://pratinaud.gitpages.huma-num.fr/iramuteq-website/
 :::
 
 ---
@@ -62,7 +70,7 @@ Code pour le scraping et pour l’analyse lexicométrique : https://github.com/t
 
 ---
 
-![Classification des émissions](images/lexico_emission.png "Classification des émissions"){width=60%}
+![Classification des émissions](images/lexico_emission.png "Classification des émissions"){width=50%}
 
 ::: note
 Pour aller plus loin : https://blogs.mediapart.fr/thomas-delclite/blog/281225/ce-que-disent-les-mots-des-chaines-d-info

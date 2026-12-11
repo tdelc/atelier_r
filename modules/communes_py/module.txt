@@ -10,6 +10,8 @@ objet: communes
 fichier: fichiers/donnees/communes_2026.csv
 separateur: ;
 
+actif: non
+
 libelle: Communes
 titre: Python par la table : les communes belges
 description: Le parcours de référence pour passer de SAS ou d'Excel à Python : chaque leçon part d'un tableau de résultat à obtenir. Filtrer, compter, regrouper, croiser, représenter, puis importer, fusionner, nettoyer et interroger ses fichiers en SQL. Sur les 565 communes belges.

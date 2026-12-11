@@ -1,36 +1,69 @@
 ---
 titre: Qu'est-ce que le webscraping ?
-resume: Transformer des pages web en tableaux de données : l'objectif, les données disponibles sur Internet.
+resume: Plan de la formation, objectifs du webscraping, aspects de recherche et juridique.
 partie: Avant de scraper
 ---
 
 # Le webscraping
 format: slide
 
-## Récupérer ce qui est affiché sur Internet
+::: centre
+Introduction au webscraping
+:::
+
+---
+
+## Le plan de la formation
+
+::: incremental
+0. **Introduction.** Ce qu'est le webscraping, le lien avec la recherche, les aspects techniques et légaux
+1. **Une page statique.** Découvrir le webscraping avec l'extraction d'un site web statique
+2. **Une page dynamique.** Vers les cas plus complexes où les données ne sont pas accessibles directement
+3. **Un page protégée.** Le cas le plus complexe où les protections du site web s'accumulent
+:::
+
+---
+
+## Retours d'expérience
+
+Entre chaque partie, un retour d'expérience avec un cas concret :
+::: incremental
+1. **Le critère de Pareto.** Analyse lexicométrique du choix d'un mot dans un corpus d'articles scientifiques
+2. **Les prix des billets SNCF.** Évolution des tarifs des trains sur la période de Noël
+3. **Les mots des chaînes d’info.** Analyse lexicométrique des thématiques des chaînes d'information en continu
+:::
+
+---
+
+## Objectifs
+
+Deux objectifs à la formation 
+
+::: incremental
+1. **Découvrir** le webscraping, comprendre son principe
+2. **Réaliser** votre premier programme de webscraping
+:::
+
+---
+
+## Définition du webscraping
 
 Le **webscraping** consiste à récupérer des informations accessibles sur Internet pour les transformer en **données exploitables**.
 
 ::: incremental
-- Un programme **navigue** sur Internet, comme vous le feriez avec votre navigateur ;
-- il **collecte** les informations affichées, et parfois remplit des formulaires ;
+- Un programme **navigue** sur Internet, et **collecte** les informations affichées ;
+- il **structure** les informations dans un format exploitable ensuite pour l'analyse ;
 - il le fait **à grande échelle** : des centaines ou des milliers de pages, et autant de fois que nécessaire.
 :::
 
 ---
 
-## Ce que le webscraping ne remplace pas
-
-Les données du web sont abondantes, mais il leur manque souvent l'essentiel : le **contexte**, le « pourquoi » des actions observées.
+## Le lien avec la recherche universitaire
 
 ::: incremental
-- Les traces laissées sur Internet ne disent pas les **motivations** des personnes ;
-- elles ne disent presque rien de leur classe sociale, de leur genre, de leur situation ;
-- le webscraping **complète** les autres méthodes (enquêtes, terrain), il ne s'y substitue pas.
-:::
-
-::: notes
-Insister : on peut utiliser ces données seules, ou pour enrichir d'autres sources. Le cours apprend l'outil, et discute au passage de la pertinence de l'usage.
+- Les données du web sont abondantes, mais il leur manque souvent l'essentiel : le **contexte**, le « pourquoi » des actions observées.
+- Les données du web sont biaisés : tout n'est pas sur Internet ("Twitter n'est pas représentatif du peuple français")
+- Le webscraping **complète** les autres méthodes (enquêtes, terrain), il ne s'y substitue pas.
 :::
 
 ---
@@ -41,7 +74,7 @@ Insister : on peut utiliser ces données seules, ou pour enrichir d'autres sourc
 Les données ciblées doivent être **accessibles légalement**.
 :::
 
-Pas de piratage, pas de contournement : tout ce qu'on collecte est disponible ouvertement sur Internet, librement ou derrière une authentification à laquelle on a droit. Le cadre juridique fait l'objet de la leçon suivante.
+Pas de piratage, pas de contournement : tout ce qu'on collecte est disponible ouvertement sur Internet, librement ou derrière une authentification à laquelle on a droit.
 
 ---
 
@@ -72,6 +105,18 @@ Avant d'écrire la moindre ligne de code, répondez à cette question : **que re
 - Écrire un programme de webscraping est long ; il se justifie pour des extractions de grande ampleur (des milliers de lignes) ou répétées (tous les jours, toutes les semaines).
 :::
 
+---
+
+## Origine des données
+
+Selon la provenance de la données, et son mécanisme de création.
+
+| Type | Exemples | À retenir |
+|---|---|---|
+| **Données** | le nom d'un film, le prix d'un billet, les auteurs d'un article | Ne soyez pas trop économe : une information disponible aisément et liée à votre sujet, collectez-la |
+| **Métadonnées** | la date et l'heure de l'extraction, l'adresse de la page | Indispensables : Internet change, et l'analyse a souvent lieu bien après la collecte |
+| **Texte** | articles, publications, tableaux HTML | La grande majorité du web ; les nombres y sont d'abord du texte, à convertir ensuite |
+| **Images, sons, vidéos** | photos, podcasts | On télécharge le fichier et on range son **nom** dans le tableau |
 ---
 
 ## Format des données
@@ -200,23 +245,4 @@ https://tdelc-atelier-dev.share.connect.posit.cloud/
 L'atelier, lui, n'a **pas accès à Internet**. Les pages utilisées dans le cours ont donc été **copiées** le 7 décembre 2026, et `read_html()` lit ces copies quand vous lui donnez leur adresse. Le code est exactement celui que vous écrirez dans RStudio.
 :::
 
----
 
-## Le plan de la formation
-
-::: incremental
-1. **Une page statique.** Nous découvrons le webscraping avec l'extraction d'un site web statique
-2. **Une page dynamique.** Nous irons vers les cas plus complexes où les données ne sont pas accessibles directement
-3. **Un page protégée.** Nous parlerons du cas le plus complexe où les protections du site web s'accumulent
-:::
-
----
-
-## Le plan de la formation
-
-Entre chaque partie, un retour d'expérience avec un cas concret :
-::: incremental
-1. **Le critère de Pareto.** Analyse lexicométrique du choix d'un mot dans un corpus d'articles scientifiques
-2. **Les prix des billets SNCF.** Évolution des tarifs des trains sur la période de Noël
-3. **Les mots des chaînes d’info.** Analyse lexicométrique des thématiques des chaînes d’info
-:::

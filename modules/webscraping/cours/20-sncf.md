@@ -50,11 +50,12 @@ Nous pouvons ainsi reconstituer une partie de la stratégie tarifaire de la SNCF
 ## Une récupération en 2023
 
 ::: incremental
-- Trains pour la période de noël
+- 503 trains entre Paris et Lille, Lyon, Strasbourg, Rennes et Marseille
+- Période de noël (23/24 décembre), avec comparaison un mois plus tard
 - Un seul ordinateur
-- Perte d'une journée de données à cause d'un chat
 - Récupération des prix durant trois mois, quatre puis une fois par jour
 - Réécriture du code d'extraction durant la récupération
+- Perte d'une journée de données à cause d'un chat
 :::
 
 ---

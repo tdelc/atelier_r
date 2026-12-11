@@ -16,7 +16,7 @@ description: Transformer des pages web en tableaux : lire le code source d'une p
 source: Statbel (statbel.fgov.be) et Wikipédia (fr.wikipedia.org), pages copiées le 7 décembre 2026
 ligne: une actualité de Statbel
 icone: spider
-ordre: 2
+ordre: 1
 nom_lignes: actualités
 
 extras: ENCADRES_PAYS = encadres_pays.csv

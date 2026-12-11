@@ -3508,51 +3508,6 @@
     }
   },
   "files": {
-    "R/compare.R": {
-      "checksum": "6b127d9b4966d370b060d00096774a8d"
-    },
-    "R/content.R": {
-      "checksum": "48751edfa6ebace933622d2ee1f757de"
-    },
-    "R/data.R": {
-      "checksum": "4a947a2a42d3c587fe18cb89da443e67"
-    },
-    "R/i18n.R": {
-      "checksum": "0c862c1c4e2ee9f5da8d44ad69f49905"
-    },
-    "R/mod_accueil.R": {
-      "checksum": "8734ce540549d5628b01318d44971916"
-    },
-    "R/mod_cours.R": {
-      "checksum": "88bb255af72bfeac3e037f28fa8c2417"
-    },
-    "R/mod_dashboard.R": {
-      "checksum": "fd746485c7f4735dde7a9317b02b905d"
-    },
-    "R/mod_decouverte.R": {
-      "checksum": "b13f24e8a5986a2b76dd541c8b216e9c"
-    },
-    "R/mod_exercices.R": {
-      "checksum": "a6e93921c1b6084e3d7d8673a77478d9"
-    },
-    "R/mod_tour.R": {
-      "checksum": "02e8d29b87c4f2829b8c077b56cf0418"
-    },
-    "R/render.R": {
-      "checksum": "7a9fd046a0b542129330c393024fd889"
-    },
-    "R/sandbox.R": {
-      "checksum": "08a4d4fbc7c108ff3b1be1cf8175b0be"
-    },
-    "R/syllabus.R": {
-      "checksum": "1358f43db831f6f46f4cfe03710d85ae"
-    },
-    "R/ui_helpers.R": {
-      "checksum": "669e900bff16f3d6d1bf9df0d44d7973"
-    },
-    "R/viewer.R": {
-      "checksum": "328873d7ebfb1188f23f13bcf9866396"
-    },
     "app.R": {
       "checksum": "2c43f7913c97152a9b1b9c7a11262223"
     },
@@ -3571,14 +3526,14 @@
     "data/CARTE_DEP.rds": {
       "checksum": "845c22382a5d709fba4d251b7a5d7ba7"
     },
-    "data/INFO_DEPARTEMENTS.rds": {
-      "checksum": "5fca7c25b0c086af5c840a12d91f3c79"
-    },
     "data/departements.csv": {
       "checksum": "0a9405a00b13a621153e80c60e0fc065"
     },
     "data/departements.geojson": {
       "checksum": "7999bd8fa3567d938032da52f6a9bfdf"
+    },
+    "data/INFO_DEPARTEMENTS.rds": {
+      "checksum": "5fca7c25b0c086af5c840a12d91f3c79"
     },
     "i18n/glossaire.csv": {
       "checksum": "425b08c8825c54a7d577dd8b9ed34df8"
@@ -4539,6 +4494,51 @@
     },
     "modules/webscraping/pages/wikipedia_italie.html": {
       "checksum": "f5fe2bd9889d537c0924bcb8942b0727"
+    },
+    "R/compare.R": {
+      "checksum": "6b127d9b4966d370b060d00096774a8d"
+    },
+    "R/content.R": {
+      "checksum": "48751edfa6ebace933622d2ee1f757de"
+    },
+    "R/data.R": {
+      "checksum": "4a947a2a42d3c587fe18cb89da443e67"
+    },
+    "R/i18n.R": {
+      "checksum": "0c862c1c4e2ee9f5da8d44ad69f49905"
+    },
+    "R/mod_accueil.R": {
+      "checksum": "8734ce540549d5628b01318d44971916"
+    },
+    "R/mod_cours.R": {
+      "checksum": "88bb255af72bfeac3e037f28fa8c2417"
+    },
+    "R/mod_dashboard.R": {
+      "checksum": "fd746485c7f4735dde7a9317b02b905d"
+    },
+    "R/mod_decouverte.R": {
+      "checksum": "b13f24e8a5986a2b76dd541c8b216e9c"
+    },
+    "R/mod_exercices.R": {
+      "checksum": "a6e93921c1b6084e3d7d8673a77478d9"
+    },
+    "R/mod_tour.R": {
+      "checksum": "02e8d29b87c4f2829b8c077b56cf0418"
+    },
+    "R/render.R": {
+      "checksum": "7a9fd046a0b542129330c393024fd889"
+    },
+    "R/sandbox.R": {
+      "checksum": "08a4d4fbc7c108ff3b1be1cf8175b0be"
+    },
+    "R/syllabus.R": {
+      "checksum": "1358f43db831f6f46f4cfe03710d85ae"
+    },
+    "R/ui_helpers.R": {
+      "checksum": "669e900bff16f3d6d1bf9df0d44d7973"
+    },
+    "R/viewer.R": {
+      "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "www/atelier.css": {
       "checksum": "e3898cd1e3b7e3dde06a2ae97cff90a4"

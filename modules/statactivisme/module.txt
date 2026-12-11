@@ -2,7 +2,7 @@
 # Le nom du dossier est l'identifiant du module.
 
 # Module désactivé : « actif: oui » pour le réactiver.
-actif: oui
+actif: non
 
 # Nom de l'objet R dans le code des étudiants, et fichier de données
 objet: db_nais
