@@ -106,10 +106,13 @@ code_block <- function(code, copy = TRUE, lang = "r") {
 
 render_run <- function(run, show_source = TRUE, copy = FALSE) {
   if (length(run$blocked)) {
-    return(htmltools::div(
-      class = "res-blocked",
-      htmltools::tags$strong(tr("code.non_execute")),
-      htmltools::tags$ul(lapply(run$blocked, htmltools::tags$li))
+    return(htmltools::tagList(
+      if (show_source && nzchar(trimws(run$code %||% ""))) code_block(run$code, copy = copy),
+      htmltools::div(
+        class = "res-blocked",
+        htmltools::tags$strong(tr("code.non_execute")),
+        htmltools::tags$ul(lapply(run$blocked, htmltools::tags$li))
+      )
     ))
   }
   pieces <- list()
@@ -167,13 +170,16 @@ md_box <- function(box, box_buf, render) {
 md_images <- function(html, module, lang) {
   if (!is.null(module)) {
     m <- gregexpr('src="images/[^"]+"', html)
-    regmatches(html, m) <- lapply(regmatches(html, m), function(x) {
-      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", x))
+    regmatches(html, m) <- lapply(regmatches(html, m), function(x) vapply(x, function(src) {
+      f <- utils::URLdecode(sub('^src="images/(.*)"$', "\\1", src))
       sprintf('src="%s"', image_url(module, f, lang))
-    })
+    }, "", USE.NAMES = FALSE))
   }
-  html <- gsub('<p>(<img [^>]*?) title="([^"]*)" />\\s*</p>',
-               '<figure class="md-figure">\\1 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
+  # taille : ![…](images/x.png){width=300} (pixels) ou {width=50%}
+  html <- gsub('(<img [^>]*?) ?/>\\{width=([0-9.]+)(px|%|em)?\\}', '\\1 style="width:\\2\\3" />', html, perl = TRUE)
+  html <- gsub('style="width:([0-9.]+)" />', 'style="width:\\1px" />', html, fixed = FALSE)
+  html <- gsub('<p>(<img [^>]*?) title="([^"]*)"([^>]*?) />\\s*</p>',
+               '<figure class="md-figure">\\1\\3 /><figcaption>\\2</figcaption></figure>', html, perl = TRUE)
   gsub("<img ", '<img class="md-img" loading="lazy" ', html, fixed = TRUE)
 }
 

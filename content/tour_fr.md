@@ -21,7 +21,7 @@ Vous travaillez actuellement sur **{module}** ({titre_module}). Changer de modul
 # 03-dico
 target: #btn_dico
 ## Le dictionnaire des variables
-À tout moment, ce bouton affiche la liste des colonnes des données, leur signification et leurs codes. Gardez le réflexe : une variable ne se devine pas, elle se lit dans la documentation.
+À tout moment, ce bouton affiche la liste des colonnes des données, leur signification et leurs codes. Quand le module a plusieurs tables, chacune a son onglet. Gardez le réflexe : une variable ne se devine pas, elle se lit dans la documentation.
 
 # 04-cours
 tab: cours

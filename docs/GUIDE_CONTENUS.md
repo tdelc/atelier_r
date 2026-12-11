@@ -8,6 +8,7 @@ modules/
     module.txt        description du module (obligatoire)
     BDD_NAIS.rds      les données (.rds ou .csv)
     dictionnaire.csv  dictionnaire des variables (facultatif)
+    dictionnaires/    un dictionnaire par table complémentaire (facultatif, §8)
     cours/            une leçon par fichier .md (facultatif)
     decouverte.md     les pistes de découverte (facultatif)
     exercices.md      les exercices (facultatif)
@@ -242,7 +243,11 @@ Placez l'image dans le dossier **`images/`** du module, puis citez-la dans n'imp
 
 - Le texte entre crochets décrit l'image (lu par les lecteurs d'écran, affiché si l'image manque).
 - Le texte entre guillemets, facultatif, devient la **légende** sous l'image, quand l'image est seule dans son paragraphe.
-- L'image est réduite à la largeur de la carte ou de la diapositive. Pour la rendre plus petite : `<img src="images/provinces.png" alt="Carte" width="300">`.
+- L'image est réduite à la largeur de la carte ou de la diapositive. Pour choisir sa taille, ajoutez `{width=…}` juste après, sans espace : `{width=300}` (en pixels) ou `{width=50%}` (de la largeur de la carte). La légende est conservée :
+
+  ```markdown
+  ![Carte des provinces](images/provinces.png "Source : Statbel, 2026"){width=60%}
+  ```
 - Une version traduite se place dans `nl/images/`, sous **le même nom** ; sinon l'image française est utilisée.
 - Formats : `.png`, `.jpg`, `.svg`, `.gif`. Évitez les espaces et accents dans les noms de fichiers.
 - `Rscript tests/test_modules.R` signale toute image citée mais absente.
@@ -539,6 +544,20 @@ Pensez à la mémoire : chaque table est chargée une fois pour tous les étudia
 
 ---
 
+### Des pages web, pour le webscraping
+
+Le bac à sable n'a pas accès à Internet. Pour un cours de webscraping, on copie les pages utilisées dans un dossier **`pages/`** du module, avec un fichier `index.csv` qui fait le lien entre chaque adresse et sa copie :
+
+```
+modules/webscraping/pages/
+  index.csv                   url,fichier,capture
+  statbel_nouvelles_0.html
+  wikipedia_france.html
+  …
+```
+
+Dans le code des étudiants, `read_html("https://statbel.fgov.be/fr/nouvelles")` lit alors la copie ; `read_html()` accepte aussi du HTML écrit dans un texte (`read_html("<ul><li>a</li></ul>")`). Toute autre adresse, et tout fichier, sont refusés avec un message ; `pages_disponibles()` liste les adresses copiées, et `Sys.sleep()` n'attend pas. Les copies se refont avec un script, qui retire scripts, menus et images pour alléger les pages : voir `data-raw/capturer_pages_webscraping.R`. Ajoutez une pause entre deux requêtes, et vérifiez que le site autorise la copie (leçon « Le cadre juridique »).
+
 ## 7. Le Viewer (tableaux gt)
 
 Dans RStudio, un tableau gt ne s'affiche pas dans la console mais dans le **Viewer**. L'atelier fait de même : dès qu'une commande **affiche** un tableau gt, il apparaît sous le code, dans un cadre blanc à la place du texte de la console. Cela vaut **partout, sans aucun réglage** : leçons, pistes de découverte, exercices (énoncé et correction) et code libre des étudiants.
@@ -566,6 +585,17 @@ EXPORT1 |>
 ## 8. Le dictionnaire et la visite guidée
 
 - **Dictionnaire** : `modules/<id>/dictionnaire.csv`, quatre colonnes (`variable,libelle,type,modalites`). Les valeurs contenant une virgule s'écrivent entre guillemets.
+- **Plusieurs tables dans un module** : un dictionnaire par table supplémentaire, dans `modules/<id>/dictionnaires/<table>.csv`, avec les mêmes quatre colonnes. Le nom du fichier est le nom de la table tel que les étudiants l'écrivent (`pop_sexe.csv`). Les premières lignes commençant par `#` décrivent la table (ce qu'est une ligne, la source…) :
+
+  ```
+  # Les mêmes chiffres que communes, en format long : une ligne par commune et par sexe.
+  # Source : Statbel, population au 1er janvier 2026.
+  variable,libelle,type,modalites
+  sexe,Sexe,Texte,"H = hommes, F = femmes"
+  ```
+
+  La fenêtre « Dictionnaire » montre alors un onglet par table, et le syllabus une section par table. Pour un module R, les tables de `extras:` sans fichier reçoivent un dictionnaire minimal (noms et types des colonnes). Exemple : `modules/communes_py/dictionnaires/`.
+- **Traduction** : `<langue>/dictionnaires/` **remplace** les dictionnaires français de ce dossier (les tables peuvent y porter un autre nom, comme `bevolking_geslacht` pour `pop_sexe`). Sans ce dossier, les dictionnaires français sont affichés.
 - **Visite guidée** : `content/tour_fr.md` (et `tour_nl.md`, `tour_en.md`). Une étape par titre `#`, avec `tab:` (l'onglet à ouvrir : `accueil`, `cours`, `decouverte`, `exercices`, `dashboard`) et `target:` (un sélecteur CSS de l'élément à entourer, facultatif ; si l'élément n'est pas visible, la bulle s'affiche au centre). `##` donne le titre de la bulle, le reste est du markdown. Dans le texte, `{module}`, `{titre_module}`, `{liste_modules}`, `{nb_modules}` et `{titre_app}` sont remplacés par le module choisi, son titre, la liste et le nombre des modules, et le nom de l'atelier. L'étape dont `tab:` est `dashboard` est sautée quand il n'y a pas de tableau de bord. Le fichier est relu à chaque lancement de la visite : pas besoin de redémarrer.
 
 ---

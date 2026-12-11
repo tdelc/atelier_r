@@ -1,7 +1,7 @@
 # Empreinte du fichier français au moment de la traduction (ne pas modifier :
 # python tests/test_traductions.py --marquer <langue> <module> <fichier>)
 cours/01-mise-en-route.md: c2dd9b63642a
-cours/02-filtrer-selectionner.md: 51e4911cbcb9
+cours/02-filtrer-selectionner.md: 09e033f9dbcd
 cours/03-calculer-compter.md: b26b31da96f1
 cours/04-explorer-variable.md: 59560e074ada
 cours/05-par-groupe.md: f507b4a2d340
@@ -17,6 +17,6 @@ cours/14-nettoyer.md: c5c3dee82be1
 cours/15-sql-duckdb.md: 37c8fa642075
 cours/16-boucles-fonctions.md: 63c4a982a52c
 decouverte.md: dc964a22ce08
-dictionnaire.csv: 3bb56b8e49d0
+dictionnaire.csv: 6c54bcaf24ea
 exercices.md: 70feaf6edf7c
 module.txt: 810420fd3cde

@@ -1,0 +1,9 @@
+# Dezelfde cijfers als gemeenten, in lang formaat: één rij per gemeente en per geslacht (1 130 rijen).
+# Bron: Statbel, bevolking op 1 januari 2026. Vooraf geladen in het atelier, net als gemeenten.
+variable,libelle,type,modalites
+nis_code,"NIS-code (ook REFNIS-code) van de gemeente",Tekst,"5 cijfers: het eerste geeft de provincie aan, de eerste twee het arrondissement. Bv. 62063 = Luik"
+gemeente,Naam van de gemeente in het Nederlands,Tekst,565 gemeenten op 1 januari 2026
+provincie,Provincie,Tekst,"10 provincies, plus Brussel-Hoofdstad, dat tot geen enkele provincie behoort"
+gewest,Gewest,Tekst,"Brussel, Vlaanderen, Wallonië"
+geslacht,Geslacht,Tekst,"M = mannen, V = vrouwen"
+bevolking,Bevolking van de gemeente voor dit geslacht op 1 januari 2026,Numeriek (geheel getal),"De som van de twee rijen van een gemeente geeft de kolom totaal van gemeenten"

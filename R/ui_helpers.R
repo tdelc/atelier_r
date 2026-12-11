@@ -79,26 +79,35 @@ side_list <- function(input_id, items, active = NULL) {
 
 # Fenêtre « Dictionnaire des variables »
 dico_modal <- function(module) {
-  B <- info(module)
-  d <- B$dico
+  ds <- module_dicos(module)
   shiny::modalDialog(
-    title = tr("dico.titre", objet = B$objet),
+    title = if (length(ds) == 1) tr("dico.titre", objet = ds[[1]]$nom) else tr("dico.titre_n", n = length(ds)),
     size = "l", easyClose = TRUE, footer = shiny::modalButton(tr("commun.fermer")),
-    htmltools::p(class = "text-muted",
-                 tr("dico.intro", titre = B$titre, source = B$source, ligne = B$ligne)),
-    htmltools::tags$table(
-      class = "table table-sm dico-table",
-      htmltools::tags$thead(htmltools::tags$tr(
-        htmltools::tags$th(tr("dico.variable")), htmltools::tags$th(tr("dico.contenu")),
-        htmltools::tags$th(tr("dico.type")), htmltools::tags$th(tr("dico.modalites")))),
-      htmltools::tags$tbody(lapply(seq_len(nrow(d)), function(i) {
-        htmltools::tags$tr(
-          htmltools::tags$td(htmltools::tags$code(d$variable[i])),
-          htmltools::tags$td(d$libelle[i]),
-          htmltools::tags$td(class = "text-muted", d$type[i]),
-          htmltools::tags$td(d$modalites[i]))
-      }))
-    )
+    if (length(ds) == 1) dico_bloc(ds[[1]])
+    else do.call(bslib::navset_pill, unname(lapply(ds, function(x)
+      bslib::nav_panel(htmltools::tags$code(x$nom), htmltools::div(class = "pt-3", dico_bloc(x))))))
+  )
+}
+
+# Description d'une table et tableau de ses variables
+dico_bloc <- function(x) htmltools::tagList(
+  if (nzchar(x$description)) htmltools::p(class = "text-muted", x$description),
+  dico_table(x$dico))
+
+# Tableau des variables (fenêtre « Dictionnaire » et syllabus)
+dico_table <- function(d) {
+  htmltools::tags$table(
+    class = "table table-sm dico-table",
+    htmltools::tags$thead(htmltools::tags$tr(
+      htmltools::tags$th(tr("dico.variable")), htmltools::tags$th(tr("dico.contenu")),
+      htmltools::tags$th(tr("dico.type")), htmltools::tags$th(tr("dico.modalites")))),
+    htmltools::tags$tbody(lapply(seq_len(nrow(d)), function(i) {
+      htmltools::tags$tr(
+        htmltools::tags$td(htmltools::tags$code(d$variable[i])),
+        htmltools::tags$td(d$libelle[i]),
+        htmltools::tags$td(class = "text-muted", d$type[i]),
+        htmltools::tags$td(d$modalites[i]))
+    }))
   )
 }
 
@@ -207,3 +216,8 @@ ASSETS_VERSION <- local({
   substr(unname(tools::md5sum(tmp)), 1, 8)
 })
 asset <- function(f) paste0(f, "?v=", ASSETS_VERSION)
+
+# Bouton de la barre du haut : icône et libellé (libellé masqué sur écran moyen)
+bouton_nav <- function(id, ic, libelle, titre = libelle)
+  shiny::actionButton(id, htmltools::tagList(shiny::icon(ic), htmltools::span(class = "btn-nav-txt", libelle)),
+                      class = "btn-sm btn-nav", title = titre)

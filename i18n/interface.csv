@@ -113,6 +113,7 @@ accueil.selectionnee,Module sélectionné,Geselecteerde module,Selected module
 accueil.modules1,Un module,Eén module,One module
 accueil.modulesN,{n} modules,{n} modules,{n} modules
 dico.titre,Dictionnaire des variables — {objet},Woordenboek van de variabelen — {objet},Variable dictionary — {objet}
+dico.titre_n,Dictionnaires des variables — {n} tables,Woordenboeken van de variabelen — {n} tabellen,Variable dictionaries — {n} tables
 dico.intro,{titre}. Source : {source}. Une ligne = {ligne}.,{titre}. Bron: {source}. Eén rij = {ligne}.,{titre}. Source: {source}. One row = {ligne}.
 dico.variable,Variable,Variabele,Variable
 dico.contenu,Contenu,Inhoud,Content
@@ -200,3 +201,17 @@ diapo.notes,Notes,Notities,Notes
 diapo.notes_aide,Notes de l'orateur (N),Sprekersnotities (N),Speaker notes (N)
 diapo.plein_ecran,Plein écran (F),Volledig scherm (F),Full screen (F)
 diapo.notes_titre,Notes de l'orateur,Sprekersnotities,Speaker notes
+syllabus.bouton,Syllabus,Syllabus,Syllabus
+syllabus.titre_bouton,"Télécharger tout le module (leçons, diapositives, exercices, pistes, corrections) dans un document imprimable","De hele module downloaden (lessen, dia's, oefeningen, sporen, oplossingen) in een afdrukbaar document","Download the whole module (lessons, slides, exercises, tracks, solutions) as a printable document"
+syllabus.prepare,Préparation du syllabus…,Syllabus wordt voorbereid…,Preparing the syllabus…
+syllabus.lecon,Leçon {n},Les {n},Lesson {n}
+syllabus.sommaire,Sommaire,Inhoud,Contents
+syllabus.depart,Code de départ,Startcode,Starting code
+syllabus.corrections,Annexe A · Corrections des exercices,Bijlage A · Oplossingen van de oefeningen,Appendix A · Exercise solutions
+syllabus.dictionnaire,Annexe B · Dictionnaire des variables,Bijlage B · Woordenboek van de variabelen,Appendix B · Variable dictionary
+syllabus.genere,document généré le {date},document aangemaakt op {date},document generated on {date}
+syllabus.imprimer,Pour obtenir un PDF : Fichier › Imprimer › Enregistrer au format PDF (ce cadre n'apparaît pas à l'impression).,Voor een pdf: Bestand › Afdrukken › Opslaan als pdf (dit kader wordt niet afgedrukt).,To get a PDF: File › Print › Save as PDF (this box is not printed).
+syllabus.diapo,Diapositive,Dia,Slide
+js.syllabus_python,Syllabus : exécution du code Python ({i} / {n})…,Syllabus: Python-code wordt uitgevoerd ({i} / {n})…,Syllabus: running the Python code ({i} / {n})…
+js.syllabus_images,Syllabus : intégration des images et des tableaux…,Syllabus: afbeeldingen en tabellen worden ingevoegd…,Syllabus: embedding images and tables…
+js.syllabus_pret,Syllabus téléchargé : ouvrez-le dans votre navigateur pour l'imprimer en PDF.,Syllabus gedownload: open het in je browser om het als pdf af te drukken.,Syllabus downloaded: open it in your browser to print it as a PDF.

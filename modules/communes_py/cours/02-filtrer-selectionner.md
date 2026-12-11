@@ -1,10 +1,48 @@
 ---
 titre: Filtrer et sélectionner
-resume: Garder certaines lignes avec query(), certaines colonnes avec [[...]] ; combiner les conditions.
+resume: Garder certaines lignes avec une condition entre crochets ou avec query(), certaines colonnes avec [[...]] ; combiner les conditions.
 partie: Les bases
 ---
 
-# query() : garder les lignes qui respectent une condition
+# Filtrer les lignes selon des conditions
+
+Une condition sur une colonne renvoie une *Series* de booléens (`True` ou `False`, un par ligne). Placée entre crochets après la table, elle garde les lignes **vraies**.
+
+Quelles sont les communes de plus de 100 000 habitants ?
+
+```python
+communes[communes["total"] > 100000]
+```
+
+Pour combiner : `&` (et), `|` (ou), `~` (non), avec **des parenthèses autour de chaque condition**. `.isin([...])` teste l'appartenance à une liste.
+
+```python
+wallonie = communes[(communes["region"] == "Wallonie") & (communes["total"] > 50000)]
+print(wallonie.shape)
+villes = communes[communes["commune"].isin(["Liège", "Namur", "Charleroi", "Mons"])]
+print(villes.shape)
+hors_flandre = communes[~(communes["region"] == "Flandre")]
+print(hors_flandre.shape)
+```
+
+Pour filtrer **et** garder certaines colonnes en une fois : `.loc[lignes, colonnes]`.
+
+```python
+communes.loc[(communes["province"] == "Liège") & (communes["total"] > 30000),
+             ["commune", "total"]]
+```
+
+::: piege
+Entre deux conditions, `and` et `or` ne marchent pas ici : il faut `&` et `|`. Et sans parenthèses, `communes["region"] == "Wallonie" & communes["total"] > 50000` provoque une erreur, car `&` passe avant `==`.
+:::
+
+::: sas
+`WHERE region = 'Wallonie' and total > 50000;`
+:::
+
+# Une alternative : query()
+
+La même chose s'écrit aussi avec `.query()` : la condition est une phrase entre guillemets, sans répéter le nom de la table.
 
 Quelles sont les communes de plus de 100 000 habitants ?
 
@@ -14,6 +52,10 @@ communes.query("total > 100000")
 
 ::: usage
 `.query("condition")` garde les lignes pour lesquelles la condition est **vraie**. La condition s'écrit entre guillemets, avec les noms des colonnes.
+:::
+
+::: note
+Les deux écritures donnent le même résultat. `query()` est plus courte et plus proche du `WHERE` de SAS : la suite du cours l'utilise souvent. Les crochets, eux, marchent partout et sont très répandus dans le code trouvé en ligne : il faut savoir lire les deux.
 :::
 
 ::: sas
@@ -138,24 +180,6 @@ Les étapes s'enchaînent : les communes de la province de Liège de plus de 30 
  .query("province == 'Liège' and total > 30000")
  [["commune", "total"]])
 ```
-
-# Une autre écriture du filtre, très répandue
-
-Dans le code trouvé en ligne, vous verrez souvent une autre écriture : une condition sur une colonne, entre crochets.
-
-```python
-communes[communes["total"] > 100000][["commune", "total"]]
-```
-
-Plusieurs conditions s'écrivent alors avec `&` (et), `|` (ou), et **des parenthèses autour de chaque condition** :
-
-```python
-communes[(communes["region"] == "Wallonie") & (communes["total"] > 50000)]
-```
-
-::: note
-Les deux écritures donnent le même résultat. Dans ce cours, on préfère `query()`, plus lisible et plus proche du `WHERE` de SAS. Mais il faut savoir lire l'autre.
-:::
 
 # Des conditions sur le texte
 

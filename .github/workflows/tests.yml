@@ -1,5 +1,5 @@
 # Les tests de l'atelier, à chaque push et à chaque merge sur main, dev,
-# python et r, et sur chaque pull request vers ces branches. Sur python et r,
+# python et r, et sur chaque pull request vers ces branches. Sur dev, python et r,
 # on vérifie aussi que manifest.json est à jour. Le détail : README.
 name: Tests
 
@@ -48,6 +48,8 @@ jobs:
             any::commonmark
             any::jsonlite
             any::htmltools
+            any::rvest
+            any::purrr
             any::giscoR
             any::sf
       - name: Modules et dashboards
@@ -62,7 +64,7 @@ jobs:
         continue-on-error: true
         run: Rscript tests/test_contenus.R
       - name: manifest.json à jour (branches de déploiement)
-        if: contains(fromJSON('["python", "r"]'), github.ref_name) || contains(fromJSON('["python", "r"]'), github.base_ref)
+        if: contains(fromJSON('["dev", "python", "r"]'), github.ref_name) || contains(fromJSON('["dev", "python", "r"]'), github.base_ref)
         run: Rscript deploiement/manifest.R --verifier
 
   python:
@@ -111,6 +113,8 @@ jobs:
             any::commonmark
             any::jsonlite
             any::htmltools
+            any::rvest
+            any::purrr
       - uses: actions/setup-node@v5
         with:
           node-version: 22

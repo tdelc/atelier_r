@@ -7,5 +7,3 @@ gewest,Gewest,Tekst,"Brussel, Vlaanderen, Wallonië"
 mannen,Aantal mannen dat op 1 januari 2026 in de gemeente woont,Numeriek (geheel getal),
 vrouwen,Aantal vrouwen dat op 1 januari 2026 in de gemeente woont,Numeriek (geheel getal),
 totaal,Totale bevolking van de gemeente op 1 januari 2026,Numeriek (geheel getal),mannen + vrouwen
-geslacht,"Tabel bevolking_geslacht: geslacht",Tekst,"M = mannen, V = vrouwen"
-bevolking,"Tabel bevolking_geslacht: bevolking van de gemeente voor dit geslacht",Numeriek (geheel getal),

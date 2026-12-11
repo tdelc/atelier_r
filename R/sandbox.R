@@ -46,13 +46,17 @@ SANDBOX_ALLOWED <- list(
   ),
   tidyr     = c("pivot_wider", "pivot_longer", "replace_na", "drop_na", "fill",
                 "separate", "unite"),
-  tibble    = c("tibble", "as_tibble"),
+  tibble    = c("tibble", "as_tibble", "add_row"),
   lubridate = c("year", "month", "day", "wday", "yday", "week", "isoweek",
-                "quarter", "ymd", "dmy", "make_date", "floor_date", "as_date"),
+                "quarter", "ymd", "dmy", "make_date", "floor_date", "as_date", "now"),
   stringr   = c("str_detect", "str_sub", "str_replace", "str_replace_all",
                 "str_to_upper", "str_to_lower", "str_length", "str_pad",
                 "str_c", "str_starts", "str_ends", "str_to_title", "str_remove",
-                "str_remove_all", "str_trim"),
+                "str_remove_all", "str_trim", "str_squish", "str_extract"),
+  purrr     = c("map", "map_df", "map_dfr", "map_chr", "map_dbl", "map_int", "map_lgl"),
+  # webscraping : read_html() lit les copies des pages (voir sandbox_read_html)
+  rvest     = c("html_element", "html_elements", "html_text", "html_text2", "html_attr",
+                "html_attrs", "html_table", "html_name", "html_children"),
   forcats   = c("fct_reorder", "fct_infreq", "fct_rev", "fct_relevel",
                 "fct_recode", "fct_lump_n"),
   scales    = c("percent", "comma", "label_percent", "label_number",
@@ -78,7 +82,7 @@ SANDBOX_ALLOWED <- list(
     "as.character", "as.factor", "as.logical", "factor", "levels", "nlevels",
     "as.Date", "format", "colSums", "colMeans", "rowSums", "rowMeans",
     "seq_len", "seq_along", "setdiff", "intersect", "union", "unlist",
-    "identity", "invisible", "set.seed", "sample", "tabulate"
+    "identity", "invisible", "set.seed", "sample", "tabulate", "character", "numeric"
   ),
   stats    = c("median", "sd", "var", "quantile", "weighted.mean", "cor",
                "IQR", "mad", "chisq.test", "t.test", "addmargins", "reorder"),
@@ -130,7 +134,42 @@ sandbox_join <- function(fun, mutating = TRUE) {
     do.call(fun, c(list(x, y), args))
   }
 }
+# Webscraping sans Internet : read_html() lit les copies des pages d'un module
+# (modules/<id>/pages/index.csv : url, fichier, capture) ou du HTML écrit dans
+# le code. Toute autre adresse est refusée.
+SANDBOX_PAGES <- new.env()
+
+sandbox_pages_register <- function(dir) {
+  idx <- utils::read.csv(file.path(dir, "index.csv"), stringsAsFactors = FALSE, encoding = "UTF-8")
+  for (i in seq_len(nrow(idx)))
+    assign(sub("/+$", "", idx$url[i]), list(url = idx$url[i], capture = idx$capture[i],
+                                            fichier = normalizePath(file.path(dir, idx$fichier[i]))),
+           envir = SANDBOX_PAGES)
+}
+
+sandbox_read_html <- function(x, ...) {
+  if (inherits(x, "xml_node")) return(x)
+  if (!is.character(x) || length(x) != 1 || is.na(x))
+    stop("read_html() attend une adresse (un texte) ou du code HTML.", call. = FALSE)
+  if (grepl("<", x, fixed = TRUE)) return(xml2::read_html(x))
+  p <- SANDBOX_PAGES[[sub("/+$", "", trimws(x))]]
+  if (is.null(p))
+    stop(sprintf(paste("L'atelier n'a pas accès à Internet : read_html() y lit des copies des pages du cours,",
+                       "et « %s » n'en fait pas partie. La liste : pages_disponibles()."), x), call. = FALSE)
+  xml2::read_html(p$fichier, encoding = "UTF-8")
+}
+
+sandbox_pages_disponibles <- function() {
+  p <- as.list(SANDBOX_PAGES)
+  tibble::tibble(url = vapply(p, `[[`, "", "url"), capture = vapply(p, `[[`, "", "capture")) |>
+    dplyr::distinct() |> dplyr::arrange(url)
+}
+
 SANDBOX_WRAPPERS <- list(
+  read_html  = sandbox_read_html,
+  pages_disponibles = sandbox_pages_disponibles,
+  # pas d'attente : les pages sont des copies, et le calcul est limité à 15 s
+  Sys.sleep  = function(time) invisible(NULL),
   left_join  = sandbox_join(dplyr::left_join),
   inner_join = sandbox_join(dplyr::inner_join),
   right_join = sandbox_join(dplyr::right_join),
@@ -204,6 +243,7 @@ sandbox_function_names <- function() {
 sandbox_build_funs_env <- function() {
   env <- new.env(parent = emptyenv())
   lst <- c(SANDBOX_ALLOWED, list(ggplot2 = sandbox_ggplot_names()))
+  manquantes <- character()   # fonction -> paquet absent ou trop ancien
 
   for (pkg in names(lst)) {
     for (fn in lst[[pkg]]) {
@@ -211,7 +251,7 @@ sandbox_build_funs_env <- function() {
       obj <- tryCatch(getExportedValue(pkg, fn), error = function(e) NULL)
       if (is.null(obj) && pkg == "base") obj <- get0(fn, envir = baseenv())
       if (is.null(obj)) {
-        warning("Fonction introuvable pour le bac à sable : ", pkg, "::", fn)
+        manquantes[fn] <- pkg
         next
       }
       assign(fn, obj, envir = env)
@@ -222,6 +262,13 @@ sandbox_build_funs_env <- function() {
   for (nm in names(SANDBOX_VALUES)) assign(nm, SANDBOX_VALUES[[nm]], envir = env)
 
   lockEnvironment(env, bindings = TRUE)
+  if (length(manquantes)) {
+    paquets <- unique(manquantes)
+    warning("Bac à sable : paquet(s) absent(s) ou trop ancien(s) : ", paste(paquets, collapse = ", "),
+            " (", paste(names(manquantes), collapse = ", "), "). Installez-les : install.packages(c(",
+            paste0('"', paquets, '"', collapse = ", "), ")), puis relancez l'application.", call. = FALSE)
+  }
+  attr(env, "manquantes") <- manquantes
   env
 }
 
@@ -348,6 +395,10 @@ sandbox_check <- function(code, env = NULL) {
                       if (exists("MODULES") && length(MODULES)) paste(modules_objets(), collapse = ", ") else "BDD_…"))
         } else if (fn %in% c("while", "repeat")) {
           add(sprintf("La boucle %s n'est pas autorisée dans l'atelier : utilisez une boucle for, dont le nombre de tours est connu.", fn))
+        } else if (fn %in% names(attr(SANDBOX$funs_env, "manquantes"))) {
+          pkg <- attr(SANDBOX$funs_env, "manquantes")[[fn]]
+          add(sprintf(paste("%s() vient du paquet %s, qui n'est pas installé (ou est trop ancien) sur le serveur de",
+                            "l'atelier. À installer par l'administrateur·rice : install.packages(\"%s\")."), fn, pkg, pkg))
         } else if (!fn %in% allowed) {
           add(sprintf("La fonction %s() n'est pas disponible dans l'atelier (voir la liste des fonctions autorisées).", fn))
         } else {
@@ -466,7 +517,7 @@ sandbox_run <- function(code, env, check = TRUE, plot_width = 7,
     probs <- sandbox_check(code, env)
     if (length(probs))
       return(list(ok = FALSE, blocked = probs, items = list(), value = NULL,
-                  seconds = 0))
+                  seconds = 0, code = code))
   }
   if (!nzchar(trimws(code)))
     return(list(ok = TRUE, blocked = character(), items = list(),

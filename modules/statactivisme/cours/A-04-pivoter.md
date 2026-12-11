@@ -112,4 +112,4 @@ bdd_poverty |>
 | `fmt_percent(columns, decimals, locale)` | affiche 0,679 en « 67,9 % » |
 :::
 
-Remarquez que nous avons utiliser `select()` pour forcer l'ordre des colonnes, et `mutate()` pour modifier des colonnes, nous reviendrons sur cette modification de variables dans la leçon XX.
+Remarquez que nous avons utiliser `select()` pour forcer l'ordre des colonnes, et `mutate()` pour modifier des colonnes, nous reviendrons sur cette modification de variables dans la leçon sur la diffusion des stats.

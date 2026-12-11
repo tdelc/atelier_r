@@ -9,7 +9,7 @@ Application Shiny (bslib) pour apprendre l'analyse de données avec R ou Python,
 | **Exercices** | Des questions en cinq niveaux, avec indice, vérification automatique du résultat et correction commentée |
 | **Dashboard** | Un tableau de bord interactif dont chaque graphique montre son code (facultatif) |
 
-S'y ajoutent une visite guidée, un dictionnaire des variables, un sélecteur de module et trois langues (français, néerlandais, anglais).
+S'y ajoutent une visite guidée, un dictionnaire des variables, un sélecteur de module, trois langues (français, néerlandais, anglais) et un **syllabus** : le bouton du même nom télécharge tout le module dans un fichier HTML autonome (leçons et diapositives avec leurs résultats, exercices, pistes, corrections et dictionnaire en annexe), à imprimer en PDF depuis le navigateur.
 
 Modules livrés :
 
@@ -21,6 +21,7 @@ Modules livrés :
 | `communes_be` | Python | Support d'origine, en cinq demi-journées (FR, NL) | Statbel |
 | `naissances`, `meteo` | R | Le cours tidyverse | INSEE, Meteostat |
 | `statactivisme` | R | Lire et produire des statistiques pour l'action militante (en cours d'écriture) | Eurostat |
+| `webscraping` | R | Le webscraping avec rvest : 12 leçons, 19 exercices, d'après le cours RPubs (2026) | Statbel, Wikipédia (copies des pages) |
 
 Les données fictives sont produites par `data-raw/preparer_entreprises_py.py` et `data-raw/preparer_citoyens_py.py` (graines fixes : elles se régénèrent à l'identique).
 
@@ -29,7 +30,7 @@ Les données fictives sont produites par `data-raw/preparer_entreprises_py.py` e
 ```r
 install.packages(c("shiny", "bslib", "dplyr", "tidyr", "readr", "ggplot2", "lubridate",
                    "stringr", "forcats", "scales", "plotly", "shinyAce", "gt", "eurostat",
-                   "evaluate", "commonmark", "jsonlite", "htmltools"))
+                   "evaluate", "commonmark", "jsonlite", "htmltools", "rvest", "purrr"))
 shiny::runApp("atelier_r")
 ```
 
@@ -51,6 +52,7 @@ modules/
     module.txt        description : objet R, fichier, titre, source…
     BDD_NAIS.rds      les données (.rds ou .csv)
     dictionnaire.csv  dictionnaire des variables     (facultatif)
+    dictionnaires/    un dictionnaire par autre table (facultatif)
     cours/01-….md     une leçon par fichier           (facultatif)
     decouverte.md     les pistes de découverte        (facultatif)
     exercices.md      les exercices                   (facultatif)
@@ -112,7 +114,7 @@ Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisé
 
 | Branche | Rôle | `atelier.txt` |
 |---|---|---|
-| `dev` | version de travail : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
+| `dev` | version de travail, aussi déployée : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
 | `python` | déploiement des cours Python | `langages: python` |
 | `r` | déploiement des cours R | `langages: r` |
 | `main` | ancienne version, conservée telle quelle | |
@@ -126,7 +128,7 @@ Rscript deploiement/manifest.R
 git commit -am "manifest" && git push
 ```
 
-Seuls `atelier.txt` et `manifest.json` diffèrent d'une branche à l'autre : ne les modifiez pas sur `dev`, et le report ne crée pas de conflit. `deploiement/manifest.R` ne liste que les fichiers des modules chargés, avec les paquets et la version de R **de votre poste** : lancez-le là où l'application fonctionne. Sur `python` et `r`, les tests GitHub échouent si le manifest n'est plus à jour.
+Seuls `atelier.txt` et `manifest.json` diffèrent d'une branche à l'autre. `deploiement/manifest.R` ne liste que les fichiers des modules chargés, avec les paquets et la version de R **de votre poste** : lancez-le là où l'application fonctionne, **après chaque ajout de fichier ou de paquet**. Sur `dev`, `python` et `r`, les tests GitHub échouent si le manifest n'est plus à jour. Lors d'un report de `dev`, `manifest.json` peut entrer en conflit : gardez celui de la branche (`git checkout --ours manifest.json`), puis régénérez-le.
 
 Un paquet utilisé sans `library()` ni `paquet::fonction()` (par exemple via la liste du bac à sable) n'est pas détecté par le manifest : déclarez-le dans un fichier `dependances.R` du module (voir `modules/statactivisme/`).
 
@@ -146,6 +148,7 @@ R/mod_*.R           un module Shiny par volet (accueil, cours, découverte, exer
 R/sandbox.R         exécution sécurisée du code R
 R/compare.R         vérification automatique des exercices R
 R/render.R          coloration syntaxique, résultats, markdown et encadrés
+R/syllabus.R        le syllabus d'un module (fichier HTML imprimable)
 R/viewer.R          le Viewer (tableaux gt)
 R/i18n.R            langues de l'interface
 R/ui_helpers.R      éléments d'interface partagés

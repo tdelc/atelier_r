@@ -7,5 +7,3 @@ region,Région,Texte,"Bruxelles, Flandre, Wallonie"
 hommes,Nombre d'hommes résidant dans la commune au 1er janvier 2026,Numérique (entier),
 femmes,Nombre de femmes résidant dans la commune au 1er janvier 2026,Numérique (entier),
 total,Population totale de la commune au 1er janvier 2026,Numérique (entier),hommes + femmes
-sexe,"Table pop_sexe : sexe",Texte,"H = hommes, F = femmes"
-population,"Table pop_sexe : population de la commune pour ce sexe",Numérique (entier),

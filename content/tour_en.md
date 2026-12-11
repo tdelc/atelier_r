@@ -22,7 +22,7 @@ You are currently working in **{module}** ({titre_module}). Changing the module 
 # 03-dico
 target: #btn_dico
 ## The variable dictionary
-At any time, this button shows the list of the dataset's columns, their meaning and their codes. Keep the habit: a variable is not guessed, it is read in the documentation.
+At any time, this button shows the list of the dataset's columns, their meaning and their codes. When the module has several tables, each one has its own tab. Keep the habit: a variable is not guessed, it is read in the documentation.
 
 # 04-cours
 tab: cours

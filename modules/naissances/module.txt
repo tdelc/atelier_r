@@ -12,7 +12,7 @@ description: Le cours R d'origine : filtrer, compter, regrouper, croiser et repr
 source: INSEE, fichier détail de l'état civil
 ligne: une naissance
 icone: baby
-ordre: 1
+ordre: 2
 
 # Pied de la carte d'accueil
 nom_lignes: naissances

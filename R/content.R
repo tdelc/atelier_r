@@ -203,7 +203,9 @@ read_tour <- function(path) {
   })
 }
 
-read_dictionary <- function(path) {
+read_dictionary <- function(path, text = NULL) {
+  if (!is.null(text))
+    return(utils::read.csv(text = text, stringsAsFactors = FALSE, check.names = FALSE, encoding = "UTF-8"))
   utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8",
                   fileEncoding = "UTF-8", check.names = FALSE)
 }

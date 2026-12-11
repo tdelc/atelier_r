@@ -1,0 +1,24 @@
+# ============================================================================
+# Module « webscraping » : introduction au webscraping avec R (rvest), d'après
+# le cours de Thomas Delclite (RPubs, janvier 2026, CC BY-NC-SA 4.0).
+# L'atelier n'a pas accès à Internet : read_html() y lit les copies des pages
+# du dossier pages/ (data-raw/capturer_pages_webscraping.R). Les tables sont
+# le résultat du cours (data-raw/preparer_webscraping.R).
+# ============================================================================
+
+objet: ACTUS_STATBEL
+fichier: actus_statbel.csv
+separateur: ;
+
+libelle: Webscraping
+titre: Le webscraping avec R : d'une page web à un tableau de données
+description: Transformer des pages web en tableaux : lire le code source d'une page, localiser l'information avec les sélecteurs CSS et XPath, extraire textes, liens et tableaux avec rvest, puis automatiser la collecte de tout un site avec des fonctions et des boucles. Sur les actualités de Statbel et les encadrés de Wikipédia, avec le cadre juridique et les sites dynamiques.
+source: Statbel (statbel.fgov.be) et Wikipédia (fr.wikipedia.org), pages copiées le 7 décembre 2026
+ligne: une actualité de Statbel
+icone: spider
+ordre: 1
+nom_lignes: actualités
+
+extras: ENCADRES_PAYS = encadres_pays.csv
+
+code_libre: page <- read_html("https://statbel.fgov.be/fr/nouvelles")\npage %>% html_elements("h3") %>% html_text()

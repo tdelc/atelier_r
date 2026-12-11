@@ -30,11 +30,11 @@ bdd_poverty |>
 
 Les deux courbes sont très proches. La conclusion semble évidente : **les femmes et les hommes connaissent à peu près la même situation face à la pauvreté.**
 
-En apparence, oui. Mais cette phrase est fausse, ou plutôt : le graphique ne permet pas de l'écrire. Pour le comprendre, il faut savoir **comment le chiffre est construit**.
+En apparence, oui. Mais cette phrase est fausse, ou plutôt : le graphique ne permet pas de l'écrire. Pour le comprendre, il faut savoir comment le chiffre est construit.
 
 # Avant d'interpréter : la définition
 
-Un chiffre n'est jamais « brut ». Derrière chaque indicateur, il y a une série de choix : qui compte-t-on, à partir de quelles ressources, par rapport à quel seuil, à partir de quelle source. Ces choix sont souvent raisonnables, parfois discutables, toujours **décisifs pour l'interprétation**.
+Un chiffre n'est jamais "brut". Derrière chaque indicateur, il y a une série de choix : qui compte-t-on, à partir de quelles ressources, par rapport à quel seuil, à partir de quelle source. Ces choix sont souvent raisonnables, parfois discutables. Dans tous les cas, ils sont très essentiels de les connaître pour l'interprétation.
 
 Avant de commenter un résultat, posez-vous quatre questions :
 
@@ -46,10 +46,6 @@ Avant de commenter un résultat, posez-vous quatre questions :
 :::
 
 Les réponses se trouvent dans les **métadonnées** : chaque tableau d'Eurostat a une page qui décrit sa méthodologie (sur le site d'Eurostat, l'icône « i » à côté du tableau, ou le lien *Metadata*).
-
-::: note
-C'est précisément là que le statactivisme commence : celui ou celle qui maîtrise la définition peut montrer ce qu'un chiffre cache, et éviter de se faire piéger par un chiffre bien choisi.
-:::
 
 # Quel indicateur regardons-nous ?
 

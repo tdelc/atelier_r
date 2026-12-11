@@ -1,0 +1,7 @@
+# Les encadrés récapitulatifs (« infobox ») des articles Wikipédia de six pays européens : une ligne par information.
+# Source : fr.wikipedia.org, pages copiées le 7 décembre 2026 ; extraites avec html_table() comme dans la leçon « Wikipédia : les encadrés ».
+variable,libelle,type,modalites
+TX_PAGE,Titre de l'article Wikipédia,Texte,"Allemagne, Belgique, Danemark, Espagne, France, Italie"
+TX_ENCADRE,Titre de l'encadré (balise <caption>),Texte,"Administration, Géographie, Histoire, Démographie, Économie, Développement, Divers ; « (sans titre) » pour le premier"
+TX_CATEGORIE,Libellé de la ligne (colonne de gauche de l'encadré),Texte,"Ex. « Forme de l'État », « Capitale »"
+TX_INFO,Information (colonne de droite de l'encadré),Texte,Texte brut : chiffres et notes y sont encore mêlés

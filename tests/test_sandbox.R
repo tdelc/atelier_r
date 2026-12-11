@@ -21,6 +21,10 @@ run <- function(code, env = sandbox_new_env(list(BDD = df))) sandbox_run(code, e
 blocked <- function(code) length(sandbox_check(code)) > 0
 runs_ok <- function(code) { r <- run(code); isTRUE(r$ok) && !length(r$blocked) }
 
+manq <- attr(SANDBOX$funs_env, "manquantes")
+expect(paste("toutes les fonctions autorisées sont installées", if (length(manq)) paste0("(manquent : ", paste(names(manq), collapse = ", "), ")")),
+       !length(manq))
+
 # --- Ce qui doit fonctionner ---------------------------------------------------
 ok_codes <- c(
   'BDD |> filter(g == "x") |> summarise(m = mean(a, na.rm = T))',
@@ -43,6 +47,10 @@ ok_codes <- c(
   'ggplot(BDD, aes(g)) + geom_bar() + theme(legend.text = element_text(size = 7, ))',
   'BDD[, 1]',
   'f <- function(i) BDD[i, ]\nf(2)',
+  # webscraping sur du HTML écrit dans le code ; map() et tableaux vides
+  'read_html("<ul><li>a</li><li>b</li></ul>") %>% html_elements("li") %>% html_text()',
+  'x <- tibble(a = character(), b = numeric()) %>% add_row(a = "x", b = 1)\nnrow(x)',
+  '1:5 %>% map_dbl(sqrt)',
   # grands nombres hors des fonctions de taille
   'BDD |> filter(a < 2000000)',
   'ggplot(BDD, aes(a, a)) + geom_point() + coord_cartesian(xlim = c(0, 6500000))'
@@ -81,9 +89,16 @@ bad_codes <- c(
   'on.exit(1)', 'lapply(1:3, print)', 'sapply(1:3, sqrt)', 'Reduce(`+`, 1:3)',
   'aggregate(a ~ g, data = BDD, FUN = mean)', 'local(1)', 'with(BDD, a)',
   'parent.frame()', 'sys.call()', 'body(mean)', 'attr(BDD, "x") <- 1',
-  'slice_sample(BDD, n = 1e9, replace = TRUE)', 'seq_len(1e8)', 'sample(1:10, size = 5e6, replace = TRUE)'
+  'slice_sample(BDD, n = 1e9, replace = TRUE)', 'seq_len(1e8)', 'sample(1:10, size = 5e6, replace = TRUE)',
+  'character(1e9)'
 )
 for (cd in bad_codes) expect(paste("doit être bloqué :", cd), blocked(cd))
+
+# Refusés à l'exécution : read_html() ne lit ni Internet ni les fichiers ;
+# une fonction hors liste n'existe pas dans le bac à sable
+for (cd in c('read_html("https://www.example.com")', 'read_html("/etc/passwd")', 'read_html("app.R")',
+             'map("x", system)', 'map_chr("ls", Sys.getenv)'))
+  expect(paste("doit échouer :", cd), !isTRUE(run(cd)$ok))
 
 # --- Boucles, fonctions, jointures (ajoutées pour les leçons complémentaires)
 ok2 <- c(

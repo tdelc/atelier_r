@@ -46,7 +46,9 @@ avec_langue <- function(lang, expr) {
 }
 
 # Texte d'une clé ; {nom} est remplacé par l'argument nom
-tr <- function(cle, ..., lang = langue()) {
+# .cle : un argument nommé c ou cl (« {c} ») ne doit pas être pris pour la clé
+tr <- function(.cle, ..., lang = langue()) {
+  cle <- .cle
   if (is.null(.i18n$table)) load_i18n()
   txt <- .i18n$table[[lang]][cle]
   if (is.null(txt) || is.na(txt) || !nzchar(txt)) txt <- .i18n$table[[LANGUE_SOURCE]][cle]
