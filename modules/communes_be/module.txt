@@ -11,8 +11,6 @@ objet: population
 fichier: fichiers/donnees/population_communes_2026.csv
 separateur: ;
 
-actif: non
-
 libelle: Communes (support d’origine)
 titre: Python pas à pas, en cinq demi-journées
 description: Le support d'origine, construit comme une formation en salle : d'abord le langage (types, structures, conditions, boucles, fonctions), puis pandas pour inspecter, nettoyer, agréger et fusionner, et DuckDB pour consolider. Sur les fichiers de population de Statbel.

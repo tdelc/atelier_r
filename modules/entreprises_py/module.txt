@@ -12,8 +12,6 @@ objet: entreprises
 fichier: fichiers/donnees/entreprises_2025.csv
 separateur: ;
 
-actif: non
-
 libelle: Entreprises
 titre: Python par la table : les entreprises
 description: Le même parcours, appliqué aux statistiques d'entreprises : chiffre d'affaires, emploi, secteur NACE, région. Avec les difficultés du métier : déclarations TVA trimestrielles à consolider, emploi ONSS, codes NACE qui diffèrent d'une source à l'autre.
