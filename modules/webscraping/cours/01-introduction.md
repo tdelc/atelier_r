@@ -37,7 +37,7 @@ Entre chaque partie, un retour d'expérience avec un cas concret :
 
 ## Objectifs
 
-Deux objectifs à la formation 
+Deux objectifs à la formation :
 
 ::: incremental
 1. **Découvrir** le webscraping, comprendre son principe
@@ -113,20 +113,8 @@ Selon le mécanisme de création de la donnée que vous voulez extraire, vous ne
 
 | Type | Exemples | Extrapolation |
 |---|---|---|
-| **Données diffusées sur internet** | Corpus de documents, journaux, chroniques radio  | Extrapolation sur le réseau Internet uniquement |
+| **Données diffusées sur internet** | Corpus de documents, journaux, chroniques radio  | Extrapolation sur "toute la population" |
 | **Données issues d'internet** | Réseaux sociaux, blogs, emails  | Extrapolation limitée au réseau Internet |
----
-
-## Format des données
-
-Toute information visible sur Internet est potentiellement récupérable : texte, chiffres, images, son. Et certaines informations invisibles à l'écran sont tout aussi importantes.
-
-| Type | Exemples | À retenir |
-|---|---|---|
-| **Données** | le nom d'un film, le prix d'un billet, les auteurs d'un article | Ne soyez pas trop économe : une information disponible aisément et liée à votre sujet, collectez-la |
-| **Métadonnées** | la date et l'heure de l'extraction, l'adresse de la page | Indispensables : Internet change, et l'analyse a souvent lieu bien après la collecte |
-| **Texte** | articles, publications, tableaux HTML | La grande majorité du web ; les nombres y sont d'abord du texte, à convertir ensuite |
-| **Images, sons, vidéos** | photos, podcasts | On télécharge le fichier et on range son **nom** dans le tableau |
 
 ---
 
@@ -141,6 +129,19 @@ Toute information visible sur Internet est potentiellement récupérable : texte
 ::: usage
 **Avant tout projet**, cherchez s'il existe une **API**. Si elle couvre vos besoins, utilisez-la : c'est plus simple pour vous et plus léger pour le site. Sinon, ou si elle n'en couvre qu'une partie, le webscraping devient nécessaire.
 :::
+
+---
+
+## Format des données
+
+Toute information visible sur Internet est potentiellement récupérable : texte, chiffres, images, son. Et certaines informations invisibles à l'écran sont tout aussi importantes.
+
+| Type | Exemples | À retenir |
+|---|---|---|
+| **Données** | le nom d'un film, le prix d'un billet, les auteurs d'un article | Ne soyez pas trop économe : une information disponible aisément et liée à votre sujet, collectez-la |
+| **Métadonnées** | la date et l'heure de l'extraction, l'adresse de la page | Indispensables : Internet change, et l'analyse a souvent lieu bien après la collecte |
+| **Texte** | articles, publications, tableaux HTML | La grande majorité du web ; les nombres y sont d'abord du texte, à convertir ensuite |
+| **Images, sons, vidéos** | photos, podcasts | On télécharge le fichier et on range son **nom** dans le tableau |
 
 ---
 
