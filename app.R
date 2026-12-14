@@ -26,7 +26,7 @@ load_i18n()
 sandbox_init()
 load_modules()
 REGLAGES <- atelier_reglages()
-ASSISTANT <- assistant_config()   # agent Copilot (R/mod_assistant.R), masqué si inactif
+assistant_init()                  # agent Copilot (R/mod_assistant.R), masqué si inactif
 register_python()
 register_images()
 load_dashboards()

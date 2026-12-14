@@ -37,7 +37,15 @@ assistant_config <- function(app_dir = ".") {
        secret = secret, token_url = token_url)
 }
 
-assistant_actif <- function() isTRUE(ASSISTANT$actif)
+# Réglages gardés ici : Shiny charge R/ dans un environnement qui ne voit pas
+# les objets créés dans app.R (d'où assistant_init() plutôt qu'un objet global).
+.assistant <- new.env()
+assistant_init <- function(app_dir = ".") {
+  .assistant$cfg <- assistant_config(app_dir)
+  invisible(.assistant$cfg)
+}
+assistant_cfg <- function() .assistant$cfg %||% list(actif = FALSE)
+assistant_actif <- function() isTRUE(assistant_cfg()$actif)
 
 # --- Direct Line ----------------------------------------------------------------
 dl_requete <- function(url, jeton) {
@@ -48,7 +56,7 @@ dl_requete <- function(url, jeton) {
 }
 
 # Jeton de conversation : à partir du secret, ou du point de terminaison public
-dl_jeton <- function(cfg = ASSISTANT) {
+dl_jeton <- function(cfg = assistant_cfg()) {
   if (nzchar(cfg$secret)) {
     r <- dl_requete(paste0(cfg$url, "/tokens/generate"), cfg$secret) |>
       httr2::req_method("POST") |> httr2::req_perform()
@@ -58,7 +66,7 @@ dl_jeton <- function(cfg = ASSISTANT) {
   httr2::resp_body_json(r)$token
 }
 
-dl_ouvrir <- function(cfg = ASSISTANT) {
+dl_ouvrir <- function(cfg = assistant_cfg()) {
   jeton <- dl_jeton(cfg)
   r <- dl_requete(paste0(cfg$url, "/conversations"), jeton) |>
     httr2::req_method("POST") |> httr2::req_perform()
@@ -68,7 +76,7 @@ dl_ouvrir <- function(cfg = ASSISTANT) {
 }
 
 # Envoie un message et renvoie les réponses texte de l'agent (vecteur, peut être vide)
-dl_envoyer <- function(conv, texte, langue = "fr", contexte = list(), cfg = ASSISTANT) {
+dl_envoyer <- function(conv, texte, langue = "fr", contexte = list(), cfg = assistant_cfg()) {
   base <- paste0(cfg$url, "/conversations/", conv$id)
   activite <- list(type = "message", text = texte, locale = langue,
                    from = list(id = conv$utilisateur), channelData = contexte)
@@ -101,7 +109,7 @@ assistant_bouton <- function() {
 mod_assistant_ui <- function(id) {
   if (!assistant_actif()) return(NULL)
   ns <- shiny::NS(id)
-  nom <- if (nzchar(ASSISTANT$nom)) ASSISTANT$nom else tr("assistant.titre")
+  nom <- if (nzchar(assistant_cfg()$nom)) assistant_cfg()$nom else tr("assistant.titre")
   shiny::div(id = "assistant-panneau", class = "assistant-panneau", role = "dialog",
     shiny::div(class = "assistant-entete",
       shiny::span(shiny::icon("comments"), nom),

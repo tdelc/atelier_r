@@ -3759,7 +3759,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "be27b51c207df0e7dc17f8ef093dd126"
+      "checksum": "a56ad26d4f23dd864cd8cae8be266294"
     },
     "atelier.txt": {
       "checksum": "a4a61cc1e36592152ba8853a7e9ce0df"
@@ -4239,7 +4239,7 @@
       "checksum": "a6c042a672b8ab45f6985673d0a126e9"
     },
     "R/mod_assistant.R": {
-      "checksum": "84f145acf4be3d2469133edc3a2cab7c"
+      "checksum": "d36ece8fdad8b5ca04f9308d8a8dca88"
     }
   },
   "users": null
