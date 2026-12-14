@@ -216,3 +216,14 @@ syllabus.diapo,Diapositive,Dia,Slide
 js.syllabus_python,Syllabus : exécution du code Python ({i} / {n})…,Syllabus: Python-code wordt uitgevoerd ({i} / {n})…,Syllabus: running the Python code ({i} / {n})…
 js.syllabus_images,Syllabus : intégration des images et des tableaux…,Syllabus: afbeeldingen en tabellen worden ingevoegd…,Syllabus: embedding images and tables…
 js.syllabus_pret,Syllabus téléchargé : ouvrez-le dans votre navigateur pour l'imprimer en PDF.,Syllabus gedownload: open het in je browser om het als pdf af te drukken.,Syllabus downloaded: open it in your browser to print it as a PDF.
+assistant.bouton,Assistant,Assistent,Assistant
+assistant.titre,Assistant IA,AI-assistent,AI assistant
+assistant.accueil,"Posez une question sur le cours, un exercice ou une erreur de code.","Stel een vraag over de cursus, een oefening of een fout in je code.","Ask a question about the course, an exercise or a code error."
+assistant.placeholder,Votre question (Ctrl + Entrée pour envoyer),Je vraag (Ctrl + Enter om te verzenden),Your question (Ctrl + Enter to send)
+assistant.envoyer,Envoyer,Verzenden,Send
+assistant.nouvelle,Nouvelle conversation,Nieuw gesprek,New conversation
+assistant.fermer,Fermer,Sluiten,Close
+assistant.attente,L'assistant réfléchit…,De assistent denkt na…,The assistant is thinking…
+assistant.erreur,L'assistant est injoignable pour le moment. Réessayez plus tard.,De assistent is momenteel niet bereikbaar. Probeer het later opnieuw.,The assistant cannot be reached right now. Try again later.
+assistant.sans_reponse,Pas de réponse de l'assistant dans le délai imparti. Reformulez ou réessayez.,Geen antwoord van de assistent binnen de tijd. Herformuleer of probeer opnieuw.,No answer from the assistant in time. Rephrase or try again.
+assistant.avertissement,Réponses générées par une IA : vérifiez-les. N'y saisissez pas de données confidentielles.,Antwoorden gegenereerd door AI: controleer ze. Voer geen vertrouwelijke gegevens in.,AI-generated answers: check them. Do not enter confidential data.

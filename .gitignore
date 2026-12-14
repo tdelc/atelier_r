@@ -11,3 +11,6 @@ modules/*/fichiers/sortie/
 __pycache__/
 *.pyc
 node_modules/
+
+# secrets locaux (assistant IA)
+.Renviron

@@ -3,8 +3,14 @@
 #   titre     nom affiché en haut de l'écran et sur l'accueil
 #   icone     icône Font Awesome à côté du titre (python, r-project, chart-line…)
 #   langages  modules chargés : r, python, ou « r, python » ; absent = tous
+#   assistant oui = panneau « Assistant » relié à un agent Copilot Studio
+#             (R/mod_assistant.R) ; il n'apparaît que si la variable
+#             d'environnement ATELIER_ASSISTANT_SECRET (ou _TOKEN_URL) est définie
+#   assistant_nom  nom affiché en tête du panneau (facultatif)
 # Fichier absent : « Atelier R », icône R, tous les modules.
 # Chaque branche de déploiement a le sien (README, « Branches et déploiement »).
 # ============================================================================
 titre: Atelier
 icone: laptop-code
+assistant: oui
+assistant_nom: Assistant Statbel

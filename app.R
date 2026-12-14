@@ -26,6 +26,7 @@ load_i18n()
 sandbox_init()
 load_modules()
 REGLAGES <- atelier_reglages()
+ASSISTANT <- assistant_config()   # agent Copilot (R/mod_assistant.R), masqué si inactif
 register_python()
 register_images()
 load_dashboards()
@@ -57,7 +58,8 @@ ui <- function(req) {
         tags$script(src = asset("python/atelier_py.js"))),
       tags$meta(name = "description", content = tr("app.description"))
     ),
-    tour_assets()
+    tour_assets(),
+    mod_assistant_ui("assistant")   # panneau flottant, NULL si inactif
   ),
   mod_accueil_ui("accueil"),
   mod_cours_ui("cours"),
@@ -68,6 +70,7 @@ ui <- function(req) {
   bslib::nav_item(module_selector("module")),
   bslib::nav_item(bouton_nav("btn_dico", "table-list", tr("commun.dictionnaire"))),
   bslib::nav_item(bouton_nav("btn_syllabus", "file-arrow-down", tr("syllabus.bouton"), tr("syllabus.titre_bouton"))),
+  if (assistant_actif()) bslib::nav_item(assistant_bouton()),
   bslib::nav_item(bouton_nav("btn_tour", "compass", tr("nav.visite"))),
   bslib::nav_item(langue_selecteur(lang))
  )
@@ -91,6 +94,7 @@ server <- function(input, output, session) {
   mod_decouverte_server("decouverte", module, bus, session)
   mod_exercices_server("exercices", module, session)
   if (a_des_dashboards()) mod_dashboard_server("dashboard", module)
+  mod_assistant_server("assistant", module, session)
 
   observeEvent(input$btn_dico, showModal(dico_modal(module())))
 

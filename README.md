@@ -110,6 +110,16 @@ Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisé
 
 **Déploiement**, en défense supplémentaire : utilisateur système sans droits, mémoire limitée (`MemoryMax=2G` dans systemd, `--memory` avec Docker), plusieurs processus pour une classe (un processus R exécute un calcul à la fois). Comptez environ 1 Go par processus.
 
+## Assistant IA (branche `statbel`, expérimental)
+
+Un panneau « Assistant » relie l'atelier à un agent Copilot Studio par l'API Direct Line, appelée **côté serveur** (`R/mod_assistant.R`, package `httr2`). Le secret ne passe jamais par le navigateur ni par le dépôt.
+
+1. Dans Copilot Studio, publier l'agent, puis récupérer soit un **secret** (Paramètres > Sécurité > Sécurité du canal web), soit le **point de terminaison de jeton** (Canaux > Application mobile, agent sans authentification).
+2. Sur Posit Connect (Settings > Vars), définir `ATELIER_ASSISTANT_SECRET` (ou `ATELIER_ASSISTANT_TOKEN_URL`). En local : `Sys.setenv(ATELIER_ASSISTANT_SECRET = "…")` avant `shiny::runApp()`, ou un `.Renviron` non commité.
+3. Dans `atelier.txt` : `assistant: oui` (et, au besoin, `assistant_nom:` et `assistant_url:` pour une autre région Direct Line que l'Europe).
+
+Sans l'une de ces deux conditions, rien n'apparaît. Le module, la langue et l'onglet courants sont transmis à l'agent dans `channelData`. Limites du premier jet : appel synchrone (au plus 30 s), texte seulement (pas de cartes adaptatives), et un agent qui exige la connexion Microsoft (Entra ID) n'est pas joignable ainsi.
+
 ## Branches et déploiement
 
 | Branche | Rôle | `atelier.txt` |
@@ -117,6 +127,7 @@ Les étudiants voient la liste des fonctions autorisées (« Fonctions autorisé
 | `dev` | version de travail, aussi déployée : tous les modules, toutes les nouveautés | pas de `langages:` (tout est chargé) |
 | `python` | déploiement des cours Python | `langages: python` |
 | `r` | déploiement des cours R | `langages: r` |
+| `statbel` | essai de l'assistant IA (agent Copilot interne) | `assistant: oui` |
 | `main` | ancienne version, conservée telle quelle | |
 
 On travaille **toujours sur `dev`**. Pour publier, on reporte `dev` sur la branche de déploiement, puis on régénère le manifest :

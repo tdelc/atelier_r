@@ -322,3 +322,24 @@ img.md-img { max-width: 100%; height: auto; border-radius: .4rem; }
 .md-figure { margin: .8rem 0; text-align: center; }
 .md-figure img { display: block; margin: 0 auto; }
 .md-figure figcaption { margin-top: .35rem; font-size: .82rem; color: var(--muted); }
+
+/* --- Assistant (agent Copilot, R/mod_assistant.R) ------------------------- */
+.assistant-panneau { position: fixed; right: 1rem; bottom: 1rem; z-index: 1050; width: min(420px, calc(100vw - 2rem));
+  height: min(560px, calc(100vh - 6rem)); display: none; flex-direction: column; background: #fff;
+  border: 1px solid rgba(0,0,0,.12); border-radius: .6rem; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+.assistant-panneau.ouvert { display: flex; }
+.assistant-entete { display: flex; justify-content: space-between; align-items: center; padding: .4rem .6rem .4rem .9rem;
+  background: #1f3a5f; color: #fff; border-radius: .6rem .6rem 0 0; font-weight: 600; }
+.assistant-entete .fa, .assistant-entete svg { margin-right: .4rem; }
+.assistant-entete .btn-link { color: #fff; }
+.assistant-fil { flex: 1; overflow-y: auto; padding: .75rem; display: flex; flex-direction: column; }
+.assistant-msg { max-width: 88%; padding: .45rem .7rem; border-radius: .6rem; margin-bottom: .5rem; font-size: .92rem; white-space: pre-wrap; }
+.assistant-agent { white-space: normal; }
+.assistant-msg > :last-child { margin-bottom: 0; }
+.assistant-moi { align-self: flex-end; background: #1f3a5f; color: #fff; }
+.assistant-agent { align-self: flex-start; background: #eef2f7; }
+.assistant-erreur { align-self: flex-start; background: #fdecea; color: #8a1c13; }
+.assistant-saisie { display: flex; gap: .4rem; align-items: flex-end; padding: .5rem .6rem 0; border-top: 1px solid rgba(0,0,0,.08); }
+.assistant-saisie .shiny-input-container { flex: 1; margin-bottom: 0; width: auto !important; }
+.assistant-saisie textarea { resize: none; font-size: .92rem; }
+.assistant-avert { font-size: .75rem; color: #6c757d; margin: .3rem .7rem .5rem; }

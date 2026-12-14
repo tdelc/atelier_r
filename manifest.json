@@ -3759,10 +3759,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "2c43f7913c97152a9b1b9c7a11262223"
+      "checksum": "be27b51c207df0e7dc17f8ef093dd126"
     },
     "atelier.txt": {
-      "checksum": "c78f2080a98662162f63cc2eaeb492e5"
+      "checksum": "a4a61cc1e36592152ba8853a7e9ce0df"
     },
     "content/tour_en.md": {
       "checksum": "c6598aa7ff6632f7b20c2650e7b40487"
@@ -3789,7 +3789,7 @@
       "checksum": "425b08c8825c54a7d577dd8b9ed34df8"
     },
     "i18n/interface.csv": {
-      "checksum": "de28dcdfdc9c7f1fa478167e1f29d7c5"
+      "checksum": "ce957e86affc61fecf89088e6c755ebb"
     },
     "modules/meteo/BDD_METEO.rds": {
       "checksum": "5e359a0fb07b0c00de289a8384096f9a"
@@ -4227,7 +4227,7 @@
       "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "www/atelier.css": {
-      "checksum": "da1b81f4e6b6d37686b4c056bb13570b"
+      "checksum": "85d09ab77179586218c4f9398a52b7b6"
     },
     "www/atelier.js": {
       "checksum": "2be01f27e1b558d7eba5d3b127cde31c"
@@ -4237,6 +4237,9 @@
     },
     "www/topojson/world_50m.json": {
       "checksum": "a6c042a672b8ab45f6985673d0a126e9"
+    },
+    "R/mod_assistant.R": {
+      "checksum": "84f145acf4be3d2469133edc3a2cab7c"
     }
   },
   "users": null
