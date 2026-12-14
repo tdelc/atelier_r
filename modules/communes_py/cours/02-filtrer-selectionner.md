@@ -2,6 +2,7 @@
 titre: Filtrer et sélectionner
 resume: Garder certaines lignes avec une condition entre crochets ou avec query(), certaines colonnes avec [[...]] ; combiner les conditions.
 partie: Les bases
+fil_rouge: On ne s'intéresse qu'à une partie des communes : par exemple les communes wallonnes de plus de 20 000 habitants, avec seulement leur nom et leur population.
 ---
 
 # Filtrer les lignes selon des conditions

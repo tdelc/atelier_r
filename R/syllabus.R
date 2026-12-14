@@ -44,6 +44,8 @@ syllabus_document <- function(module, lang = langue()) {
         htmltools::div(class = "sy-kicker", tr("syllabus.lecon", n = i)),
         T$h1(L$titre),
         if (nzchar(L$resume)) T$p(class = "sy-resume", L$resume),
+        if (nzchar(L$fil_rouge %||% ""))
+          T$p(class = "sy-fil-rouge", T$strong(tr("cours.fil_rouge")), " ", L$fil_rouge),
         lapply(seq_along(L$cards), function(k) T$article(class = "sy-carte",
           T$h2(T$span(class = "sy-num", sprintf("%d.%d", i, k)), L$cards[[k]]$title),
           htmltools::HTML(cartes[[k]]))))
@@ -160,6 +162,7 @@ body.syllabus { max-width: 980px; margin: 0 auto; padding: 2rem 1.5rem 4rem; bac
 .sy-lecon, .sy-section { margin-top: 2.5rem; }
 .sy-lecon > h1, .sy-section > h1 { font-size: 1.9rem; margin: .2rem 0 .4rem; }
 .sy-resume { color: var(--muted); font-size: 1.05rem; }
+.sy-fil-rouge { border-left: 3px solid #b03a2e; padding: .3rem .8rem; background: #fbf3f2; }
 .sy-carte, .sy-exercice, .sy-piste { margin: 1.6rem 0; }
 .sy-carte > h2, .sy-piste > h2 { font-size: 1.3rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
 .sy-groupe { font-size: 1.15rem; margin-top: 2rem; color: var(--ink-2) !important; }

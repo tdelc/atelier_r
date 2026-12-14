@@ -2,6 +2,7 @@
 titre: Empiler et fusionner des tables
 resume: Empiler des fichiers avec pd.concat(), associer les informations d'une autre table avec merge() ; contrôler une fusion avec indicator et validate.
 partie: Vos propres fichiers
+fil_rouge: La population arrive en trois fichiers régionaux, et les noms néerlandais sont dans une autre table : comment tout rassembler sans dupliquer de communes ?
 ---
 
 # Empiler des tables : pd.concat()

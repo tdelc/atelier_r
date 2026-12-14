@@ -2,6 +2,7 @@
 titre: Een verwerking structureren
 resume: Een verwerking opdelen in eenvoudige functies, ze na elkaar uitvoeren, ze op meerdere bestanden toepassen en de resultaten controleren met assert.
 partie: Halve dag 3 · Functies en herbruikbare verwerkingen
+fil_rouge: De controle van de bevolkingsbestanden wordt een echte verwerking: hoe deel je ze op in eenvoudige stappen en controleer je ze?
 ---
 
 # Startcel: de hulpmiddelen

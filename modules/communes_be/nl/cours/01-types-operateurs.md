@@ -2,6 +2,7 @@
 titre: Types en operatoren
 resume: Variabelen, basistypes (getallen, tekst, booleans, datums), conversies, berekeningen en vergelijkingen.
 partie: Halve dag 1 · Basis en bestanden
+fil_rouge: Vóór de tabellen: hoe bewaart Python een NIS-code, een bevolking, een datum, en hoe rekent het ermee?
 ---
 
 # Halve dag 1: basis en gegevensbestanden

@@ -2,6 +2,7 @@
 titre: DataFrames et inspection
 resume: Series et DataFrame ; lire un fichier Parquet ; inspecter une table avec shape, head, info, describe et unique.
 partie: Demi-journée 4 · Inspection, sélection et nettoyage
+fil_rouge: On reçoit la table de population : que contient-elle, et qu'est-ce qui a l'air anormal ?
 ---
 
 # Demi-journée 4 : inspection, sélection et nettoyage

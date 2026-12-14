@@ -2,6 +2,7 @@
 titre: Traduire une phrase en Python
 resume: Repérer les mots-clés d'une question et les remplacer par la bonne étape pandas ; taux de chômage, taux d'emploi, taux de pauvreté - choisir le bon dénominateur.
 partie: Les bases
+fil_rouge: Une demande arrive en français (« le taux de chômage des jeunes en Wallonie ») : comment la transformer en code, avec le bon dénominateur ?
 ---
 
 # Une question, des mots-clés

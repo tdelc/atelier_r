@@ -5,6 +5,7 @@ cours.lecons,Leçons,Lessen,Lessons
 cours.execution,Exécution du code de la leçon…,De code van de les wordt uitgevoerd…,Running the lesson code…
 cours.aucune_lecon,Aucune leçon dans ce module.,Geen lessen in deze module.,No lessons in this module.
 cours.n_cartes,{n} cartes,{n} kaarten,{n} cards
+cours.fil_rouge,Fil rouge :,Rode draad:,Common thread:
 cours.vide_titre,Pas encore de cours dans ce module,Nog geen cursus in deze module,No course in this module yet
 cours.vide_texte,Ajoutez des leçons dans le dossier {dossier}.,Voeg lessen toe in de map {dossier}.,Add lessons in the folder {dossier}.
 cours.kicker,Leçon {i} / {n} · {module},Les {i} / {n} · {module},Lesson {i} / {n} · {module}

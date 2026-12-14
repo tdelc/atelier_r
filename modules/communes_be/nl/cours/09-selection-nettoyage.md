@@ -2,6 +2,7 @@
 titre: Selectie, filtering en opschoning
 resume: loc en iloc; filteren en sorteren; dubbels; ontbrekende waarden; een kolom harmoniseren, types omzetten, een variabele aanmaken.
 partie: Halve dag 4 · Inspectie, selectie en opschoning
+fil_rouge: De bevolkingstabel bevat dubbels, ontbrekende waarden en slecht geschreven categorieën: hoe krijg je een schone tabel?
 ---
 
 # loc: selecteren op labels

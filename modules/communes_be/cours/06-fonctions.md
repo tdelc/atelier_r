@@ -2,6 +2,7 @@
 titre: Fonctions Python
 resume: Fonctions intégrées et méthodes de texte ; définir une fonction avec def ; paramètres, valeurs par défaut, return ; variables locales.
 partie: Demi-journée 3 · Fonctions et traitements réutilisables
+fil_rouge: Harmoniser un code, harmoniser un sexe : comment écrire une fois une règle de nettoyage et l'appliquer partout ?
 ---
 
 # Demi-journée 3 : fonctions et traitements réutilisables

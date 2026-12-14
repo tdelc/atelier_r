@@ -2,6 +2,7 @@
 titre: Fusion de plusieurs sources
 resume: Empiler avec concat(), joindre avec merge() ; choisir le type de jointure ; contrôler une fusion avec indicator et validate.
 partie: Demi-journée 5 · Agrégations, fusion et consolidation
+fil_rouge: Ajouter à chaque commune son arrondissement et sa province, à partir de la nomenclature NUTS, sans dupliquer de lignes.
 ---
 
 # Empiler des tables : concat()

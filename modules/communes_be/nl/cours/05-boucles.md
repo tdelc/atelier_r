@@ -2,6 +2,7 @@
 titre: Lussen en iteraties
 resume: Een verwerking herhalen met for en while, range() en enumerate(); een lijst van woordenboeken en meerdere bestanden doorlopen.
 partie: Halve dag 2 · Voorwaarden en lussen
+fil_rouge: Drie gewestelijke bestanden en honderden rijen om te controleren: hoe herhaal je dezelfde controle zonder ze over te schrijven?
 ---
 
 # De for-lus: herhalen voor elk element

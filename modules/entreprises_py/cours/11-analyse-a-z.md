@@ -2,6 +2,7 @@
 titre: Une analyse de A à Z
 resume: Étude de cas complète - les PME portent-elles l'emploi ? De la question à la conclusion, avec ses limites et le secret statistique.
 partie: Étude de cas
+fil_rouge: Les PME portent-elles l'emploi ? Une question souvent posée, une réponse à nuancer.
 ---
 
 # La question

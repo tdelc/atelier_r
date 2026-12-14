@@ -2,6 +2,7 @@
 titre: Importer et exporter ses fichiers
 resume: Lire des extraits administratifs en CSV, Excel et texte tabulé - séparateur, virgule décimale, en-têtes, encodage, et surtout des identifiants lus en texte ; contrôler la lecture ; écrire un résultat.
 partie: Vos propres fichiers
+fil_rouge: Les fichiers administratifs arrivent dans tous les formats : comment les lire sans abîmer les identifiants ?
 ---
 
 # Les fichiers du dossier

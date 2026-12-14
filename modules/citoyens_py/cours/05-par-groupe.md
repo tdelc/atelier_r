@@ -2,6 +2,7 @@
 titre: Calculer par groupe
 resume: groupby() et agg() ; compter des habitants par groupe avec les poids ; des moyennes et des taux pondérés par région, âge, type de ménage.
 partie: Les bases
+fil_rouge: Le risque de pauvreté est-il le même dans chaque région, à chaque âge, dans chaque type de ménage ?
 ---
 
 # La population par groupe : la somme des poids

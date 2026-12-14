@@ -2,6 +2,7 @@
 titre: Een variabele verkennen
 resume: describe(), kwantielen, histogram en staafdiagram om snel naar een kolom te kijken.
 partie: De basis
+fil_rouge: Zijn alle gemeenten ongeveer even groot, of trekken enkele zeer grote gemeenten de cijfers omhoog?
 ---
 
 # describe(): de samenvatting van een numerieke kolom

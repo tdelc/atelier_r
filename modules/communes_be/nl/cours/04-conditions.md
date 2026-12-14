@@ -2,6 +2,7 @@
 titre: Voorwaardelijke structuren
 resume: if, elif en else; het inspringen; voorwaarden combineren en een ontbrekende waarde behandelen; validatieregels.
 partie: Halve dag 2 · Voorwaarden en lussen
+fil_rouge: Elke rij van een bevolkingsbestand moet gecontroleerd worden: geldige code, bekend geslacht, positieve bevolking. Hoe schrijf je die regels?
 ---
 
 # Halve dag 2: voorwaarden en lussen

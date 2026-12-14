@@ -2,6 +2,7 @@
 titre: Python-functies
 resume: Ingebouwde functies en tekstmethodes; een functie definiëren met def; parameters, standaardwaarden, return; lokale variabelen.
 partie: Halve dag 3 · Functies en herbruikbare verwerkingen
+fil_rouge: Een code harmoniseren, een geslacht harmoniseren: hoe schrijf je een opschoningsregel één keer en pas je ze overal toe?
 ---
 
 # Halve dag 3: functies en herbruikbare verwerkingen

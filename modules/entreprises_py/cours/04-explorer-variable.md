@@ -2,6 +2,7 @@
 titre: Explorer une variable
 resume: describe(), médiane et moyenne, quantiles ; une distribution très asymétrique : beaucoup de petites entreprises, quelques géantes.
 partie: Les bases
+fil_rouge: Une entreprise « moyenne » existe-t-elle ? Beaucoup de très petites, quelques géantes : comment le décrire ?
 ---
 
 # describe() : le résumé d'une colonne

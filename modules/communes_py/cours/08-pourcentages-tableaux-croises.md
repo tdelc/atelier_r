@@ -2,6 +2,7 @@
 titre: Les pourcentages d'un tableau croisé
 resume: Pourcentage du total, en ligne ou en colonne avec pd.crosstab() - choisir le bon dénominateur, c'est choisir la question.
 partie: Les bases
+fil_rouge: La Wallonie a-t-elle plus de petites communes que la Flandre ? Tout dépend du pourcentage que l'on calcule.
 ---
 
 # Le tableau croisé : pd.crosstab()

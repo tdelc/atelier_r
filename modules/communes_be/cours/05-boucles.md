@@ -2,6 +2,7 @@
 titre: Boucles et itérations
 resume: Répéter un traitement avec for et while, range() et enumerate() ; parcourir une liste de dictionnaires et plusieurs fichiers.
 partie: Demi-journée 2 · Conditions et boucles
+fil_rouge: Trois fichiers régionaux et des centaines de lignes à contrôler : comment répéter le même contrôle sans le recopier ?
 ---
 
 # La boucle for : répéter pour chaque élément

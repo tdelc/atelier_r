@@ -2,6 +2,7 @@
 titre: Nettoyer une table
 resume: Repérer et traiter les doublons, les valeurs manquantes, les modalités mal écrites et les valeurs impossibles ; garder la trace de ce qu'on écarte.
 partie: Vos propres fichiers
+fil_rouge: Les livraisons régionales contiennent des erreurs : lesquelles, que faire de chacune, et comment justifier le total final ?
 ---
 
 # Les trois livraisons régionales

@@ -2,6 +2,7 @@
 titre: Filteren en selecteren
 resume: Bepaalde rijen behouden met een voorwaarde tussen vierkante haken of met query(), bepaalde kolommen met [[...]]; voorwaarden combineren.
 partie: De basis
+fil_rouge: We zijn maar in een deel van de gemeenten geïnteresseerd: bijvoorbeeld de Waalse gemeenten met meer dan 20 000 inwoners, met alleen hun naam en bevolking.
 ---
 
 # Rijen filteren op voorwaarden

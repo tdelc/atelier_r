@@ -2,6 +2,7 @@
 titre: Mise en route
 resume: La table des communes, ses lignes et ses colonnes ; afficher, regarder la structure, garder un résultat, enchaîner les étapes.
 partie: Les bases
+fil_rouge: On reçoit la table des communes belges : qu'y a-t-il dedans, combien de lignes, quelles colonnes, et à quoi ressemble une commune ?
 ---
 
 # La table des communes belges : communes

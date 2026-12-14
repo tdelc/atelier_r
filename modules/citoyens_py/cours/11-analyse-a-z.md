@@ -2,6 +2,7 @@
 titre: Une analyse de A à Z
 resume: Étude de cas complète - la pauvreté des enfants. Le rôle du type de ménage et du travail des parents ; un indicateur pondéré, sa précision, ses limites.
 partie: Étude de cas
+fil_rouge: Un enfant sur six vit sous le seuil de pauvreté : pourquoi ? Région, type de famille, travail des parents ?
 ---
 
 # La question

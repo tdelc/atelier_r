@@ -2,6 +2,7 @@
 titre: Les pourcentages d'un tableau croisé
 resume: pd.crosstab() ; pourcentages en ligne, en colonne, du total ; compter les entreprises ou additionner l'emploi.
 partie: Les bases
+fil_rouge: Les petites entreprises dominent-elles partout ? Compter les entreprises ou additionner l'emploi ne donne pas la même réponse.
 ---
 
 # Un tableau croisé : pd.crosstab()

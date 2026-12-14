@@ -2,6 +2,7 @@
 titre: Traduire une phrase en Python
 resume: Repérer les mots-clés d'une question et les remplacer par la bonne étape pandas.
 partie: Les bases
+fil_rouge: Une demande arrive en français (« l'emploi moyen des SRL de chaque secteur ») : comment la transformer en code ?
 ---
 
 # Une question, des mots-clés

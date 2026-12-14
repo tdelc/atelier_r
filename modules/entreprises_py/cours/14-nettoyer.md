@@ -2,6 +2,7 @@
 titre: Nettoyer une table
 resume: Harmoniser des numéros d'entreprise, vérifier une clé de contrôle, traiter les déclarations rectificatives, distinguer une note de crédit d'une erreur, repérer un trimestre manquant ; garder la trace de chaque correction.
 partie: Vos propres fichiers
+fil_rouge: Les déclarations TVA contiennent des numéros mal écrits, des rectificatives, des montants suspects : quel chiffre d'affaires annuel retenir ?
 ---
 
 # Les quatre trimestres empilés

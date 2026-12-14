@@ -2,6 +2,7 @@
 titre: Berekenen en tellen
 resume: Een kolom samenvatten in één cijfer (som, gemiddelde, mediaan…), rijen en waarden tellen met len() en value_counts().
 partie: De basis
+fil_rouge: Hoeveel inwoners telt België, en hoe groot is een « typische » gemeente?
 ---
 
 # Een kolom samenvatten in één cijfer

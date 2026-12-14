@@ -2,6 +2,7 @@
 titre: Importer et exporter ses fichiers
 resume: Lire des déclarations TVA en CSV, Excel et texte tabulé - séparateur, virgule décimale, en-têtes, encodage, types ; contrôler la lecture ; écrire un résultat.
 partie: Vos propres fichiers
+fil_rouge: Les déclarations TVA arrivent en quatre fichiers, quatre formats : comment les lire sans erreur de type ni de décimale ?
 ---
 
 # Les fichiers du dossier

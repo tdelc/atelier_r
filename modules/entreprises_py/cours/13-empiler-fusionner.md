@@ -2,6 +2,7 @@
 titre: Empiler et fusionner des tables
 resume: Empiler les quatre trimestres avec pd.concat() ; joindre l'emploi ONSS avec merge() ; des NACE qui diffèrent d'une source à l'autre ; passer de la NACE 2008 à la NACE 2025.
 partie: Vos propres fichiers
+fil_rouge: Le chiffre d'affaires vient de la TVA, l'emploi de l'ONSS : comment rassembler les sources sur une même entreprise, et que faire quand elles se contredisent ?
 ---
 
 # Empiler les quatre trimestres : pd.concat()

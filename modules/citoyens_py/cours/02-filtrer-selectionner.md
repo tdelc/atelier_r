@@ -2,6 +2,7 @@
 titre: Filtrer et sélectionner
 resume: Garder des lignes avec une condition entre crochets ou avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des intervalles ; les valeurs manquantes.
 partie: Les bases
+fil_rouge: On ne s'intéresse qu'à une partie de la population : par exemple les chômeurs de 25 à 49 ans en Wallonie.
 ---
 
 # Filtrer les lignes selon des conditions

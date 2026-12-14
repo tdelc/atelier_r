@@ -2,6 +2,7 @@
 titre: Créer des variables
 resume: Une nouvelle colonne par calcul ; être sous le seuil de pauvreté ; des classes de revenu avec np.select() ; l'intensité de travail du ménage avec transform().
 partie: Les bases
+fil_rouge: Pour étudier la pauvreté, il faut de nouvelles variables : sous le seuil ou non, une classe de revenu, l'intensité de travail du ménage.
 ---
 
 # Une colonne calculée

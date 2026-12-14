@@ -164,6 +164,7 @@ Pour qu'une leçon existe dans deux modules, créez deux fichiers, un dans chaqu
 titre: Ma nouvelle leçon
 resume: Une phrase qui s'affiche sous le titre.
 partie: Compléments
+fil_rouge: (facultatif) La question qui guide la lecture de la leçon.
 ---
 
 # Titre de la première carte
@@ -185,6 +186,7 @@ Commentaire affiché sous le résultat.
 ````
 
 - **L'en-tête** (`---` … `---`) : `titre`, `resume`, `partie`. La `partie` regroupe les leçons dans la liste de gauche (« Les bases », « Pour aller plus loin », « Étude de cas », « Compléments »…). Une nouvelle valeur crée un nouveau groupe.
+- **Le fil rouge** (`fil_rouge:`, facultatif) : une question de recherche ou un besoin de traitement, en une phrase, qui guide la lecture. Il s'affiche dans un bandeau sous le résumé, sur toutes les cartes de la leçon, et dans le syllabus. La leçon n'a pas à y répondre exactement : c'est un repère, pas un énoncé. Sur une seule ligne, sans markdown.
 - **Chaque titre de niveau 1** (`# …`) commence une **carte**. Les commentaires R (`# …`) à l'intérieur des blocs de code ne sont pas confondus avec des titres.
 - **Les sous-titres** (`## …`) sont autorisés à l'intérieur d'une carte.
 

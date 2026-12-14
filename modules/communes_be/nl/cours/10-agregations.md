@@ -2,6 +2,7 @@
 titre: Groeperingen en aggregaties
 resume: groupby() en agg(); waarden of rijen tellen; de volledigheid van een opgeschoonde tabel controleren.
 partie: Halve dag 5 · Aggregaties, koppeling en consolidatie
+fil_rouge: De bevolking per gewest en per geslacht, en is de opgeschoonde tabel nog volledig?
 ---
 
 # Halve dag 5: aggregaties, koppeling en consolidatie

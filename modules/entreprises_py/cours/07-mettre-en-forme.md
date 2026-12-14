@@ -2,6 +2,7 @@
 titre: Mettre en forme un tableau
 resume: Trier, passer des modalités en colonnes (pivot_table), revenir au format long (melt), renommer, dédoublonner.
 partie: Les bases
+fil_rouge: Un tableau « secteurs × classes de taille » propre, trié et lisible, prêt à publier.
 ---
 
 # Trier : sort_values()

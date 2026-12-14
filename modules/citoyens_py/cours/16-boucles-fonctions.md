@@ -2,6 +2,7 @@
 titre: Boucles et fonctions
 resume: Écrire ses propres fonctions - médiane pondérée, taux pondéré ; les appliquer dans une boucle à chaque région ou chaque fichier ; vérifier avec assert.
 partie: Pour aller plus loin
+fil_rouge: La médiane pondérée, le taux pondéré, pour chaque région : comment écrire le calcul une fois et le réutiliser ?
 ---
 
 # Quand a-t-on besoin d'une boucle ?

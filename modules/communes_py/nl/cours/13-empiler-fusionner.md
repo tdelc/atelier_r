@@ -2,6 +2,7 @@
 titre: Tabellen stapelen en koppelen
 resume: Bestanden stapelen met pd.concat(), de informatie van een andere tabel koppelen met merge(); een koppeling controleren met indicator en validate.
 partie: Je eigen bestanden
+fil_rouge: De bevolking komt in drie gewestelijke bestanden, en de Franse namen staan in een andere tabel: hoe breng je alles samen zonder gemeenten te verdubbelen?
 ---
 
 # Tabellen stapelen: pd.concat()

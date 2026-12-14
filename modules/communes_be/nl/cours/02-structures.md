@@ -2,6 +2,7 @@
 titre: Structuren, indexering en slicing
 resume: Lijsten, tuples, verzamelingen en woordenboeken; een element op zijn positie of een stuk eruit halen.
 partie: Halve dag 1 · Basis en bestanden
+fil_rouge: Een lijst van gemeenten, een overeenkomst tussen codes en namen: hoe bewaar je meerdere waarden samen en haal je er één uit?
 ---
 
 # Vier structuren om waarden te groeperen

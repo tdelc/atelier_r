@@ -2,6 +2,7 @@
 titre: Een zin vertalen naar Python
 resume: De sleutelwoorden van een vraag herkennen en ze vervangen door de juiste pandas-stap.
 partie: De basis
+fil_rouge: Een vraag komt binnen in gewone taal (« de gemiddelde bevolking van de gemeenten van elke provincie »): hoe zet je die om in code?
 ---
 
 # Een vraag, sleutelwoorden

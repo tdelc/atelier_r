@@ -2,6 +2,7 @@
 titre: Berekenen per groep
 resume: De tabel opdelen met groupby() om een resultaat per provincie, per gewest, per arrondissement te krijgen.
 partie: De basis
+fil_rouge: Hetzelfde cijfer, maar voor elke provincie of elk gewest: de basistabel van elke publicatie.
 ---
 
 # Een vraag per groep

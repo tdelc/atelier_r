@@ -2,6 +2,7 @@
 titre: Calculer par groupe
 resume: groupby() et agg() pour un tableau par secteur, par région ; plusieurs indicateurs ; trier ; garder les groupes intéressants.
 partie: Les bases
+fil_rouge: Quels secteurs emploient le plus, et le classement est-il le même dans chaque région ?
 ---
 
 # Un indicateur par groupe : groupby()

@@ -2,6 +2,7 @@
 titre: Explorer une variable
 resume: Le revenu disponible équivalent - describe(), médiane, quantiles et déciles ; la médiane pondérée ; le seuil de pauvreté.
 partie: Les bases
+fil_rouge: Le revenu des ménages : quel est le revenu « du milieu », et où placer le seuil de pauvreté ?
 ---
 
 # describe() : le résumé d'une colonne

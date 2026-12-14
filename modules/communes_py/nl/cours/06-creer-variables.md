@@ -2,6 +2,7 @@
 titre: Variabelen aanmaken
 resume: Een berekende kolom toevoegen, een ja/nee-variabele, grootteklassen, een hercodering; een aandeel binnen de eigen groep berekenen.
 partie: De basis
+fil_rouge: De kolommen van de tabel volstaan niet: we willen een aandeel vrouwen, een grootteklasse, het gewicht van een gemeente in haar provincie.
 ---
 
 # Een berekende kolom

@@ -2,6 +2,7 @@
 titre: Créer des variables
 resume: Ajouter une colonne calculée, une variable oui / non, des classes de taille, un recodage ; calculer une part dans son groupe.
 partie: Les bases
+fil_rouge: Les colonnes de la table ne suffisent pas : on veut une part de femmes, une classe de taille, le poids d'une commune dans sa province.
 ---
 
 # Une colonne calculée

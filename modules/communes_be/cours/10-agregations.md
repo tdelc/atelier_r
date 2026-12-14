@@ -2,6 +2,7 @@
 titre: Regroupements et agrégations
 resume: groupby() et agg() ; compter les valeurs ou les lignes ; contrôler la complétude d'une table nettoyée.
 partie: Demi-journée 5 · Agrégations, fusion et consolidation
+fil_rouge: La population par région et par sexe, et la table nettoyée est-elle encore complète ?
 ---
 
 # Demi-journée 5 : agrégations, fusion et consolidation

@@ -2,6 +2,7 @@
 titre: Je tabellen bevragen in SQL met DuckDB
 resume: In SQL schrijven, zoals met PROC SQL, op pandas-tabellen of rechtstreeks op bestanden; van SQL naar pandas gaan en omgekeerd.
 partie: Je eigen bestanden
+fil_rouge: Gewoon aan PROC SQL? Dezelfde tabellen per provincie, in SQL geschreven op de tabellen en de bestanden.
 ---
 
 # Waarom DuckDB?

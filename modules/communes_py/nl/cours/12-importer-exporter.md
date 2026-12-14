@@ -2,6 +2,7 @@
 titre: Je bestanden inlezen en wegschrijven
 resume: Een CSV-, TXT-, Excel- en Parquet-bestand inlezen met het juiste scheidingsteken, de juiste codering, kopregels en types; de inlezing controleren; een resultaat wegschrijven.
 partie: Je eigen bestanden
+fil_rouge: Gegevens komen niet altijd klaar aan: je moet de bestanden van Statbel zelf inlezen, in hun oorspronkelijke formaat, zonder iets te verliezen.
 ---
 
 # De bestanden in je map

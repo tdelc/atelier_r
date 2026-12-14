@@ -2,6 +2,7 @@
 titre: Empiler et fusionner des tables
 resume: Empiler trois fichiers régionaux ; coupler l'enquête au Registre national et aux fichiers de l'ONEM, du SPF Finances et des CPAS ; clés pseudonymisées, couverture, niveau personne ou ménage.
 partie: Vos propres fichiers
+fil_rouge: L'enquête dit qui est chômeur, l'ONEM qui est indemnisé, le fisc ce que chacun gagne : comment coupler ces sources sur une même personne ?
 ---
 
 # Coupler des sources : le cadre belge

@@ -2,6 +2,7 @@
 titre: De percentages van een kruistabel
 resume: Percentage van het totaal, per rij of per kolom met pd.crosstab() - de juiste noemer kiezen is de vraag kiezen.
 partie: De basis
+fil_rouge: Heeft Wallonië meer kleine gemeenten dan Vlaanderen? Alles hangt af van het percentage dat je berekent.
 ---
 
 # De kruistabel: pd.crosstab()

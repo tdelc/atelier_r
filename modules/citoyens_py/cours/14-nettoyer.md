@@ -2,6 +2,7 @@
 titre: Nettoyer une table
 resume: Préparer un extrait du Registre national avant de le coupler - dates en deux formats, sexe codé 1/2, historique d'adresses, anciens codes de communes après les fusions de 2025, décès ; contrôler la cohérence avec l'enquête.
 partie: Vos propres fichiers
+fil_rouge: Avant de coupler l'extrait du Registre national, il faut le rendre fiable : dates, sexe, adresses, communes fusionnées, décès.
 ---
 
 # L'extrait du Registre national

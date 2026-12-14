@@ -2,6 +2,7 @@
 titre: Structurer un traitement
 resume: Décomposer un traitement en fonctions simples, les enchaîner, les appliquer à plusieurs fichiers et vérifier les résultats avec assert.
 partie: Demi-journée 3 · Fonctions et traitements réutilisables
+fil_rouge: Le contrôle des fichiers de population devient un vrai traitement : comment le découper en étapes simples et le vérifier ?
 ---
 
 # Cellule de départ : les outils

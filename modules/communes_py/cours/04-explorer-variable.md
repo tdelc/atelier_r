@@ -2,6 +2,7 @@
 titre: Explorer une variable
 resume: describe(), quantiles, histogramme et diagramme en barres rapides pour regarder une colonne.
 partie: Les bases
+fil_rouge: Les communes ont-elles toutes à peu près la même taille, ou quelques très grandes tirent-elles les chiffres ?
 ---
 
 # describe() : le résumé d'une colonne numérique

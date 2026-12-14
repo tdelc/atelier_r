@@ -2,6 +2,7 @@
 titre: Een analyse van A tot Z
 resume: Volledige casestudy - kleine en grote gemeenten, een ander landschap naargelang van het gewest? Van de vraag tot de conclusie, met haar grenzen.
 partie: Casestudy
+fil_rouge: « Wallonië heeft veel kleine gemeenten »: klopt dat, en wat verandert dat voor de inwoners?
 ---
 
 # De vraag

@@ -2,6 +2,7 @@
 titre: Lussen en functies
 resume: Een stap herhalen voor elke provincie of elk bestand met for, en dan je eigen functie schrijven om geen code meer te kopiëren.
 partie: Verder gaan
+fil_rouge: Dezelfde tabel voor elk van de elf provincies, of dezelfde inlezing voor elk bestand: hoe vermijd je dat je de code tien keer overschrijft?
 ---
 
 # Wanneer heb je een lus nodig?

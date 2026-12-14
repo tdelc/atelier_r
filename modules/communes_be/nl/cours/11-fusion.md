@@ -2,6 +2,7 @@
 titre: Meerdere bronnen koppelen
 resume: Stapelen met concat(), koppelen met merge(); het type koppeling kiezen; een koppeling controleren met indicator en validate.
 partie: Halve dag 5 · Aggregaties, koppeling en consolidatie
+fil_rouge: Aan elke gemeente haar arrondissement en provincie toevoegen, vanuit de NUTS-nomenclatuur, zonder rijen te verdubbelen.
 ---
 
 # Tabellen stapelen: concat()

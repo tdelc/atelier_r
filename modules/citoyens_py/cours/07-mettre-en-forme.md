@@ -2,6 +2,7 @@
 titre: Mettre en forme un tableau
 resume: Trier, passer des modalités en colonnes (pivot_table), un taux pondéré en tableau à double entrée, revenir au format long (melt), renommer.
 partie: Les bases
+fil_rouge: Un tableau « régions × âges » du taux de pauvreté, propre et lisible, prêt à publier.
 ---
 
 # Trier : sort_values()

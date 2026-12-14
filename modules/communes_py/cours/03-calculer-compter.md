@@ -2,6 +2,7 @@
 titre: Calculer et compter
 resume: Résumer une colonne en un chiffre (somme, moyenne, médiane…), compter les lignes et les modalités avec len() et value_counts().
 partie: Les bases
+fil_rouge: Combien d'habitants compte la Belgique, et quelle est la taille d'une commune « typique » ?
 ---
 
 # Résumer une colonne en un chiffre

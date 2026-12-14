@@ -2,6 +2,7 @@
 titre: Les pourcentages d'un tableau croisé
 resume: pd.crosstab() pondéré ; pourcentages en ligne, en colonne, du total ; « parmi les pauvres » ou « parmi les chômeurs » - le bon dénominateur.
 partie: Les bases
+fil_rouge: Parmi les pauvres, combien de chômeurs ? Parmi les chômeurs, combien de pauvres ? Deux questions, deux pourcentages.
 ---
 
 # Un tableau croisé pondéré : pd.crosstab()

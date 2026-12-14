@@ -2,6 +2,7 @@
 titre: Aan de slag
 resume: De tabel van de gemeenten, haar rijen en kolommen; tonen, de structuur bekijken, een resultaat bewaren, stappen aaneenschakelen.
 partie: De basis
+fil_rouge: We krijgen de tabel van de Belgische gemeenten: wat staat erin, hoeveel rijen, welke kolommen, en hoe ziet een gemeente eruit?
 ---
 
 # De tabel van de Belgische gemeenten: gemeenten

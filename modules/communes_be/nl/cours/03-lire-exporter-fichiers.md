@@ -2,6 +2,7 @@
 titre: Bestanden inlezen en wegschrijven
 resume: CSV-, TXT- en Excel-bestanden inlezen met pandas met het juiste scheidingsteken, de juiste codering, kopregels en types; een tabel wegschrijven.
 partie: Halve dag 1 · Basis en bestanden
+fil_rouge: De bevolkingsbestanden van Statbel komen in CSV, TXT en Excel: hoe lees je ze correct in, en hoe sla je een resultaat op?
 ---
 
 # De bestanden van de cursus

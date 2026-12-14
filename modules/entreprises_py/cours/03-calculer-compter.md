@@ -2,6 +2,7 @@
 titre: Calculer et compter
 resume: Sommes, moyennes, comptages ; value_counts() pour les modalités ; len() pour les lignes ; attention aux valeurs manquantes.
 partie: Les bases
+fil_rouge: Combien d'entreprises, combien de salariés, quel chiffre d'affaires au total ?
 ---
 
 # Une somme, une moyenne

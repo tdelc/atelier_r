@@ -2,6 +2,7 @@
 titre: Types et opérateurs
 resume: Variables, types de base (nombres, texte, booléens, dates), conversions, calculs et comparaisons.
 partie: Demi-journée 1 · Fondamentaux et fichiers
+fil_rouge: Avant les tables : comment Python range-t-il un code INS, une population, une date, et comment calcule-t-il avec ?
 ---
 
 # Demi-journée 1 : fondamentaux et fichiers de données

@@ -2,6 +2,7 @@
 titre: Consolideren en herlezen met DuckDB
 resume: Een volledige consolidatieverwerking, indicatoren per provincie, een Parquet-bestand herlezen in SQL met DuckDB; DuckDB en pandas in de browser.
 partie: Halve dag 5 · Aggregaties, koppeling en consolidatie
+fil_rouge: Van de opgeschoonde tabel naar indicatoren per provincie: consolideren, controleren en het resultaat herlezen in SQL.
 ---
 
 # Demonstratie: consolideren en de koppeling controleren

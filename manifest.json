@@ -3789,7 +3789,7 @@
       "checksum": "425b08c8825c54a7d577dd8b9ed34df8"
     },
     "i18n/interface.csv": {
-      "checksum": "b7eccc1a3dd9506318086ec65634deba"
+      "checksum": "de28dcdfdc9c7f1fa478167e1f29d7c5"
     },
     "modules/meteo/BDD_METEO.rds": {
       "checksum": "5e359a0fb07b0c00de289a8384096f9a"
@@ -4185,7 +4185,7 @@
       "checksum": "6b127d9b4966d370b060d00096774a8d"
     },
     "R/content.R": {
-      "checksum": "48751edfa6ebace933622d2ee1f757de"
+      "checksum": "1a5482b18f7596f2fbe49ce6f08186f3"
     },
     "R/data.R": {
       "checksum": "4a947a2a42d3c587fe18cb89da443e67"
@@ -4197,7 +4197,7 @@
       "checksum": "8734ce540549d5628b01318d44971916"
     },
     "R/mod_cours.R": {
-      "checksum": "88bb255af72bfeac3e037f28fa8c2417"
+      "checksum": "e987e13673337b2c95baf9283b9bbfad"
     },
     "R/mod_dashboard.R": {
       "checksum": "fd746485c7f4735dde7a9317b02b905d"
@@ -4218,7 +4218,7 @@
       "checksum": "08a4d4fbc7c108ff3b1be1cf8175b0be"
     },
     "R/syllabus.R": {
-      "checksum": "1358f43db831f6f46f4cfe03710d85ae"
+      "checksum": "e91601b3fa9900bee6dca6c8799c7ad5"
     },
     "R/ui_helpers.R": {
       "checksum": "669e900bff16f3d6d1bf9df0d44d7973"
@@ -4227,7 +4227,7 @@
       "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "www/atelier.css": {
-      "checksum": "e3898cd1e3b7e3dde06a2ae97cff90a4"
+      "checksum": "da1b81f4e6b6d37686b4c056bb13570b"
     },
     "www/atelier.js": {
       "checksum": "2be01f27e1b558d7eba5d3b127cde31c"

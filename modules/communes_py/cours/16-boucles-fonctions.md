@@ -2,6 +2,7 @@
 titre: Boucles et fonctions
 resume: Répéter une étape pour chaque province ou chaque fichier avec for, puis écrire sa propre fonction pour ne plus recopier de code.
 partie: Pour aller plus loin
+fil_rouge: Le même tableau pour chacune des onze provinces, ou la même lecture pour chaque fichier : comment éviter de recopier dix fois le code ?
 ---
 
 # Quand a-t-on besoin d'une boucle ?

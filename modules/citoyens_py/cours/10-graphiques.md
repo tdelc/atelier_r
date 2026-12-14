@@ -2,6 +2,7 @@
 titre: Graphiques avec seaborn
 resume: Préparer une table de taux pondérés, puis la dessiner - barres, histogrammes pondérés, boîtes, barres groupées, empilées ; titres, axes et export.
 partie: Représenter
+fil_rouge: Comment montrer en un graphique que le risque de pauvreté varie selon la région et l'âge ?
 ---
 
 # Deux bibliothèques : seaborn et matplotlib

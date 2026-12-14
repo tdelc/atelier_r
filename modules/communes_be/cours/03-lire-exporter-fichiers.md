@@ -2,6 +2,7 @@
 titre: Lire et exporter des fichiers
 resume: Lire des fichiers CSV, TXT et Excel avec pandas en réglant séparateur, encodage, en-têtes et types ; exporter un tableau.
 partie: Demi-journée 1 · Fondamentaux et fichiers
+fil_rouge: Les fichiers de population de Statbel arrivent en CSV, TXT et Excel : comment les lire correctement, puis enregistrer un résultat ?
 ---
 
 # Les fichiers du cours

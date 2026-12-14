@@ -198,6 +198,8 @@ mod_cours_server <- function(id, module, bus, main_session) {
           h2(L$titre),
           if (!isTRUE(L$traduit)) div(class = "non-traduit", icon("language"), " ", tr("contenu.non_traduit")),
           p(class = "lead-sub", L$resume),
+          if (nzchar(L$fil_rouge %||% ""))
+            div(class = "fil-rouge", icon("compass"), " ", strong(tr("cours.fil_rouge")), " ", L$fil_rouge),
           div(class = "card-dots",
               lapply(seq_len(n), function(i) {
                 tags$button(type = "button",

@@ -2,6 +2,7 @@
 titre: Een tabel vormgeven
 resume: Sorteren, waarden naar kolommen omzetten (pivot_table), terug naar het lange formaat (melt), ontdubbelen.
 partie: De basis
+fil_rouge: Het resultaat klopt, maar is nog niet leesbaar: een tabel « gewesten × geslacht » of « gewesten × grootte » klaar om te publiceren.
 ---
 
 # Sorteren: sort_values()

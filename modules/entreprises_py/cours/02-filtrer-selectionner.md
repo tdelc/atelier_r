@@ -2,6 +2,7 @@
 titre: Filtrer et sélectionner
 resume: Garder des lignes avec une condition entre crochets ou avec query(), des colonnes avec [[...]] ; conditions sur du texte, des nombres, des listes, des débuts de code.
 partie: Les bases
+fil_rouge: On ne s'intéresse qu'à certaines entreprises : par exemple les employeurs de la construction en Wallonie, avec quelques colonnes.
 ---
 
 # Filtrer les lignes selon des conditions

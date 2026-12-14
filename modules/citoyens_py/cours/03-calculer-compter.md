@@ -2,6 +2,7 @@
 titre: Calculer et compter
 resume: Compter des personnes de l'échantillon ou de la population ; sommes et moyennes pondérées ; value_counts() ; l'unité d'observation - personne ou ménage.
 partie: Les bases
+fil_rouge: Combien de chômeurs en Belgique ? Compter les répondants ne suffit pas : il faut estimer la population.
 ---
 
 # Compter des lignes, ou des habitants ?

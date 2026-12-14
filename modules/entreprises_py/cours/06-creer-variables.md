@@ -2,6 +2,7 @@
 titre: Créer des variables
 resume: Une nouvelle colonne par calcul ; productivité, âge ; classes de taille avec pd.cut() ; conditions avec np.where() ; part dans le groupe avec transform().
 partie: Les bases
+fil_rouge: Pour comparer les entreprises, il faut de nouvelles colonnes : une classe de taille, une productivité, un âge, un poids dans le secteur.
 ---
 
 # Une colonne calculée

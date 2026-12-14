@@ -2,6 +2,7 @@
 titre: Structures conditionnelles
 resume: if, elif et else ; l'indentation ; combiner des conditions et traiter une valeur manquante ; des règles de validation.
 partie: Demi-journée 2 · Conditions et boucles
+fil_rouge: Chaque ligne d'un fichier de population doit être vérifiée : code valide, sexe connu, population positive. Comment écrire ces règles ?
 ---
 
 # Demi-journée 2 : conditions et boucles

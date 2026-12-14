@@ -2,6 +2,7 @@
 titre: Structures, indexation et slicing
 resume: Listes, tuples, ensembles et dictionnaires ; extraire un élément par sa position ou une tranche.
 partie: Demi-journée 1 · Fondamentaux et fichiers
+fil_rouge: Une liste de communes, une correspondance entre codes et noms : comment ranger plusieurs valeurs ensemble et en extraire une ?
 ---
 
 # Quatre structures pour regrouper des valeurs

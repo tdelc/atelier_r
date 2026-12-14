@@ -2,6 +2,7 @@
 titre: Mise en route
 resume: La table des personnes, ses lignes et ses colonnes ; un échantillon d'enquête et ses pondérations ; afficher, regarder la structure, garder un résultat, enchaîner les étapes.
 partie: Les bases
+fil_rouge: On reçoit un échantillon d'enquête auprès des ménages : qui y est représenté, et combien d'habitants « vaut » chaque répondant ?
 ---
 
 # La table des personnes : personnes

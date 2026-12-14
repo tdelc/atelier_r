@@ -2,6 +2,7 @@
 titre: Grafieken met seaborn
 resume: Een tabel voorbereiden en dan tekenen - staven, histogrammen, boxplots, puntenwolken, gestapelde staven; titels, assen en wegschrijven.
 partie: Voorstellen
+fil_rouge: Een tabel met cijfers lees je niet in één oogopslag: hoe toon je de verschillen in grootte tussen gemeenten en gewesten?
 ---
 
 # Twee bibliotheken: seaborn en matplotlib

@@ -2,6 +2,7 @@
 titre: Graphiques avec seaborn
 resume: Préparer une table, puis la dessiner - barres, histogrammes, boîtes, nuages de points, barres empilées ; titres, axes et export.
 partie: Représenter
+fil_rouge: Un tableau de chiffres ne se lit pas d'un coup d'œil : comment montrer les écarts de taille entre communes et entre régions ?
 ---
 
 # Deux bibliothèques : seaborn et matplotlib

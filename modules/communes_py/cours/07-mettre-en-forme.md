@@ -2,6 +2,7 @@
 titre: Mettre en forme un tableau
 resume: Trier, passer des modalités en colonnes (pivot_table), revenir au format long (melt), dédoublonner.
 partie: Les bases
+fil_rouge: Le résultat est juste, mais pas encore lisible : un tableau « régions × sexe » ou « régions × taille » prêt à publier.
 ---
 
 # Trier : sort_values()

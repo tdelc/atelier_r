@@ -2,6 +2,7 @@
 titre: Consolider et relire avec DuckDB
 resume: Un traitement de consolidation complet, des indicateurs par province, un fichier Parquet relu en SQL avec DuckDB ; DuckDB et pandas dans le navigateur.
 partie: Demi-journée 5 · Agrégations, fusion et consolidation
+fil_rouge: De la table nettoyée aux indicateurs par province : consolider, contrôler, puis relire le résultat en SQL.
 ---
 
 # Démonstration : consolider et contrôler la fusion

@@ -2,6 +2,7 @@
 titre: Sélection, filtrage et nettoyage
 resume: loc et iloc ; filtrer et trier ; doublons ; valeurs manquantes ; harmoniser une colonne, convertir les types, créer une variable.
 partie: Demi-journée 4 · Inspection, sélection et nettoyage
+fil_rouge: La table de population contient des doublons, des manquants et des modalités mal écrites : comment obtenir une table propre ?
 ---
 
 # loc : sélectionner par étiquettes

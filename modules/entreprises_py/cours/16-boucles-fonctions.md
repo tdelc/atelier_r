@@ -2,6 +2,7 @@
 titre: Boucles et fonctions
 resume: Répéter une étape pour chaque secteur ou chaque fichier avec for, puis écrire ses propres fonctions - nettoyer un numéro, vérifier une clé, produire une fiche sectorielle.
 partie: Pour aller plus loin
+fil_rouge: Une fiche pour chaque secteur, un fichier pour chaque région : comment automatiser sans recopier le code ?
 ---
 
 # Quand a-t-on besoin d'une boucle ?

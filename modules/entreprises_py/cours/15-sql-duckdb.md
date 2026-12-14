@@ -2,6 +2,7 @@
 titre: Interroger ses tables en SQL avec DuckDB
 resume: Écrire en SQL, comme avec PROC SQL, sur des tables pandas ou directement sur des fichiers ; jointures, HAVING ; passer de SQL à pandas.
 partie: Vos propres fichiers
+fil_rouge: Habitué de PROC SQL ? Les mêmes tableaux par secteur, écrits en SQL sur les tables et les fichiers.
 ---
 
 # Pourquoi DuckDB ?

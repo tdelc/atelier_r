@@ -2,6 +2,7 @@
 titre: Graphiques avec seaborn
 resume: Préparer une table, puis la dessiner - barres, histogrammes sur échelle logarithmique, boîtes, nuages de points, barres empilées ; titres, axes et export.
 partie: Représenter
+fil_rouge: Comment montrer en un graphique que l'emploi est concentré dans quelques grandes entreprises ?
 ---
 
 # Deux bibliothèques : seaborn et matplotlib

@@ -2,6 +2,7 @@
 titre: Calculer par groupe
 resume: Découper la table avec groupby() pour obtenir un résultat par province, par région, par arrondissement.
 partie: Les bases
+fil_rouge: Un même chiffre, mais pour chaque province ou chaque région : le tableau de base de toute publication.
 ---
 
 # Une question par groupe

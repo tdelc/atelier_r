@@ -2,6 +2,7 @@
 titre: DataFrames en inspectie
 resume: Series en DataFrame; een Parquet-bestand inlezen; een tabel inspecteren met shape, head, info, describe en unique.
 partie: Halve dag 4 · Inspectie, selectie en opschoning
+fil_rouge: We krijgen de bevolkingstabel: wat staat erin, en wat ziet er abnormaal uit?
 ---
 
 # Halve dag 4: inspectie, selectie en opschoning

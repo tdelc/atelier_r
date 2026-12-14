@@ -2,6 +2,7 @@
 titre: Interroger ses tables en SQL avec DuckDB
 resume: Écrire en SQL, comme avec PROC SQL ; des taux pondérés avec SUM(poids) ; des jointures avec les fichiers administratifs ; lire un fichier directement.
 partie: Vos propres fichiers
+fil_rouge: Habitué de PROC SQL ? Les mêmes taux pondérés, écrits en SQL sur les tables et les fichiers.
 ---
 
 # Pourquoi DuckDB ?

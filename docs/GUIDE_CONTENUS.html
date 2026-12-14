@@ -729,6 +729,7 @@ module.</p>
 titre: Ma nouvelle leçon
 resume: Une phrase qui s&#39;affiche sous le titre.
 partie: Compléments
+fil_rouge: (facultatif) La question qui guide la lecture de la leçon.
 ---
 
 # Titre de la première carte
@@ -753,6 +754,12 @@ Commentaire affiché sous le résultat.
 <code>partie</code> regroupe les leçons dans la liste de gauche (« Les
 bases », « Pour aller plus loin », « Étude de cas », « Compléments »…).
 Une nouvelle valeur crée un nouveau groupe.</li>
+<li><strong>Le fil rouge</strong> (<code>fil_rouge:</code>, facultatif) :
+une question de recherche ou un besoin de traitement, en une phrase, qui
+guide la lecture. Il s’affiche dans un bandeau sous le résumé, sur toutes
+les cartes de la leçon, et dans le syllabus. La leçon n’a pas à y
+répondre exactement : c’est un repère, pas un énoncé. Sur une seule ligne,
+sans markdown.</li>
 <li><strong>Chaque titre de niveau 1</strong> (<code># …</code>)
 commence une <strong>carte</strong>. Les commentaires R
 (<code># …</code>) à l’intérieur des blocs de code ne sont pas confondus

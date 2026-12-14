@@ -2,6 +2,7 @@
 titre: Een tabel opschonen
 resume: Dubbels, ontbrekende waarden, slecht geschreven categorieën en onmogelijke waarden opsporen en behandelen; bijhouden wat je verwijdert.
 partie: Je eigen bestanden
+fil_rouge: De gewestelijke leveringen bevatten fouten: welke, wat doe je met elke fout, en hoe verantwoord je het eindtotaal?
 ---
 
 # De drie gewestelijke leveringen

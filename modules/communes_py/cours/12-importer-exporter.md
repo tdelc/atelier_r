@@ -2,6 +2,7 @@
 titre: Importer et exporter ses fichiers
 resume: Lire un CSV, un TXT, un Excel, un Parquet en réglant séparateur, encodage, en-têtes et types ; contrôler l'importation ; exporter un résultat.
 partie: Vos propres fichiers
+fil_rouge: Les données n'arrivent pas toujours prêtes : il faut lire soi-même les fichiers de Statbel, dans leurs formats d'origine, sans rien perdre.
 ---
 
 # Les fichiers de votre dossier

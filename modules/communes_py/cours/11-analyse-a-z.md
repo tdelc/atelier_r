@@ -2,6 +2,7 @@
 titre: Une analyse de A à Z
 resume: Étude de cas complète - petites et grandes communes, un paysage différent selon les régions ? De la question à la conclusion, avec ses limites.
 partie: Étude de cas
+fil_rouge: « La Wallonie a beaucoup de petites communes » : est-ce vrai, et qu'est-ce que cela change pour les habitants ?
 ---
 
 # La question

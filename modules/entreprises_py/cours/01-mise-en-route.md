@@ -2,6 +2,7 @@
 titre: Mise en route
 resume: La table des entreprises, ses lignes et ses colonnes ; afficher, regarder la structure, garder un résultat, enchaîner les étapes.
 partie: Les bases
+fil_rouge: On reçoit un extrait de la Banque-Carrefour des Entreprises : que contient-il, et à quoi ressemble une entreprise dans cette table ?
 ---
 
 # La table des entreprises : entreprises

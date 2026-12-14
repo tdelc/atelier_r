@@ -94,6 +94,7 @@ read_lesson <- function(path) {
   list(id = id,
        titre = fm$meta$titre %||% id,
        resume = fm$meta$resume %||% "",
+       fil_rouge = fm$meta$fil_rouge %||% "",
        partie = fm$meta$partie %||% "",
        format = fm$meta$format,
        cards = cards)
