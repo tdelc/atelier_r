@@ -153,8 +153,30 @@ prefix_lines <- function(x) {
 # --- Markdown avec encadrés « ::: nom … ::: » ------------------------------------
 # usage, piege, note, etape, et pour les diapositives : incremental, centre,
 # notes, colonnes (colonnes séparées par une ligne « ||| »).
+# Contenu masqué jusqu'au clic : « ::: cache Titre », ou « cache » après le nom
+# d'un encadré (« ::: piege cache Titre »). Titre facultatif.
 
-md_box <- function(box, box_buf, render) {
+# « ::: piege cache Titre » -> list(nom, cache, titre)
+md_box_ouverture <- function(l) {
+  reste <- trimws(sub("^:::\\s*", "", sub("cach\u00e9", "cache", l, fixed = TRUE)))
+  nom <- sub("^([a-z]+).*$", "\\1", reste)
+  reste <- trimws(substring(reste, nchar(nom) + 1L))
+  cache <- identical(nom, "cache")
+  if (!cache && grepl("^cache(\\s|$)", reste)) {
+    cache <- TRUE
+    reste <- trimws(substring(reste, 6L))
+  }
+  list(nom = nom, cache = cache, titre = if (cache) reste else "")
+}
+
+md_box <- function(ouverture, box_buf, render) {
+  box <- ouverture$nom
+  if (ouverture$cache) {
+    titre <- if (nzchar(ouverture$titre)) gsub("^<p>|</p>\\s*$", "", render(ouverture$titre))
+      else esc(tr("encadre.afficher"))
+    return(sprintf('<details class="callout callout-%s encadre-cache"><summary>%s</summary><div class="cache-contenu">%s</div></details>',
+                   box, titre, render(box_buf)))
+  }
   if (identical(box, "colonnes")) {
     sep <- grepl("^\\|\\|\\|\\s*$", box_buf)
     grp <- cumsum(sep)
@@ -192,7 +214,7 @@ md_to_html <- function(text, module = NULL, lang = langue()) {
   for (l in lines) {
     if (is.null(box) && grepl("^:::\\s*[a-z]+", l)) {
       out <- c(out, render(buf)); buf <- character()
-      box <- sub("^:::\\s*([a-z]+).*$", "\\1", l)
+      box <- md_box_ouverture(l)
     } else if (!is.null(box) && grepl("^:::\\s*$", l)) {
       out <- c(out, md_box(box, box_buf, render))
       box <- NULL; box_buf <- character()

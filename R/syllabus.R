@@ -137,7 +137,13 @@ syllabus_document <- function(module, lang = langue()) {
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
     "<title>", htmltools::htmlEscape(paste(tr("syllabus.bouton"), "·", B$titre)), "</title>",
     "<style>", css, "</style></head><body class=\"syllabus\">",
-    as.character(corps), "</body></html>")
+    as.character(corps),
+    # à l'impression, les encadrés masqués (::: cache) s'ouvrent, puis se referment
+    "<script>(function(){var f=[];addEventListener('beforeprint',function(){",
+    "f=[].slice.call(document.querySelectorAll('details.encadre-cache:not([open])'));",
+    "f.forEach(function(d){d.open=true;});});addEventListener('afterprint',function(){",
+    "f.forEach(function(d){d.open=false;});f=[];});})();</script>",
+    "</body></html>")
   list(html = html, py = py,
        fichier = paste0("syllabus_", module, "_", lang, ".html"))
 }

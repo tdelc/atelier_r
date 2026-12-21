@@ -134,6 +134,7 @@
     var lettre = (e.key === "f" || e.key === "F" || e.key === "n" || e.key === "N") && !e.ctrlKey && !e.metaKey;
     if (!avant && !arriere && !lettre) return;
     var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag === "SUMMARY" && e.key === " ") return;   // Espace ouvre l'encadré masqué
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (document.activeElement && document.activeElement.closest(".ace_editor")) return;
     if (document.querySelector(".tour-box") && document.querySelector(".tour-box").style.display === "block") return;

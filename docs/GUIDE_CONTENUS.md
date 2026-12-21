@@ -235,6 +235,30 @@ L'erreur classique…
 
 À l'intérieur d'un encadré, tout le markdown fonctionne (tableaux, listes, code). **Pour un exemple de code non exécuté dans un encadré**, utilisez un bloc ```` ``` ```` **sans** le `r`.
 
+#### Masquer un contenu jusqu'au clic (anti-spoil)
+
+`::: cache` crée un encadré replié : seul son titre est visible, et l'étudiant clique dessus pour afficher la suite. Le mot `cache` s'ajoute aussi après le nom de n'importe quel encadré, qui garde alors sa couleur.
+
+````markdown
+::: cache Voir la réponse
+Il y a **42** communes…
+:::
+
+::: piege cache Pourquoi ce résultat est-il faux ?
+Les valeurs manquantes…
+:::
+
+::: note cache
+Sans titre, l'encadré affiche « Cliquer pour afficher ».
+:::
+````
+
+- Fonctionne partout où le markdown est accepté : leçons, diapositives, pistes, exercices.
+- Le titre est facultatif ; il reste visible, donc n'y mettez pas la réponse.
+- Comme dans tout encadré, pas de bloc ```` ```r ```` ou ```` ```python ```` à l'intérieur : utilisez ```` ``` ```` seul.
+- Dans le syllabus, l'encadré reste cliquable à l'écran et s'ouvre à l'impression.
+- Dans une traduction, gardez le mot `cache` et traduisez le titre.
+
 ### Des images
 
 Placez l'image dans le dossier **`images/`** du module, puis citez-la dans n'importe quel texte (leçon, diapositive, piste, exercice) :

@@ -3789,7 +3789,7 @@
       "checksum": "425b08c8825c54a7d577dd8b9ed34df8"
     },
     "i18n/interface.csv": {
-      "checksum": "de28dcdfdc9c7f1fa478167e1f29d7c5"
+      "checksum": "d0d03f511d9ae1575f3201fd5d7a486b"
     },
     "modules/meteo/BDD_METEO.rds": {
       "checksum": "5e359a0fb07b0c00de289a8384096f9a"
@@ -4212,13 +4212,13 @@
       "checksum": "02e8d29b87c4f2829b8c077b56cf0418"
     },
     "R/render.R": {
-      "checksum": "7a9fd046a0b542129330c393024fd889"
+      "checksum": "4945e635611285f7e1341ad594096393"
     },
     "R/sandbox.R": {
       "checksum": "08a4d4fbc7c108ff3b1be1cf8175b0be"
     },
     "R/syllabus.R": {
-      "checksum": "e91601b3fa9900bee6dca6c8799c7ad5"
+      "checksum": "529c16757a1cdf9569b191a79a0c98a6"
     },
     "R/ui_helpers.R": {
       "checksum": "669e900bff16f3d6d1bf9df0d44d7973"
@@ -4227,10 +4227,10 @@
       "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "www/atelier.css": {
-      "checksum": "da1b81f4e6b6d37686b4c056bb13570b"
+      "checksum": "d1d6bb685c581d8315e28dd83a35a09f"
     },
     "www/atelier.js": {
-      "checksum": "2be01f27e1b558d7eba5d3b127cde31c"
+      "checksum": "d7290f9a3bea51ab237d95b2c23ae355"
     },
     "www/topojson/world_110m.json": {
       "checksum": "0e2123ccdd11302864757cc96a1939fd"

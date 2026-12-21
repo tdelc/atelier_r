@@ -198,6 +198,7 @@ app.description,"Apprendre l'analyse de bases de données avec R et Python : cou
 nav.visite,Visite,Rondleiding,Tour
 diapo.precedente,Diapositive précédente (←),Vorige dia (←),Previous slide (←)
 diapo.suivante,Diapositive suivante (→),Volgende dia (→),Next slide (→)
+encadre.afficher,Cliquer pour afficher,Klik om te tonen,Click to reveal
 diapo.notes,Notes,Notities,Notes
 diapo.notes_aide,Notes de l'orateur (N),Sprekersnotities (N),Speaker notes (N)
 diapo.plein_ecran,Plein écran (F),Volledig scherm (F),Full screen (F)
