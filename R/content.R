@@ -128,7 +128,7 @@ read_pistes <- function(path) {
     after  <- if (is.na(first_run)) list() else segs[-seq_len(first_run)]
     txt <- function(l) paste(vapply(Filter(function(x) x$type == "text", l), `[[`, "", "md"),
                              collapse = "\n\n")
-    list(title = s$title, meta = tm$meta,
+    list(title = s$title, meta = tm$meta, groupe = tm$meta$groupe %||% "",
          description = txt(before),
          code = if (is.na(first_run)) "" else segs[[first_run]]$code,
          setup = paste(setup, collapse = "\n"),

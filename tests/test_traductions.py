@@ -113,6 +113,9 @@ def comparer(module, lang, rel, erreurs):
         a, b = sections(read(fr)), sections(read(tr_))
         if len(a) != len(b):
             erreurs.append(f"{nom} : {len(b)} pistes, {len(a)} en français")
+        for i, (x, y) in enumerate(zip(a, b), 1):
+            if ("groupe" in meta_exercice(x["lines"])) != ("groupe" in meta_exercice(y["lines"])):
+                erreurs.append(f"{nom}, piste {i} : clé groupe présente d'un seul côté")
 
 
 def interface(erreurs, avertissements):

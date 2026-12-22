@@ -3,6 +3,7 @@ base: naissances
 ---
 
 # Explorer une variable au choix
+groupe: Explorer et filtrer
 
 Les trois commandes de base pour découvrir une variable : un aperçu, un résumé, une distribution. Le code ci-dessous regarde l'âge du père.
 
@@ -20,6 +21,7 @@ hist(BDD_NAIS$AGEPERE)
 - Que donne `summary()` sur une colonne de texte, comme `DEPNAIS` ?
 
 # Filtrer une population
+groupe: Explorer et filtrer
 
 Combien de naissances dans votre département ? Et parmi elles, combien de filles ?
 
@@ -42,6 +44,7 @@ BDD_NAIS |>
 - Utilisez `%in%` pour compter les naissances de plusieurs départements à la fois.
 
 # Comparer des groupes
+groupe: Comparer des groupes
 
 Un indicateur, calculé pour chaque modalité d'une variable de groupe. Ici, l'âge moyen des parents selon le nombre d'enfants issus de l'accouchement.
 
@@ -61,6 +64,7 @@ BDD_NAIS |>
 - Regroupez selon **deux** variables : `group_by(SEXE, NBENF)`.
 
 # Créer des catégories avec cut()
+groupe: Catégories et tableaux croisés
 
 Découper l'âge de la mère en tranches, puis compter. Les bornes sont un **choix** : modifiez-les et regardez ce qui change.
 
@@ -79,6 +83,7 @@ BDD_NAIS |>
 - Remplacez `count(TRANCHE)` par `group_by(TRANCHE) |> summarise(PART_MARIES = mean(AMAR != "0000"))`.
 
 # Construire un tableau croisé
+groupe: Catégories et tableaux croisés
 
 Un `count()` sur deux variables, puis un `pivot_wider()` pour passer l'une d'elles en colonnes.
 
@@ -96,6 +101,7 @@ BDD_NAIS |>
 - Remplacez `count()` par `summarise(AGE_MERE = mean(AGEMERE))` (pensez à changer `values_from`).
 
 # Classer les départements
+groupe: Comparer des groupes
 
 Quels départements ont les mères les plus jeunes ? Un indicateur par département, puis un tri.
 
@@ -115,6 +121,7 @@ BDD_NAIS |>
 - Ajoutez `|> print(n = 20)` pour voir plus de lignes.
 
 # Un premier graphique
+groupe: Graphiques et cartes
 
 Un graphique ggplot2 : on calcule d'abord un tableau, puis on le dessine.
 
@@ -136,6 +143,7 @@ ggplot(NAIS_MOIS, aes(x = MNAIS, y = n)) +
 - Dessinez un histogramme de l'âge du père : `ggplot(BDD_NAIS, aes(x = AGEPERE)) + geom_histogram(binwidth = 1)`.
 
 # Votre propre question
+groupe: À vous de jouer
 
 Un squelette à compléter. Choisissez une population (`filter`), des groupes (`group_by`) et un indicateur (`summarise`).
 
@@ -155,6 +163,7 @@ BDD_NAIS |>
 - Pensez à vérifier chaque variable créée avec `count()` ou `summary()`.
 
 # Pourcentages : en ligne ou en colonne ?
+groupe: Catégories et tableaux croisés
 
 Le même tableau croisé, en pourcentage **en ligne**. Changez la variable du `group_by()` pour obtenir le pourcentage **en colonne**, et observez comment la lecture change.
 
@@ -176,6 +185,7 @@ BDD_NAIS |>
 - Croisez d'autres variables : `INDNATM` et `ORIGINOM`, `MNAIS` et `SEXE`…
 
 # Une carte par département
+groupe: Graphiques et cartes
 
 Un indicateur par département, fusionné avec le fond de carte `CARTE_DEP`, puis dessiné. Changez l'indicateur !
 

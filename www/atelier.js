@@ -155,6 +155,34 @@
                         { priority: "event" });
   });
 
+  // --- Thèmes rétractables des listes latérales -----------------------------------
+  // Shiny redessine la liste à chaque choix : on lui rend les thèmes ouverts ou
+  // fermés par l'étudiant. Un thème s'ouvre aussi quand on arrive dans une de ses
+  // entrées (bouton « Leçon suivante », par exemple).
+  var themes = {}, dernierActif = {};
+  function cleTheme(d) { return d.closest(".side-list").dataset.liste + "|" + d.dataset.groupe; }
+  function appliquerThemes(liste) {
+    var arrivee = dernierActif[liste.dataset.liste] !== liste.dataset.actif;
+    dernierActif[liste.dataset.liste] = liste.dataset.actif;
+    liste.querySelectorAll("details.side-group").forEach(function (d) {
+      var k = cleTheme(d);
+      if (k in themes) d.open = themes[k];
+      if (arrivee && d.querySelector(".side-item.active")) d.open = true;
+      themes[k] = d.open;
+    });
+  }
+  document.addEventListener("toggle", function (e) {
+    if (e.target.matches && e.target.matches(".side-list details.side-group")) themes[cleTheme(e.target)] = e.target.open;
+  }, true);
+  $(function () {
+    document.querySelectorAll("#cours-lessons, #decouverte-pistes, #exercices-liste").forEach(function (zone) {
+      new MutationObserver(function () {
+        var liste = zone.querySelector(".side-list");
+        if (liste && !liste.dataset.pret) { liste.dataset.pret = "1"; appliquerThemes(liste); }
+      }).observe(zone, { childList: true, subtree: true });
+    });
+  });
+
   // --- Progression des exercices -----------------------------------------------
   function readProgress() {
     try { return window.localStorage.getItem(KEY) || "{}"; } catch (err) { return "{}"; }

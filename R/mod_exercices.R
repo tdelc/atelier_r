@@ -208,7 +208,7 @@ mod_exercices_server <- function(id, module, main_session) {
         status = ifelse(nzchar(st), st, "aucun"),
         stringsAsFactors = FALSE
       )
-      side_list(ns("pick"), items, active = ex()$id)
+      side_list(ns("pick"), items, active = ex()$id, cle = paste("exercices", module()))
     })
 
     output$enonce <- renderUI({

@@ -3,6 +3,7 @@ base: meteo
 ---
 
 # Explorer une variable au choix
+groupe: Explorer et filtrer
 
 Les trois commandes de base pour découvrir une variable : un aperçu, un résumé, une distribution. Le code ci-dessous regarde la température maximale.
 
@@ -20,6 +21,7 @@ hist(BDD_METEO$tmax)
 - Pour une variable catégorielle comme `cldc`, utilisez `table(BDD_METEO$cldc, useNA = "ifany")`.
 
 # Filtrer une population
+groupe: Explorer et filtrer
 
 Les jours de forte chaleur dans une ville.
 
@@ -37,6 +39,7 @@ BDD_METEO |>
 - Ajoutez `|> count()` à la fin pour compter au lieu d'afficher.
 
 # Comparer les villes
+groupe: Comparer des groupes
 
 Un indicateur par ville, du plus grand au plus petit.
 
@@ -56,6 +59,7 @@ BDD_METEO |>
 - Ajoutez un `filter(year(date) == 2025)` au début.
 
 # L'évolution année par année
+groupe: Comparer des groupes
 
 Extraire l'année de la date, puis calculer un indicateur par année.
 
@@ -75,6 +79,7 @@ BDD_METEO |>
 - Pourquoi la dernière année (2026) est-elle si chaude ? Indice : regardez `max(BDD_METEO$date)`.
 
 # Des classes de température
+groupe: Catégories et tableaux croisés
 
 Découper la température maximale en classes, puis compter. Les bornes sont un **choix** : modifiez-les.
 
@@ -94,6 +99,7 @@ BDD_METEO |>
 - Remplacez `count(classe)` par `group_by(classe) |> summarise(PLUIE = mean(prcp > 0, na.rm = TRUE))`.
 
 # Construire un tableau croisé
+groupe: Catégories et tableaux croisés
 
 Un indicateur par ville et par saison, avec une colonne par saison.
 
@@ -117,6 +123,7 @@ BDD_METEO |>
 - Ajoutez `|> arrange(desc(`3_Eté`))` (avec les accents graves) pour classer les villes selon l'été.
 
 # Un premier graphique
+groupe: Graphiques et cartes
 
 Un graphique ggplot2 : on calcule d'abord un tableau, puis on le dessine.
 
@@ -140,6 +147,7 @@ ggplot(TEMP_ANNEE, aes(x = annee, y = TEMP_MOY, colour = name)) +
 - Changez le thème : `theme_classic()`, `theme_bw()`.
 
 # Votre propre question
+groupe: À vous de jouer
 
 Un squelette à compléter. Choisissez une population (`filter`), des groupes (`group_by`) et un indicateur (`summarise`).
 
@@ -159,6 +167,7 @@ BDD_METEO |>
 - Pensez à `na.rm = TRUE` et à vérifier chaque variable créée.
 
 # Pourcentages : en ligne ou en colonne ?
+groupe: Catégories et tableaux croisés
 
 Le même tableau croisé, en pourcentage **en ligne** : pour chaque ville, la répartition de ses jours de gel selon le mois. Changez la variable du `group_by()` et observez comment la lecture change.
 
@@ -182,6 +191,7 @@ BDD_METEO |>
 - Remplacez `tmin < 0` par `tmax > 30` pour étudier les jours chauds.
 
 # Une carte des stations
+groupe: Graphiques et cartes
 
 Un indicateur par station, placé sur le fond de carte `CARTE_DEP`. Changez l'indicateur !
 

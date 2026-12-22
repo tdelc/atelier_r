@@ -20,6 +20,9 @@ load_pistes <- function() {
   for (b in names(MODULES)) for (l in names(LANGUES)) pistes_de(b, l)
 }
 
+# Thème d'une piste dans la liste : sa clé « groupe: », sinon « Pistes guidées »
+piste_groupe <- function(p) if (nzchar(p$groupe)) p$groupe else tr("dec.pistes_guidees")
+
 libre_code <- function(module)
   paste0("# ", tr("dec.libre_commentaire"), "\n", info(module)$code_libre, "\n")
 
@@ -163,7 +166,8 @@ mod_decouverte_server <- function(id, module, bus, main_session) {
       items <- data.frame(id = as.character(seq_along(P)),
                           num = sprintf("%02d", seq_along(P)),
                           label = vapply(P, `[[`, "", "title"),
-                          sub = rep("", length(P)), group = rep(tr("dec.pistes_guidees"), length(P)),
+                          sub = rep("", length(P)),
+                          group = vapply(P, piste_groupe, ""),
                           stringsAsFactors = FALSE)
       extra <- data.frame(id = "libre", num = "✎", label = tr("dec.libre"),
                           sub = tr("dec.propre_code"), group = tr("dec.espace_libre"),
@@ -172,7 +176,8 @@ mod_decouverte_server <- function(id, module, bus, main_session) {
         extra <- rbind(data.frame(id = "cours", num = "↩", label = tr("dec.depuis_cours"),
                                   sub = rv$from_cours$titre, group = tr("dec.espace_libre"),
                                   stringsAsFactors = FALSE), extra)
-      side_list(ns("piste"), rbind(items, extra), active = rv$piste)
+      side_list(ns("piste"), rbind(items, extra), active = rv$piste,
+                cle = paste("decouverte", module()), ouverts = tr("dec.espace_libre"))
     })
 
     output$head <- renderUI({

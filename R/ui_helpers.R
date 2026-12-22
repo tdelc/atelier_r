@@ -49,30 +49,31 @@ ace_button <- function(id, editor_id, label, class = "btn-primary btn-sm") {
 }
 
 # Liste latérale (leçons, pistes, exercices) ; items : data.frame(id, num,
-# label, sub, group[, status])
-side_list <- function(input_id, items, active = NULL) {
-  groups <- unique(items$group)
+# label, sub, group[, status]). Chaque groupe est un thème rétractable : seul
+# celui de l'entrée active est ouvert au départ, avec ceux de « ouverts ». Le
+# navigateur retient ensuite, par « cle », ce qui est ouvert (atelier.js).
+side_list <- function(input_id, items, active = NULL, cle = input_id, ouverts = character()) {
+  bouton <- function(it) htmltools::tags$button(
+    type = "button",
+    class = paste("side-item", if (identical(it$id, active)) "active",
+                  if ("status" %in% names(it)) paste0("st-", it$status)),
+    onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'})", input_id, it$id),
+    htmltools::span(class = "side-num", it$num),
+    htmltools::span(class = "side-txt",
+                    htmltools::span(class = "side-label", it$label),
+                    if (nzchar(it$sub %||% "")) htmltools::span(class = "side-sub", it$sub)))
   htmltools::div(
-    class = "side-list",
-    lapply(groups, function(g) {
+    class = "side-list", `data-liste` = cle, `data-actif` = active,
+    lapply(unique(items$group), function(g) {
       it <- items[items$group == g, , drop = FALSE]
-      htmltools::tagList(
-        if (nzchar(g)) htmltools::div(class = "side-group", g),
-        lapply(seq_len(nrow(it)), function(i) {
-          htmltools::tags$button(
-            type = "button",
-            class = paste("side-item", if (identical(it$id[i], active)) "active",
-                          if ("status" %in% names(it)) paste0("st-", it$status[i])),
-            onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'})",
-                              input_id, it$id[i]),
-            htmltools::span(class = "side-num", it$num[i]),
-            htmltools::span(class = "side-txt",
-                            htmltools::span(class = "side-label", it$label[i]),
-                            if (nzchar(it$sub[i] %||% ""))
-                              htmltools::span(class = "side-sub", it$sub[i]))
-          )
-        })
-      )
+      boutons <- lapply(seq_len(nrow(it)), function(i) bouton(it[i, , drop = FALSE]))
+      if (!nzchar(g)) return(htmltools::tagList(boutons))
+      htmltools::tags$details(
+        class = "side-group", `data-groupe` = g,
+        open = if (g %in% ouverts || any(it$id %in% active)) NA,
+        htmltools::tags$summary(htmltools::span(class = "side-group-titre", g),
+                                htmltools::span(class = "side-group-n", nrow(it))),
+        boutons)
     })
   )
 }

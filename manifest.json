@@ -3849,7 +3849,7 @@
       "checksum": "9c724474f2d9ec2785bd6449638f7c7e"
     },
     "modules/meteo/decouverte.md": {
-      "checksum": "507f3846d6809e8504dc55653155fbe0"
+      "checksum": "3aad19dbd6462620fd6e6769b71e8039"
     },
     "modules/meteo/dictionnaire.csv": {
       "checksum": "cf4d80fee07445d3a76b1e8fe10a9927"
@@ -3918,7 +3918,7 @@
       "checksum": "8782900e61b4b10cf9f73ec0527671dc"
     },
     "modules/naissances/decouverte.md": {
-      "checksum": "1a94f39c4f6cb7a0744aa7b09d2f74c2"
+      "checksum": "da6d876396b88222dba06041a58b9036"
     },
     "modules/naissances/dictionnaire.csv": {
       "checksum": "3a730301c7dd45e9150b1303c45f05d0"
@@ -3978,7 +3978,7 @@
       "checksum": "785b2638bce0ae036cb8ef092a97b398"
     },
     "modules/webscraping/decouverte.md": {
-      "checksum": "2f57fcc2be3196477de38b8cec411af7"
+      "checksum": "dbef71e3ff6a70ca2f1d8f8c49ee7fdd"
     },
     "modules/webscraping/dependances.R": {
       "checksum": "52a66dacfecc7d2d55cb78a9a9f79820"
@@ -4185,7 +4185,7 @@
       "checksum": "6b127d9b4966d370b060d00096774a8d"
     },
     "R/content.R": {
-      "checksum": "1a5482b18f7596f2fbe49ce6f08186f3"
+      "checksum": "d1735c305ffa615b4569b2501a1311cf"
     },
     "R/data.R": {
       "checksum": "4a947a2a42d3c587fe18cb89da443e67"
@@ -4197,16 +4197,16 @@
       "checksum": "8734ce540549d5628b01318d44971916"
     },
     "R/mod_cours.R": {
-      "checksum": "e987e13673337b2c95baf9283b9bbfad"
+      "checksum": "65ef576a5c0b8d9433cf9d5f4c3fe901"
     },
     "R/mod_dashboard.R": {
       "checksum": "fd746485c7f4735dde7a9317b02b905d"
     },
     "R/mod_decouverte.R": {
-      "checksum": "b13f24e8a5986a2b76dd541c8b216e9c"
+      "checksum": "dfdb18e349f9fcbd011e11caca13b92e"
     },
     "R/mod_exercices.R": {
-      "checksum": "a6e93921c1b6084e3d7d8673a77478d9"
+      "checksum": "dcf7e7fed7c1d96c82733312f57d32b4"
     },
     "R/mod_tour.R": {
       "checksum": "02e8d29b87c4f2829b8c077b56cf0418"
@@ -4218,19 +4218,19 @@
       "checksum": "08a4d4fbc7c108ff3b1be1cf8175b0be"
     },
     "R/syllabus.R": {
-      "checksum": "529c16757a1cdf9569b191a79a0c98a6"
+      "checksum": "ab68be823db016a10be368af4b188017"
     },
     "R/ui_helpers.R": {
-      "checksum": "669e900bff16f3d6d1bf9df0d44d7973"
+      "checksum": "ff0c04674f40de34b66b6c3269a8829b"
     },
     "R/viewer.R": {
       "checksum": "328873d7ebfb1188f23f13bcf9866396"
     },
     "www/atelier.css": {
-      "checksum": "d1d6bb685c581d8315e28dd83a35a09f"
+      "checksum": "aa4ba48a1aa67daddd34d98c44e41109"
     },
     "www/atelier.js": {
-      "checksum": "d7290f9a3bea51ab237d95b2c23ae355"
+      "checksum": "774fd53c6c7b1d949ce014dd1bb886c2"
     },
     "www/topojson/world_110m.json": {
       "checksum": "0e2123ccdd11302864757cc96a1939fd"

@@ -3,6 +3,7 @@ module: webscraping
 ---
 
 # Explorer le code source d'une page
+groupe: Lire une page
 
 Lire une page, puis en extraire toutes les balises d'un type. Le code ci-dessous extrait les titres `h3` de la page des actualités de Statbel.
 
@@ -20,6 +21,7 @@ page_actualites %>% html_elements("h3") %>% html_text()
 - `pages_disponibles()` liste les autres pages copiées : essayez la deuxième page des actualités, ou un article.
 
 # Tester des sélecteurs sur une page écrite à la main
+groupe: Lire une page
 
 `read_html()` accepte aussi du code HTML écrit dans un texte : idéal pour essayer un sélecteur sur un cas simple, avant un vrai site.
 
@@ -46,6 +48,7 @@ page %>% html_elements("li.vegetarien") %>% html_text()
 - Ajoutez un plat dans le HTML, avec une nouvelle classe, et sélectionnez-le.
 
 # Suivre un lien vers un article
+groupe: Lire une page
 
 Le titre de chaque actualité est un lien vers l'article complet. On extrait l'adresse, puis on lit l'article.
 
@@ -67,6 +70,7 @@ page_article %>% html_element("div.field--name-body") %>% html_text2()
 - Les intertitres de l'article sont-ils dans des balises `h2` ? Vérifiez avec `html_elements("div.field--name-body h2")`.
 
 # Les encadrés de Wikipédia
+groupe: Lire une page
 
 L'encadré d'un article Wikipédia se transforme en tableau avec `html_table()`. Ici, l'encadré « Administration » de la Belgique.
 
@@ -85,6 +89,7 @@ liste_encadres[[3]] %>% html_table()
 - Les paragraphes de l'article : `page %>% html_elements("p") %>% html_text2() %>% head()`.
 
 # Analyser les actualités collectées
+groupe: Analyser les données collectées
 
 `ACTUS_STATBEL` contient les 30 actualités collectées dans le cours. Le webscraping s'arrête là où commence l'analyse.
 
@@ -101,6 +106,7 @@ ACTUS_STATBEL %>%
 - Le résumé est-il toujours le début du texte ? Comparez `TX_RESUME` et `TX_TEXTE` pour quelques actualités.
 
 # Nettoyer les informations des encadrés
+groupe: Analyser les données collectées
 
 Les informations des encadrés sont du texte brut, notes de bas de page comprises. Ici, la population de chaque pays.
 

@@ -87,6 +87,19 @@ expect("encadré ordinaire inchangé",
 expect("texte avec un argument nommé c", identical(tr("objets.tableau", l = "3", c = 2L, lang = "fr"), "tableau : 3 × 2"))
 expect("panneau des objets avec un tableau", !inherits(tryCatch(env_objects_ui(list2env(list(T1 = data.frame(a = 1)))),
                                                                 error = function(e) e), "error"))
+# Listes latérales : un thème rétractable par groupe
+liste <- as.character(side_list("x", data.frame(id = c("a", "b", "c"), num = "", label = c("A", "B", "C"), sub = "",
+                                                group = c("T1", "T2", "T3")), active = "b", ouverts = "T3"))
+expect("thèmes : seuls celui de l'entrée active et ceux demandés sont ouverts",
+       identical(regmatches(liste, gregexpr('data-groupe="T[123]"( open)?', liste))[[1]],
+                 c('data-groupe="T1"', 'data-groupe="T2" open', 'data-groupe="T3" open')))
+expect("liste sans thème : pas de groupe rétractable",
+       !grepl("<details", as.character(side_list("x", data.frame(id = "a", num = "", label = "A", sub = "", group = ""))), fixed = TRUE))
+f_pistes <- tempfile(fileext = ".md")
+writeLines(c("# Une", "groupe: Mon thème", "", "Texte.", "", "```r", "1", "```", "", "# Deux", "", "Texte."), f_pistes)
+expect("thème d'une piste : clé groupe, sinon « Pistes guidées »",
+       identical(vapply(read_pistes(f_pistes), piste_groupe, ""), c("Mon thème", tr("dec.pistes_guidees"))) &&
+         identical(trimws(read_pistes(f_pistes)[[1]]$description), "Texte."))
 expect("sélecteur de module", !inherits(tryCatch(module_selector("module"), error = function(e) e), "error"))
 
 # --- Un nouveau module minimal, dans un dossier temporaire ---------------------

@@ -183,7 +183,7 @@ mod_cours_server <- function(id, module, bus, main_session) {
         group = vapply(L, `[[`, "", "partie"),
         stringsAsFactors = FALSE
       )
-      side_list(ns("lesson"), items, active = rv$lesson)
+      side_list(ns("lesson"), items, active = rv$lesson, cle = paste("cours", module()))
     })
 
     output$head <- renderUI({

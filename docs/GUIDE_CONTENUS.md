@@ -185,7 +185,7 @@ Commentaire affiché sous le résultat.
 …
 ````
 
-- **L'en-tête** (`---` … `---`) : `titre`, `resume`, `partie`. La `partie` regroupe les leçons dans la liste de gauche (« Les bases », « Pour aller plus loin », « Étude de cas », « Compléments »…). Une nouvelle valeur crée un nouveau groupe.
+- **L'en-tête** (`---` … `---`) : `titre`, `resume`, `partie`. La `partie` regroupe les leçons dans la liste de gauche (« Les bases », « Pour aller plus loin », « Étude de cas », « Compléments »…). Une nouvelle valeur crée un nouveau groupe. Chaque groupe est un thème **rétractable** : à l'ouverture, seul celui de la leçon affichée est déplié.
 - **Le fil rouge** (`fil_rouge:`, facultatif) : une question de recherche ou un besoin de traitement, en une phrase, qui guide la lecture. Il s'affiche dans un bandeau sous le résumé, sur toutes les cartes de la leçon, et dans le syllabus. La leçon n'a pas à y répondre exactement : c'est un repère, pas un énoncé. Sur une seule ligne, sans markdown.
 - **Chaque titre de niveau 1** (`# …`) commence une **carte**. Les commentaires R (`# …`) à l'intérieur des blocs de code ne sont pas confondus avec des titres.
 - **Les sous-titres** (`## …`) sont autorisés à l'intérieur d'une carte.
@@ -350,6 +350,7 @@ Un fichier par module : `modules/<id>/decouverte.md`. Une piste par titre `#`, d
 
 ````markdown
 # Titre de la piste
+groupe: (facultatif) Le thème de la piste
 
 Description affichée en haut de la page.
 
@@ -369,6 +370,7 @@ BDD_NAIS |> count(MARIES)
 - Une autre idée
 ````
 
+- **`groupe:`** (juste sous le titre, facultatif) range la piste dans un thème rétractable de la liste de gauche. Les pistes de même `groupe:` sont réunies, même si elles ne se suivent pas dans le fichier ; les thèmes s'affichent dans l'ordre de leur première piste. Sans `groupe:`, la piste va dans « Pistes guidées ».
 - Le **premier bloc ```` ```r ````** est le code de départ ; le bouton « Code de départ » y revient.
 - Tout ce qui suit le code (la section « À essayer ») s'affiche dans l'encadré de droite.
 - Le bloc `setup` est rejoué à chaque fois que l'étudiant choisit la piste ou clique sur « Nouvel environnement ».
@@ -383,7 +385,7 @@ Un fichier par module : `modules/<id>/exercices.md`. Un exercice par titre `#`.
 
 > **Important.** La progression des étudiants est enregistrée dans leur navigateur **selon la position** de l'exercice (le 1er, le 2e…). **Ajoutez les nouveaux exercices à la fin du fichier** : si vous en insérez un au milieu, les coches « réussi » se décalent.
 
-Les exercices sont regroupés par niveau dans la liste de gauche : un exercice de niveau 3 ajouté en fin de fichier s'affiche bien dans le groupe « Niveau 3 ».
+Les exercices sont regroupés par niveau dans la liste de gauche : un exercice de niveau 3 ajouté en fin de fichier s'affiche bien dans le groupe « Niveau 3 ». Pour un thème à vous, ajoutez `groupe: Mon thème` sous le titre : il remplace le niveau dans la liste (le badge du niveau reste affiché). Niveaux et thèmes sont rétractables.
 
 ### Le format
 
@@ -426,6 +428,7 @@ L'explication affichée sous la correction.
 | Élément | Obligatoire | Remarque |
 |---|---|---|
 | `niveau:` | oui | 1 à 5 ; détermine le groupe dans la liste |
+| `groupe:` | non | thème rétractable de la liste, à la place du niveau |
 | `theme:` | non | petite étiquette (ex. `pivot_wider`) |
 | `verif:` | non | `valeur` (défaut) ou `aucune` (graphique, question ouverte) |
 | `## Énoncé`, `## Correction` | oui | |

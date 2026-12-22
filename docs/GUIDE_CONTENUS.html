@@ -753,7 +753,9 @@ Commentaire affiché sous le résultat.
 <code>titre</code>, <code>resume</code>, <code>partie</code>. La
 <code>partie</code> regroupe les leçons dans la liste de gauche (« Les
 bases », « Pour aller plus loin », « Étude de cas », « Compléments »…).
-Une nouvelle valeur crée un nouveau groupe.</li>
+Une nouvelle valeur crée un nouveau groupe. Chaque groupe est un thème
+<strong>rétractable</strong> : à l’ouverture, seul celui de la leçon
+affichée est déplié.</li>
 <li><strong>Le fil rouge</strong> (<code>fil_rouge:</code>, facultatif) :
 une question de recherche ou un besoin de traitement, en une phrase, qui
 guide la lecture. Il s’affiche dans un bandeau sous le résumé, sur toutes
@@ -1017,6 +1019,7 @@ par groupe », pour les deux modules R.</li>
 <div id="le-format-1" class="section level3">
 <h3>Le format</h3>
 <pre class="markdown"><code># Titre de la piste
+groupe: (facultatif) Le thème de la piste
 
 Description affichée en haut de la page.
 
@@ -1035,6 +1038,12 @@ BDD_NAIS |&gt; count(MARIES)
 - Une idée à tester
 - Une autre idée</code></pre>
 <ul>
+<li><strong><code>groupe:</code></strong> (juste sous le titre,
+facultatif) range la piste dans un thème rétractable de la liste de
+gauche. Les pistes de même <code>groupe:</code> sont réunies, même si
+elles ne se suivent pas dans le fichier ; les thèmes s’affichent dans
+l’ordre de leur première piste. Sans <code>groupe:</code>, la piste va
+dans « Pistes guidées ».</li>
 <li>Le <strong>premier bloc <code>```r</code></strong> est le code de
 départ ; le bouton « Code de départ » y revient.</li>
 <li>Tout ce qui suit le code (la section « À essayer ») s’affiche dans
@@ -1060,7 +1069,10 @@ réussi » se décalent.</p>
 </blockquote>
 <p>Les exercices sont regroupés par niveau dans la liste de gauche : un
 exercice de niveau 3 ajouté en fin de fichier s’affiche bien dans le
-groupe « Niveau 3 ».</p>
+groupe « Niveau 3 ». Pour un thème à vous, ajoutez
+<code>groupe: Mon thème</code> sous le titre : il remplace le niveau dans
+la liste (le badge du niveau reste affiché). Niveaux et thèmes sont
+rétractables.</p>
 </div>
 <div id="le-format-2" class="section level3">
 <h3>Le format</h3>
@@ -1117,22 +1129,27 @@ L&#39;explication affichée sous la correction.</code></pre>
 <td>1 à 5 ; détermine le groupe dans la liste</td>
 </tr>
 <tr class="even">
+<td><code>groupe:</code></td>
+<td>non</td>
+<td>thème rétractable de la liste, à la place du niveau</td>
+</tr>
+<tr class="odd">
 <td><code>theme:</code></td>
 <td>non</td>
 <td>petite étiquette (ex. <code>pivot_wider</code>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>verif:</code></td>
 <td>non</td>
 <td><code>valeur</code> (défaut) ou <code>aucune</code> (graphique,
 question ouverte)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>## Énoncé</code>, <code>## Correction</code></td>
 <td>oui</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>## Indice</code>, <code>## Code de départ</code>,
 <code>## Préparation</code>, <code>## Commentaire</code></td>
 <td>non</td>

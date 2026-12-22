@@ -77,20 +77,25 @@ syllabus_document <- function(module, lang = langue()) {
     }))
 
   # --- Pistes de découverte -----------------------------------------------------
+  themes <- vapply(pistes, piste_groupe, "")
+  a_themes <- any(nzchar(vapply(pistes, `[[`, "", "groupe")))
+  ordre <- order(match(themes, themes))   # thème par thème, comme dans la liste
   sec_pistes <- if (length(pistes)) T$section(class = "sy-section", id = "pistes",
     T$h1(tr("onglet.decouverte")),
-    lapply(seq_along(pistes), function(j) {
+    lapply(ordre, function(j) {
       p <- pistes[[j]]
-      T$article(class = "sy-piste",
-        T$h2(T$span(class = "sy-num", j), p$title),
-        md(p$description),
-        if (nzchar(p$code)) code_resultat(p$code, p$setup, cle("piste", j), function() {
-          env <- sandbox_new_env(module_datasets(module))
-          if (nzchar(p$setup)) sandbox_run(p$setup, env)
-          sandbox_run(p$code, env)
-        }),
-        if (nzchar(trimws(p$idees))) htmltools::div(class = "callout callout-note",
-          T$strong(tr("dec.a_essayer")), md(sub("^\\s*##[^\n]*\n", "", p$idees))))
+      htmltools::tagList(
+        if (a_themes && j == match(themes[j], themes)) T$h2(class = "sy-groupe", themes[j]),
+        T$article(class = "sy-piste",
+          T$h2(T$span(class = "sy-num", j), p$title),
+          md(p$description),
+          if (nzchar(p$code)) code_resultat(p$code, p$setup, cle("piste", j), function() {
+            env <- sandbox_new_env(module_datasets(module))
+            if (nzchar(p$setup)) sandbox_run(p$setup, env)
+            sandbox_run(p$code, env)
+          }),
+          if (nzchar(trimws(p$idees))) htmltools::div(class = "callout callout-note",
+            T$strong(tr("dec.a_essayer")), md(sub("^\\s*##[^\n]*\n", "", p$idees)))))
     }))
 
   # --- Annexes : corrections, dictionnaire --------------------------------------
