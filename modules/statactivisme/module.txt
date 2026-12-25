@@ -2,7 +2,7 @@
 # Le nom du dossier est l'identifiant du module.
 
 # Module désactivé : « actif: oui » pour le réactiver.
-actif: non
+actif: oui
 
 # Nom de l'objet R dans le code des étudiants, et fichier de données
 objet: db_nais
@@ -22,7 +22,7 @@ nom_lignes: relevés
 
 # Tables complémentaires disponibles dans le bac à sable (fichiers .rds cherchés
 # dans ce dossier, puis dans data/)
-extras: CARTE_DEP
+extras: INFO_DEPARTEMENTS
 
 # Code proposé dans le bac à sable libre (\n = retour à la ligne)
 code_libre: db_nais |>\n  count(DEPNAIS)

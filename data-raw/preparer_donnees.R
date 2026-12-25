@@ -51,3 +51,13 @@ for (f in geo$features) {
 CARTE_DEP <- bind_rows(morceaux)
 saveRDS(CARTE_DEP, "data/CARTE_DEP.rds")
 cat("INFO_DEPARTEMENTS :", nrow(INFO_DEPARTEMENTS), "lignes ; CARTE_DEP :", nrow(CARTE_DEP), "points\n")
+
+db_nais_2014  <- foreign::read.dbf("~/GitHub/atelier_r/data-raw/nais2014.dbf")
+db_nais_2015  <- foreign::read.dbf("~/GitHub/atelier_r/data-raw/nais2015.dbf")
+db_nais_2016  <- foreign::read.dbf("~/GitHub/atelier_r/data-raw/nais2016.dbf")
+db_nais_2017  <- foreign::read.dbf("~/GitHub/atelier_r/data-raw/nais2017.dbf")
+db_nais_2018  <- read_csv2("~/GitHub/atelier_r/data-raw/Nais2018.csv", show_col_types = FALSE)
+db_nais_2019  <- read_csv2("~/GitHub/atelier_r/data-raw/FD_NAIS_2019.csv", show_col_types = FALSE)
+db_nais_2020  <- read_csv2("~/GitHub/atelier_r/data-raw/FD_NAIS_2020.csv", show_col_types = FALSE)
+
+

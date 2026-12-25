@@ -14,14 +14,14 @@ Deux verbes : d'abord `filter()` pour garder le Nord, puis `summarise()` avec `m
 
 ## Code de départ
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(...) |>
   summarise(...)
 ```
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(DEPNAIS == "59") |>
   summarise(AGE_MOYEN_MERE = mean(AGEMERE))
 ```
@@ -41,7 +41,7 @@ Combien de naissances ont eu lieu à Paris (département `75`) en 2021 ?
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(DEPNAIS == "75") |>
   count()
 ```
@@ -61,7 +61,7 @@ L'opérateur « supérieur ou égal » s'écrit `>=`. Et rappelez-vous ce que si
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(AGEPERE >= 46) |>
   count()
 ```
@@ -81,7 +81,7 @@ Créez une base `BDD_NAIS_RHONE` contenant les enfants nés dans le Rhône (`69`
 
 ## Correction
 ```r
-BDD_NAIS_RHONE <- BDD_NAIS |>
+BDD_NAIS_RHONE <- db_nais |>
   filter(DEPNAIS == "69") |>
   select(DEPNAIS, SEXE, AGEMERE)
 
@@ -89,7 +89,7 @@ BDD_NAIS_RHONE
 ```
 
 ## Commentaire
-27 198 lignes et 3 colonnes. On a choisi un **nouveau nom** : écrire `BDD_NAIS <- ...` aurait écrasé la base complète.
+27 198 lignes et 3 colonnes. On a choisi un **nouveau nom** : écrire `db_nais <- ...` aurait écrasé la base complète.
 
 # Âge médian des pères
 niveau: 1
@@ -99,13 +99,13 @@ theme: summarise / R base
 Quel est l'âge médian des pères ? Donnez deux écritures : une avec `summarise()`, une avec une fonction de R base et `$`.
 
 ## Indice
-`median()` dans un `summarise()`, ou `median(BDD_NAIS$...)`.
+`median()` dans un `summarise()`, ou `median(db_nais$...)`.
 
 ## Correction
 ```r
-BDD_NAIS |> summarise(AGE_MEDIAN_PERE = median(AGEPERE))
+db_nais |> summarise(AGE_MEDIAN_PERE = median(AGEPERE))
 
-median(BDD_NAIS$AGEPERE)
+median(db_nais$AGEPERE)
 ```
 
 ## Commentaire
@@ -119,11 +119,11 @@ theme: filter + summarise
 Calculez l'âge médian des mères pour les naissances en Loire-Atlantique (`44`).
 
 ## Indice
-`summary()` ou `median(BDD_NAIS$AGEMERE)` portent sur **toute** la colonne : il faut d'abord filtrer, donc passer par les verbes.
+`summary()` ou `median(db_nais$AGEMERE)` portent sur **toute** la colonne : il faut d'abord filtrer, donc passer par les verbes.
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(DEPNAIS == "44") |>
   summarise(AGE_MEDIAN_MERE = median(AGEMERE))
 ```
@@ -143,7 +143,7 @@ La variable `NBENF` donne le nombre d'enfants issus de l'accouchement.
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(NBENF >= 2) |>
   count()
 ```
@@ -164,7 +164,7 @@ Tracez l'histogramme de l'âge du père. Ajoutez un titre et un nom pour l'axe h
 
 ## Correction
 ```r
-hist(BDD_NAIS$AGEPERE,
+hist(db_nais$AGEPERE,
      main = "Âge du père à la naissance (2021)",
      xlab = "Âge du père")
 ```
@@ -184,7 +184,7 @@ Calculez le nombre de naissances par sexe de l'enfant.
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(SEXE) |>
   count()
 ```
@@ -204,7 +204,7 @@ Calculez l'âge moyen des mères selon l'origine du nom de famille donné à l'e
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(ORIGINOM) |>
   summarise(AGE_MOYEN_MERE = mean(AGEMERE))
 ```
@@ -224,7 +224,7 @@ Calculez le nombre de naissances par département de naissance, pour les départ
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(DEPNAIS %in% c("02", "59", "60", "62", "80")) |>
   group_by(DEPNAIS) |>
   count()
@@ -245,7 +245,7 @@ L'ordre des verbes : `filter()` (le Nord), `group_by()` (le sexe), `summarise()`
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   filter(DEPNAIS == "59") |>
   group_by(SEXE) |>
   summarise(AGE_PERE = mean(AGEPERE),
@@ -267,7 +267,7 @@ La part d'une condition = la moyenne de cette condition : `mean(NBENF >= 2)`. Po
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(AGEMERE) |>
   summarise(PART_MULTIPLES = mean(NBENF >= 2)) |>
   print(n = 50)
@@ -288,10 +288,10 @@ Créez une variable `DIFF_SITU` qui vaut `TRUE` si les deux parents ont une situ
 
 ## Correction
 ```r
-BDD_NAIS <- BDD_NAIS |>
+db_nais <- db_nais |>
   mutate(DIFF_SITU = SITUATMR != SITUATPR)
 
-BDD_NAIS |> count(DIFF_SITU)
+db_nais |> count(DIFF_SITU)
 ```
 
 ## Commentaire
@@ -309,7 +309,7 @@ Créez une variable `SAISON` à partir du mois de naissance : janvier-février-m
 
 ## Correction
 ```r
-BDD_NAIS <- BDD_NAIS |>
+db_nais <- db_nais |>
   mutate(SAISON = case_when(
     MNAIS %in% c("01", "02", "03") ~ "Hiver",
     MNAIS %in% c("04", "05", "06") ~ "Printemps",
@@ -318,7 +318,7 @@ BDD_NAIS <- BDD_NAIS |>
     .default = "Erreur"
   ))
 
-BDD_NAIS |> count(MNAIS, SAISON)
+db_nais |> count(MNAIS, SAISON)
 ```
 
 ## Commentaire
@@ -336,12 +336,12 @@ Pour chaque sexe de l'enfant, ajoutez une colonne `AGE_MOY_PERE_SEXE` donnant l'
 
 ## Correction
 ```r
-BDD_NAIS <- BDD_NAIS |>
+db_nais <- db_nais |>
   group_by(SEXE) |>
   mutate(AGE_MOY_PERE_SEXE = mean(AGEPERE)) |>
   ungroup()
 
-BDD_NAIS |>
+db_nais |>
   select(SEXE, AGE_MOY_PERE_SEXE) |>
   distinct()
 ```
@@ -361,7 +361,7 @@ Deux `mutate()` : une variable VRAI / FAUX combinant trois conditions avec `|`, 
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   mutate(RECON_PERE = AMAR != "0000" | JRECC != "00" | JRECP != "00",
          AGEMERE_CAT = cut(AGEMERE,
                            breaks = c(0, 20, 30, 40, 50),
@@ -385,7 +385,7 @@ Comptez le nombre de naissances par sexe (`SEXE`) et par nationalité de la mèr
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(SEXE, INDNATM) |>
   count() |>
   pivot_wider(names_from = INDNATM, values_from = n, names_prefix = "NATIO_")
@@ -406,7 +406,7 @@ Pour choisir la colonne à pivoter, prenez celle qui doit passer en colonnes : i
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(ORIGINOM, SEXE) |>
   summarise(AGE_MERE = mean(AGEMERE)) |>
   pivot_wider(names_from = SEXE, values_from = AGE_MERE, names_prefix = "SEXE_")
@@ -427,7 +427,7 @@ Comptez le nombre de naissances par département (`DEPNAIS`) et par mois (`MNAIS
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(DEPNAIS, MNAIS) |>
   count() |>
   pivot_wider(names_from = MNAIS, values_from = n, names_prefix = "MOIS_") |>
@@ -449,7 +449,7 @@ Pas besoin de créer une variable : `mean(AMAR == "0000")` donne directement la 
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(TUDOM) |>
   summarise(NB = n(),
             PART_HORS_MARIAGE = mean(AMAR == "0000"))
@@ -470,7 +470,7 @@ Un `mutate()` avec `if_else()`, puis un `group_by()` et un `summarise()` avec de
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   mutate(NATIO_MERE = if_else(INDNATM == 1, "Française", "Étrangère")) |>
   group_by(NATIO_MERE) |>
   summarise(ECART_MOYEN = mean(AGEPERE - AGEMERE),
@@ -492,7 +492,7 @@ C'est un pourcentage **en ligne** : `count(INDNATM, NBENF)`, puis `group_by(INDN
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   count(INDNATM, NBENF) |>
   group_by(INDNATM) |>
   mutate(PCT = 100 * n / sum(n)) |>
@@ -502,7 +502,7 @@ BDD_NAIS |>
 ```
 
 ## Commentaire
-Chaque **ligne** fait 100 %. Si vous avez écrit `group_by(NBENF)`, vous avez calculé un pourcentage **en colonne** : « parmi les jumeaux, quelle part de mères françaises ? », une autre question. Avec `prop.table(table(BDD_NAIS$INDNATM, BDD_NAIS$NBENF), margin = 1)`, on obtient le même résultat en R base.
+Chaque **ligne** fait 100 %. Si vous avez écrit `group_by(NBENF)`, vous avez calculé un pourcentage **en colonne** : « parmi les jumeaux, quelle part de mères françaises ? », une autre question. Avec `prop.table(table(db_nais$INDNATM, db_nais$NBENF), margin = 1)`, on obtient le même résultat en R base.
 
 # Qui sont les mères des naissances hors mariage ? (en %)
 niveau: 4
@@ -516,7 +516,7 @@ Créez `TRANCHE` avec `cut()` et `MARIES` avec `if_else(AMAR != "0000", "Mariés
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   mutate(TRANCHE = cut(AGEMERE, breaks = c(0, 24, 34, 50),
                        labels = c("24 ans ou moins", "25-34 ans", "35 ans ou plus")),
          MARIES = if_else(AMAR != "0000", "Mariés", "Non_mariés")) |>
@@ -536,14 +536,14 @@ niveau: 4
 theme: left_join
 
 ## Énoncé
-La table `INFO_DEPARTEMENTS` donne la région de chaque département (`code_departement`, `nom_region`). Fusionnez-la avec `BDD_NAIS`, puis calculez pour chaque région le nombre de naissances et l'âge moyen de la mère, de la région qui a le plus de naissances à celle qui en a le moins.
+La table `INFO_DEPARTEMENTS` donne la région de chaque département (`code_departement`, `nom_region`). Fusionnez-la avec `db_nais`, puis calculez pour chaque région le nombre de naissances et l'âge moyen de la mère, de la région qui a le plus de naissances à celle qui en a le moins.
 
 ## Indice
 `left_join(INFO_DEPARTEMENTS, by = c("DEPNAIS" = "code_departement"))`, puis `group_by(nom_region)`, `summarise()` et `arrange(desc(...))`.
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   left_join(INFO_DEPARTEMENTS, by = c("DEPNAIS" = "code_departement")) |>
   group_by(nom_region) |>
   summarise(NB_NAIS = n(),
@@ -552,7 +552,7 @@ BDD_NAIS |>
 ```
 
 ## Commentaire
-L'Île-de-France compte près d'une naissance sur quatre, avec les mères les plus âgées. Vérifiez toujours qu'aucune ligne n'a perdu sa région : `BDD_NAIS |> anti_join(INFO_DEPARTEMENTS, by = c("DEPNAIS" = "code_departement"))` doit être vide.
+L'Île-de-France compte près d'une naissance sur quatre, avec les mères les plus âgées. Vérifiez toujours qu'aucune ligne n'a perdu sa région : `db_nais |> anti_join(INFO_DEPARTEMENTS, by = c("DEPNAIS" = "code_departement"))` doit être vide.
 
 # Carte des naissances multiples
 niveau: 5
@@ -567,7 +567,7 @@ Trois étapes : un indicateur par département (`group_by(DEPNAIS)` + `summarise
 
 ## Correction
 ```r
-SYN <- BDD_NAIS |>
+SYN <- db_nais |>
   group_by(DEPNAIS) |>
   summarise(PART_MULTIPLES = mean(NBENF >= 2))
 
@@ -592,12 +592,12 @@ theme: function
 Écrivez une fonction `fiche_dep` qui prend un code de département (texte) et renvoie un tableau d'une ligne avec le nombre de naissances, l'âge moyen de la mère et la part des naissances hors mariage dans ce département. Appelez-la ensuite pour le Nord (`"59"`).
 
 ## Indice
-`fiche_dep <- function(code) { ... }`. À l'intérieur : `BDD_NAIS |> filter(DEPNAIS == code) |> summarise(...)`. La dernière ligne de votre code doit être l'appel `fiche_dep("59")`.
+`fiche_dep <- function(code) { ... }`. À l'intérieur : `db_nais |> filter(DEPNAIS == code) |> summarise(...)`. La dernière ligne de votre code doit être l'appel `fiche_dep("59")`.
 
 ## Correction
 ```r
 fiche_dep <- function(code) {
-  BDD_NAIS |>
+  db_nais |>
     filter(DEPNAIS == code) |>
     summarise(DEP = code,
               NB_NAIS = n(),
@@ -623,7 +623,7 @@ D'abord le tableau : `group_by(INDNATM) |> summarise(NB = n(), AGE = mean(AGEXAC
 
 ## Code de départ
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(INDNATM) |>
   summarise(...) |>
   gt()
@@ -631,7 +631,7 @@ BDD_NAIS |>
 
 ## Correction
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(INDNATM) |>
   summarise(NB = n(), AGE = mean(AGEXACTM)) |>
   gt() |>

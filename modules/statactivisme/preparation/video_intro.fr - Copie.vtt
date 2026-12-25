@@ -1,0 +1,159 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.890
+Formation au statactivisme :
+utiliser les chiffres dans les luttes.
+
+2
+00:00:04.970 --> 00:00:08.020
+Les statistiques pèsent lourd
+dans le débat public.
+
+3
+00:00:08.100 --> 00:00:11.150
+Qui produit un chiffre
+garde la main sur sa définition.
+
+4
+00:00:11.230 --> 00:00:14.446
+Autant se l'approprier
+comme outil de lutte sociale :
+
+5
+00:00:14.526 --> 00:00:18.549
+convaincre par les chiffres, dénombrer
+ce qui ne l'est pas encore,
+
+6
+00:00:18.629 --> 00:00:20.850
+contrer les argumentaires fallacieux.
+
+7
+00:00:20.930 --> 00:00:25.850
+Statactivisme : se réapproprier l'outil
+statistique pour l'action militante.
+
+8
+00:00:25.930 --> 00:00:29.556
+Je suis méthodologue à Statbel,
+l'office belge de statistiques.
+
+9
+00:00:29.636 --> 00:00:31.615
+J'enseigne à l'université de Lille.
+
+10
+00:00:31.695 --> 00:00:34.850
+Sur Mediapart, je tiens
+« 1000 personnes pensent que ».
+
+11
+00:00:34.930 --> 00:00:39.273
+Éducation populaire pour les militantes
+et militants progressistes :
+
+12
+00:00:39.353 --> 00:00:42.850
+programmer, lire des statistiques,
+trouver des données.
+
+13
+00:00:42.930 --> 00:00:47.231
+Pour les associations, collectifs et ASBL
+qui ont besoin de chiffres,
+
+14
+00:00:47.311 --> 00:00:50.850
+et pour qui cherche un travail
+mobilisant la statistique.
+
+15
+00:00:50.930 --> 00:00:55.381
+Aucun prérequis. Dix semaines de cours,
+le lundi de 19h à 21h sur Twitch.
+
+16
+00:00:55.461 --> 00:00:59.850
+Accès libre sans compte, serveur Discord
+et atelier interactif en ligne.
+
+17
+00:00:59.930 --> 00:01:01.889
+Logiciel utilisé : R, très répandu.
+
+18
+00:01:01.969 --> 00:01:05.850
+Il est déjà chargé dans l'atelier :
+vous programmez ici directement.
+
+19
+00:01:05.930 --> 00:01:10.103
+La formation n'est pas basée sur l'IA :
+le but est de coder vous-même.
+
+20
+00:01:10.183 --> 00:01:13.020
+Cours et atelier sont relus
+et améliorés par IA.
+
+21
+00:01:13.100 --> 00:01:15.488
+Partie 1 : lire une base de données.
+
+22
+00:01:15.568 --> 00:01:20.834
+L'importer dans R, filtrer, sélectionner,
+calculer par groupe, pivoter, trier.
+
+23
+00:01:20.914 --> 00:01:23.850
+C'est le socle technique
+des autres parties.
+
+24
+00:01:23.930 --> 00:01:25.668
+Partie 2 : lire une stat.
+
+25
+00:01:25.748 --> 00:01:29.045
+Où la chercher en France,
+en Belgique et en Europe ?
+
+26
+00:01:29.125 --> 00:01:33.850
+Sondage, recensement, registre :
+automatiser la récupération des chiffres.
+
+27
+00:01:33.930 --> 00:01:38.478
+Partie 3 : produire une stat,
+à partir de micro-données.
+
+28
+00:01:38.558 --> 00:01:43.850
+Il s'agira surtout de traduire
+une question en code informatique.
+
+29
+00:01:43.930 --> 00:01:46.434
+Partie 4 : produire des données.
+
+30
+00:01:46.514 --> 00:01:52.086
+Modes de collecte, théorie des sondages
+et impact sur l'extrapolation,
+
+31
+00:01:52.166 --> 00:01:56.850
+puis quelques notions
+d'extraction de données via internet.
+
+32
+00:01:56.930 --> 00:02:00.330
+Partie 5 : mettre en forme une stat.
+
+33
+00:02:00.410 --> 00:02:06.420
+Tableaux, graphiques et cartes,
+pour peser sur le débat public.

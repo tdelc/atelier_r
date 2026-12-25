@@ -88,7 +88,7 @@ Voilà, on a une meilleure vue sur les données disponibles dans la base de donn
 
 # Filtrer les données
 
-Les bases de données de Eurostat sont très longues et, bien souvent, seule une partie des données nous intéresse. Nous allons donc **filtrer** sur les seules données nécessaires pour notre question.
+Les bases de données d'indicateurs (comme celles de Eurostat) sont très longues et, bien souvent, seule une partie des données nous intéresse. Nous allons donc **filtrer** sur les seules données nécessaires pour notre question.
 
 C'est le sujet de la prochaine leçon.
 
