@@ -50,7 +50,7 @@ db_nais <- db_nais |>
 db_nais <- db_nais |>
   mutate(MEME_PROF = SITUATMR == SITUATPR)
 
-# Plusieurs tests combinés : l'enfant a-t-il été reconnu par le père ?
+# Plusieurs tests combinés : parents mariés, ou reconnaissance du père enregistrée ?
 db_nais <- db_nais |>
   mutate(RECON_PERE = AMAR != "0000" | JRECC != "00" | JRECP != "00")
 
@@ -75,7 +75,7 @@ db_nais |>
 :::
 
 ::: note
-**Lecture :** chez les mères de 17 ans ou moins, 40 % des enfants sont reconnus par le père (mariage ou reconnaissance) ; la part dépasse 80 % à partir de 25 ans, puis redescend légèrement chez les mères les plus âgées.
+**Lecture :** chez les mères de 17 ans ou moins, 40 % des enfants ont des parents mariés ou une reconnaissance du père enregistrée ; la part dépasse 80 % à partir de 25 ans, puis redescend légèrement chez les mères les plus âgées. Attention : une reconnaissance absente du fichier ne veut pas dire que le père est absent.
 :::
 
 # if_else() : deux cas possibles
@@ -158,7 +158,7 @@ db_nais <- db_nais |>
 
 table(db_nais$AGEMERE_CAT)
 
-# Utilisation : part des enfants reconnus par le père, par tranche d'âge de la mère
+# Utilisation : même part (mariage ou reconnaissance enregistrée), par tranche d'âge de la mère
 db_nais |>
   group_by(AGEMERE_CAT) |>
   summarise(PART_RECON_PERE = mean(RECON_PERE))

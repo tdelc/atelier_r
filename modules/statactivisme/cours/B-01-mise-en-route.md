@@ -6,12 +6,12 @@ partie: Lire une base de données
 
 # La base de données et la question de recherche
 
-Cette section du cours s'appuie sur une base de données `db_nais` mise à jour annuellement par l'INSEE : les naissances en France. Cette base de données dénombre toutes les naissances avec les caractéristiques sur celles-ci et sur les parents. Nous travaillerons ici sur le millésime 2021. Pour ce premier cours, nous nous poserons la question suivante
+Cette section du cours s'appuie sur une base de données `db_nais` mise à jour annuellement par l'INSEE : les naissances en France. Cette base de données recense toutes les naissances, avec des caractéristiques sur celles-ci et sur les parents. Nous travaillerons ici sur le millésime 2021. Pour ce premier cours, nous nous poserons la question suivante :
 
 ::: centre
 Combien de mères transmettent leur nom de famille lors de la naissance de leur enfant ? 
 
-Y-a-t'il des facteurs explicatifs à cela ? 
+Y a-t-il des facteurs explicatifs à cela ? 
 :::
 
 Chaque ligne de `db_nais` est **une naissance** en France en 2021 (source : INSEE, fichier détail de l'état civil). Il y en a un peu plus de 740 000.
@@ -37,7 +37,7 @@ Les colonnes que nous utiliserons le plus :
 
 # Comprendre la base de données
 
-Avant de charger et de traiter la base de données en R, il est essentiel de comprendre son contenu. Pour cela, il faut aller sur le site web du fournisseur de données (ici l'INSEE) et consulter la description de la base de données ainsi que les méta-données. Bien souvent, il s'agit d'une description de chaque colonne, ainsi que la méthodologie utilisée pour la collecte des données.
+Avant de charger et de traiter la base de données en R, il est essentiel de comprendre son contenu. Pour cela, il faut aller sur le site web du fournisseur de données (ici l'INSEE) et consulter la description de la base de données ainsi que les métadonnées. Bien souvent, il s'agit d'une description de chaque colonne, ainsi que de la méthodologie utilisée pour la collecte des données.
 
 Voici la description de la base de données, d'après le site web de l'INSEE :
 
@@ -103,7 +103,7 @@ Pour toutes les bases de données, si le résultat a beaucoup de lignes dans la 
 print(db_nais, n = 50)
 ```
 
-En RStudio, vous pouvez aussi cliquer sur l'objet dans votre environnement, et ainsi le voir apparaître en lecture seule à la place de votre fenêtre de script. Dans cette interface, il est possible de filtrer automatiquement, d'obtenir quelques statistiques descriptives de vos variables, mais aucun calcul n'est possible.
+Dans RStudio, vous pouvez aussi cliquer sur l'objet dans votre environnement, et ainsi le voir apparaître en lecture seule à la place de votre fenêtre de script. Dans cette interface, il est possible de filtrer automatiquement, d'obtenir quelques statistiques descriptives de vos variables, mais aucun calcul n'est possible.
 
 # dim(), nrow(), ncol() : la taille du tableau
 

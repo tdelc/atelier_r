@@ -10,7 +10,7 @@ Après un `group_by()` sur deux variables, on obtient une ligne par croisement. 
 
 ```r
 # 1 ligne par croisement ORIGINOM × INDLNM
-BDD_NAIS |>
+db_nais |>
   group_by(ORIGINOM, INDLNM) |>
   count()
 ```
@@ -25,7 +25,7 @@ BDD_NAIS |>
 
 ```r
 # 1 ligne par ORIGINOM, 1 colonne par INDLNM
-BDD_NAIS |>
+db_nais |>
   group_by(ORIGINOM, INDLNM) |>
   count() |>
   pivot_wider(names_from = INDLNM, values_from = n)
@@ -40,7 +40,7 @@ BDD_NAIS |>
 # names_prefix : des noms de colonnes lisibles
 
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(SEXE, ORIGINOM) |>
   summarise(AGE_MERE = mean(AGEMERE)) |>
   pivot_wider(names_from = SEXE,
@@ -60,7 +60,7 @@ BDD_NAIS |>
 
 ```r
 # Les départements avec le plus de naissances
-BDD_NAIS |>
+db_nais |>
   count(DEPNAIS) |>
   arrange(desc(n))
 ```
@@ -74,7 +74,7 @@ BDD_NAIS |>
 « Nombre de naissances par département et par mois, avec une colonne par mois. Quel département a le plus fort pic en septembre ? »
 
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(DEPNAIS, MNAIS) |>
   count() |>
   pivot_wider(names_from = MNAIS, names_prefix = "MOIS_", values_from = n) |>
@@ -90,7 +90,7 @@ Ce tableau répond à « quel département a le **plus de naissances** en septem
 On remplace le **nombre** par une **part** : la proportion des naissances de l'année qui ont lieu en septembre, dans chaque département.
 
 ```r
-BDD_NAIS |>
+db_nais |>
   group_by(DEPNAIS) |>
   summarise(NB_NAISSANCES = n(),
             PART_SEPTEMBRE = mean(MNAIS == "09")) |>
@@ -104,7 +104,7 @@ BDD_NAIS |>
 # distinct() : supprimer les doublons
 
 ```r
-BDD_NAIS |>
+db_nais |>
   select(SEXE, NBENF) |>
   distinct()
 ```

@@ -7,13 +7,13 @@ partie: Lire une statistique
 # filter() : garder certaines lignes
 
 ::: usage
-**À quoi ça sert ?** Réduire le nombre de **lignes** selon une ou plusieurs conditions, pour travailler sur une sous-population.
+**À quoi ça sert ?** Réduire le nombre de **lignes** selon une ou plusieurs conditions, pour travailler sur une sous-population. Ici, la "population" est une série d'indicateurs. Le filtre est obligatoire pour ne pas traiter ensemble des taux et des milliers de personnes, selon des sous-groupes différents.
 
 **Écriture :** `BDD |> filter(condition)`
 :::
 
 ```r
-# Les indicateurs de pauvreté de Eurostat
+# Les indicateurs de pauvreté d'Eurostat
 bdd_poverty <- get_eurostat("ilc_peps01n")
 head(bdd_poverty)
 ```
@@ -26,7 +26,7 @@ head(bdd_poverty)
 | `!=` | différent de | `geo != "BE"` |
 | `>`, `>=`, `<`, `<=` | comparaisons | `values > 35` |
 | `&` | ET (les deux conditions) | `geo == "FR" & values > 35` |
-| `|` | OU (au moins une condition) | `geo == "FR" | geo == "BE"` |
+| `\|` | OU (au moins une condition) | `geo == "FR" \| geo == "BE"` |
 | `%in%` | fait partie de la liste | `geo %in% c("FR", "BE")` |
 | `is.na()` | valeur manquante | `is.na(values)` |
 | `!` | contraire de | `!is.na(values)` |
@@ -83,7 +83,7 @@ Dans `filter()`, une **virgule** entre deux conditions équivaut à `&`.
 # %in% : une liste de valeurs
 
 ```r
-# Cinq pays de l'Europe de l'ouest
+# Les indicateurs de cinq pays de l'Europe de l'Ouest
 bdd_poverty |> filter(geo %in% c("FR", "BE", "DE", "NL", "ES"))
 ```
 
@@ -94,7 +94,7 @@ bdd_poverty |> filter(geo %in% c("FR", "BE", "DE", "NL", "ES"))
 # is.na() : les valeurs manquantes
 
 ```r
-# Les indicateurs de pauvreté manquant (il n'y en a pas ici)
+# Les indicateurs de pauvreté manquants (il n'y en a pas ici)
 bdd_poverty |> filter(is.na(values))
 ```
 
@@ -103,6 +103,8 @@ On n'écrit jamais `values == NA` : le résultat est toujours `NA`, et `filter()
 :::
 
 # select() : garder certaines colonnes
+
+Une fois les filtres appliqués, plusieurs colonnes n'ont plus aucun intérêt (elles comportent toutes la même valeur). Il est possible de restreindre la base de données aux seules colonnes utiles avec le verbe `select()`. 
 
 ```r
 # Le taux de pauvreté des femmes en France depuis 2015
@@ -119,33 +121,52 @@ bdd_poverty |>
 **À retenir :** `filter()` agit sur les **lignes**, `select()` agit sur les **colonnes**.
 :::
 
-# Avoir trop de données
+# Obtenir des données exploitables
+
+Dans cette base de données, la définition de la variable `values` dépend des modalités de toutes les autres variables. Ainsi, si la variable `geo` vaut `'FR'`, les indicateurs porteront sur la France, si la variable `unit` vaut `PC`, il s'agira de pourcentages, etc.
+
+Par exemple, voici le code pour obtenir le taux de pauvreté des femmes en France en 2020 :
+
+```r
+# Le taux de pauvreté des femmes en France en 2020
+bdd_poverty |>
+  filter(geo == "FR",
+         age == "TOTAL",
+         sex == "F",
+         unit == "PC",
+         TIME_PERIOD == as.Date("2020-01-01")) |> 
+  select(values)
+```
+
+Avec un seul chiffre, il est difficile de tirer des conclusions. Relâchons la contrainte temporelle pour obtenir plusieurs années de mesures :
 
 ```r
 # Le taux de pauvreté des femmes en France depuis 2015
 bdd_poverty |>
   filter(geo == "FR",
+         age == "TOTAL",
          sex == "F",
+         unit == "PC",
+         TIME_PERIOD >= as.Date("2015-01-01")) |> 
+  select(TIME_PERIOD,values)
+```
+
+Ici, les données laissent entendre que la pauvreté féminine a légèrement augmenté au fil du temps. Mais il nous manque un point de comparaison : le total de la population, ou juste les hommes.
+
+# Obtenir trop de données exploitables
+
+Voici le code pour obtenir le taux de pauvreté des femmes, des hommes et du total, par année, en France :
+
+```r
+# Le taux de pauvreté en France depuis 2015
+bdd_poverty |>
+  filter(geo == "FR",
          age == "TOTAL",
          unit == "PC",
          TIME_PERIOD >= as.Date("2015-01-01")) |> 
-  select(TIME_PERIOD,age,values)
+  select(TIME_PERIOD,sex,values)
 ```
 
-Ici, nous obtenons quelques indicateurs à partir de la base de données d'Eurostat. Ce faisant, on ignore beaucoup de dimensions de la pauvreté qui étaient pourtant accessible (âge, pays) pour n'observer que le total par année. 
-
-Pour illustrer, retirons le filtre sur l'âge afin d'avoir le taux de pauvreté des femmes en France avec plusieurs sous-catégorie d'âge.
-
-```r
-# Le taux de pauvreté des femmes en France depuis 2015
-bdd_poverty |>
-  filter(geo == "FR",
-         sex == "F",
-         unit == "PC",
-         TIME_PERIOD >= as.Date("2015-01-01")) |> 
-  select(TIME_PERIOD,age,values)
-```
-
-Nous obtenons bien plus de modalités d'âge possible, mais le tableau est beaucoup trop long (204 lignes) et est non exploitable. Il faut le pivoter pour le rendre lisible.
+Nous obtenons bien plus de modalités de sexe, mais le tableau est beaucoup trop long (33 lignes) et n'est pas exploitable. Il faut le pivoter pour le rendre lisible.
 
 C'est le sujet de la prochaine leçon.

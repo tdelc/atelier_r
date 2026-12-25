@@ -44,15 +44,15 @@ install.packages("tidyverse") # une seule fois sur votre ordinateur
 library(tidyverse) # à chaque ouverture de RStudio
 ```
 
-La fonction `install.packages` viendra installer tous les fichiers nécessaires sur votre ordinateur. Vous avez pour cela besoin d'une connexion internet. La fonction `library` charge en mémoire le package durant votre session de programmation. Vous n'avez besoin d'installer le package qu'une seule fois, mais de charger le package à votre session.
+La fonction `install.packages` viendra installer tous les fichiers nécessaires sur votre ordinateur. Vous avez pour cela besoin d'une connexion internet. La fonction `library` charge en mémoire le package durant votre session de programmation. Vous n'avez besoin d'installer le package qu'une seule fois, mais vous devez le charger à chaque session.
 
 # Script et console
 
-En écrivant les commande de la carte précédente, rien n'a encore été exécuté dans votre logiciel R. Vous devez voir un script R comme un simple texte dans lequel sont écrites des lignes de programmation. Pour **exécuter** du code, il faut venir le placer dans la *Console* R (situé vraisemblablement en bas à droite sur votre RStudio). Pour se faire, vous sélectionnez le code souhaité dans la fenêtre de script, et vous cliquez sur le bouton *Run* en haut à droite de la fenêtre de script. RStudio va alors copier coller le code sélectionné dans la console pour l'exécuter.
+En écrivant les commandes de la carte précédente, rien n'a encore été exécuté dans votre logiciel R. Vous devez voir un script R comme un simple texte dans lequel sont écrites des lignes de programmation. Pour **exécuter** du code, il faut venir le placer dans la *Console* R (située vraisemblablement en bas à gauche sur votre RStudio). Pour ce faire, vous sélectionnez le code souhaité dans la fenêtre de script, et vous cliquez sur le bouton *Run* en haut à droite de la fenêtre de script. RStudio va alors copier-coller le code sélectionné dans la console pour l'exécuter.
 
 Vous pouvez tout à fait écrire et exécuter directement du code dans la console R. Mais alors, vous ne gardez aucune trace de ce que vous avez réalisé. Il est préférable de rédiger le code dans le script, puis de l'exécuter progressivement.
 
-Remarquez ici qu'il est possible d'ajouter des commentaires dans votre code avec le symbole #. Automatiquement, la suite de la ligne est coloré en vert, et rien ne sera exécuter dans la console R. Cela permet de préciser le fonctionnement d'une ligne de code, ou de déjà indiquer certains résultats manuellement, pour vous même ou pour des camarades lisant le script après vous.
+Remarquez ici qu'il est possible d'ajouter des commentaires dans votre code avec le symbole #. Automatiquement, la suite de la ligne est colorée en vert, et rien ne sera exécuté dans la console R. Cela permet de préciser le fonctionnement d'une ligne de code, ou de déjà indiquer certains résultats manuellement, pour vous-même ou pour des camarades lisant le script après vous.
 
 # L'atelier
 
@@ -62,9 +62,9 @@ Remarquez ici qu'il est possible d'ajouter des commentaires dans votre code avec
 **Dans cet atelier, tout est déjà fait** : le tidyverse est chargé et les bases de données sont prêtes.
 :::
 
-Vous pouvez librement utiliser l'atelier pour apprendre à utiliser R, à découvrir les fonctions et à faire des exercices. L'environnement est sécurisé et il n'est pas possible de réaliser des commandes hors de celles définies en liste blanche. Vous verrez apparaître des messages d'erreurs comme sur votre propre ordinateur, et ainsi comprendre comment vous corriger.
+Vous pouvez librement utiliser l'atelier pour apprendre à utiliser R, découvrir les fonctions et faire des exercices. L'environnement est sécurisé et il n'est pas possible de réaliser des commandes hors de celles définies en liste blanche. Vous verrez apparaître des messages d'erreur comme sur votre propre ordinateur, et ainsi comprendre comment vous corriger.
 
-Pensez à également configurer et vous exercer sur votre ordinateur. Car il y a toujours des subtilités (chemin d'accès, configuration réseau, ...) propre à chaque situation. Le cadre de l'atelier est un cadre idéal pour débuter.
+Pensez également à configurer R et à vous exercer sur votre ordinateur, car il y a toujours des subtilités (chemin d'accès, configuration réseau, ...) propres à chaque situation. Le cadre de l'atelier est un cadre idéal pour débuter.
 
 ### Comment se présente une leçon
 

@@ -25,7 +25,7 @@ On passe de 742 052 à 32 220 lignes : ce sont les naissances du Nord.
 
 Ici, la variable DEPNAIS est facile à comprendre ("Département de naissance") et la modalité ("59") fait directement référence au département. Ce n'est pas toujours le cas. Pour notre question principale, sur l'origine du nom de famille, la variable s'appelle `ORIGINOM` et possède cinq modalités d'après le dictionnaire des variables :
 
-![Site web Econlit](images/bdd_nais_dico_origine.png "Nomenclature de la variable ORIGINOM"){width=80%}
+![Dictionnaire des données, variable ORIGINOM](images/bdd_nais_dico_origine.png "Nomenclature de la variable ORIGINOM"){width=80%}
 
 Si vous ne retrouvez pas le dictionnaire des variables, et que vous souhaitez connaître le contenu d'une variable, vous pouvez utiliser la commande `count()` pour connaître la liste des modalités d'une variable, avec le nombre de lignes pour chacune.
 
@@ -34,7 +34,7 @@ Si vous ne retrouvez pas le dictionnaire des variables, et que vous souhaitez co
 db_nais |> count(ORIGINOM)
 ```
 
-Ici, on retrouve les 5 modalités, et le fait que certains lignes ne sont pas renseignées. Nous travaillerons sur les comptages dans la section d'après, juste ici nous pouvons nous servir de l'information du dictionnaire des variables pour sélectionner les naissances dont l'origine du nom de famille provient de la mère :
+Ici, on retrouve les 5 modalités, et le fait que certaines lignes ne sont pas renseignées. Nous travaillerons sur les comptages dans la leçon suivante ; ici, nous pouvons simplement nous servir de l'information du dictionnaire des variables pour sélectionner les naissances dont l'origine du nom de famille provient de la mère :
 
 ```r
 # Naissances dont l'origine du nom de famille provient de la mère
@@ -49,7 +49,7 @@ db_nais |> filter(ORIGINOM == 2)
 | `!=` | différent de | `AMAR != "0000"` (parents mariés) |
 | `>`, `>=`, `<`, `<=` | comparaisons | `AGEPERE >= 46` |
 | `&` | ET (les deux conditions) | `DEPNAIS == "59" & SEXE == 1` |
-| `\|` | OU (au moins une condition) | `DEPNAIS == "59" | DEPNAIS == "62"` |
+| `\|` | OU (au moins une condition) | `DEPNAIS == "59" \| DEPNAIS == "62"` |
 | `%in%` | fait partie de la liste | `DEPNAIS %in% c("59", "62")` |
 | `is.na()` | valeur manquante | `is.na(ORIGINOM)` |
 | `!` | contraire de | `!is.na(ORIGINOM)` |

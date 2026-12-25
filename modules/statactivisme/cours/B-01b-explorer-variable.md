@@ -6,9 +6,9 @@ partie: Lire une base de données
 
 # Les fonctions de R base
 
-Chaque variable peut (et doit) être analysé séparément en premier lieu. Pour vérifier sa définition, si elle a bien été renseigné, s'il y a des incohérences. Cette leçon présente quelques fonctions simples à utiliser directement sur les colonnes.
+Chaque variable peut (et doit) être analysée séparément en premier lieu, pour vérifier sa définition, si elle a bien été renseignée et s'il y a des incohérences. Cette leçon présente quelques fonctions simples à utiliser directement sur les colonnes.
 
-Ces fonctions existent sans charger de paquet. La plupart travaillent sur **une colonne** (un vecteur), qu'on désigne avec `$`, et non sur un tableau entier : on ne les enchaîne pas avec des verbes.
+Ces fonctions existent sans charger de paquet. La plupart travaillent sur **une colonne** (un vecteur), qu'on désigne avec `$`, et non sur un tableau entier : on ne les enchaîne pas avec les verbes du tidyverse, que nous verrons à partir de la leçon suivante.
 
 | Je veux… | Fonction |
 |---|---|
@@ -18,7 +18,7 @@ Ces fonctions existent sans charger de paquet. La plupart travaillent sur **une 
 | un indicateur précis | `mean()`, `median()`, `quantile()`… |
 
 ::: note
-Pour chaque résultat obtenu avec ces fonctions, demandez vous toujours "est-ce que mon résultat est crédible ?". Selon vos propres connaissances, une recherche sur Internet, vous devez confronter ce que vous avez obtenu pour confirmer que votre code est exact, et ainsi ensuite avancer dans l'analyse.
+Pour chaque résultat obtenu avec ces fonctions, demandez-vous toujours "est-ce que mon résultat est crédible ?". À partir de vos propres connaissances ou d'une recherche sur Internet, vous devez confronter ce que vous avez obtenu pour confirmer que votre code est exact, et ensuite avancer dans l'analyse.
 :::
 
 # summary() : résumé d'une variable numérique
@@ -31,14 +31,14 @@ summary(db_nais$AGEMERE)
 `summary()` affiche en une commande le minimum, les quartiles, la médiane, la moyenne et le maximum. Pratique pour **vérifier** une variable qu'on vient de créer.
 :::
 
-Néanmoins, lorsqu'on regarde les actualités sur l'âge des mères en France, on parle souvent de 25 ans. Pourquoi ici la moyenne est de près de 34 ans ?
+Néanmoins, lorsqu'on regarde les actualités sur l'âge des mères en France, on lit souvent un chiffre plus bas : 28,5 ans en 2015, d'après l'INSEE (https://www.insee.fr/fr/statistiques/2668280). Pourquoi la moyenne est-elle ici d'un peu plus de 31 ans ?
 
 ::: note cache Réponse
-Ici, on ne parle pas de l'âge de la mère lors du premier âge, mais de l'âge des mères pour toutes les naissances de 2021. Ce sont deux indicateurs totalement différents.
+Ici, on ne parle pas de l'âge de la mère lors de la première naissance, mais de l'âge des mères pour toutes les naissances de 2021. Ce sont deux indicateurs totalement différents.
 :::
 
 ::: piege
-`summary()` porte sur **toute** la colonne : impossible de filtrer avant. Pour la médiane de l'âge des mères en Loire-Atlantique, il faut passer par les verbes : `filter()` puis `summarise()`.
+`summary()` porte sur **toute** la colonne : impossible de filtrer avant. Pour la médiane de l'âge des mères en Loire-Atlantique, il faut passer par les verbes `filter()` puis `summarise()`, présentés dans les leçons suivantes.
 :::
 
 # hist() : la distribution
@@ -47,10 +47,10 @@ Ici, on ne parle pas de l'âge de la mère lors du premier âge, mais de l'âge 
 hist(db_nais$AGEMERE)
 ```
 
-La distribution de l'âge de la mère suit une courbe *normale* : peu de naissances avant 20 ou 25 ans, une croissance jusqu'à un pic à 33 ans, puis une décroissance jusqu'à 46 ans.
+La distribution de l'âge de la mère a une forme *en cloche* : peu de naissances avant 20 ou 25 ans, une croissance jusqu'à un pic à 31 ans, puis une décroissance jusqu'à 46 ans.
 
 ::: usage
-**A vous ! Modifier ce code dans Découverte et tracez la distribution de l'âge des pères. Que remarquez vous ?
+**À vous !** Modifiez ce code dans Découverte et tracez la distribution de l'âge des pères. Que remarquez-vous ?
 :::
 
 # hist() et summary() pour détecter les anomalies
@@ -65,14 +65,14 @@ Remarquez le **pic à droite**, sur la dernière barre : il y aurait autant de p
 ![Dictionnaire des données, variable d'âge](images/bdd_nais_dico_age.png "Dictionnaire des données, variable d'âge"){width=80%}
 
 ::: note
-**Conséquence :** la moyenne de l'âge des pères à la naissance de leur enfant n'est pas calculable ici, elle serait forcément sous-estimée. La médiane par contre est tout à fait juste.
+**Conséquence :** la moyenne de l'âge des pères à la naissance de leur enfant n'est pas calculable ici, elle serait forcément sous-estimée. La médiane, par contre, est tout à fait juste.
 :::
 
 ::: piege
 Retournez voir maintenant la distribution de l'âge des mères. Vous devriez remarquer un autre âge borné : il y a malheureusement des mères de moins de 17 ans, cachées ici par les données.
 :::
 
-Les choix effectués par les fournisseurs de bases de données invisiblent parfois certains phénomènes, par choix ou par ignorance. L'idée ici est peut être d'anonymiser les cas les plus rares, mais cela masque une très grande disparité d'âge entre pères et mères.
+Les choix effectués par les fournisseurs de bases de données invisibilisent parfois certains phénomènes, par choix ou par ignorance. L'idée ici est peut-être d'anonymiser les cas les plus rares, mais cela masque une très grande disparité d'âge entre pères et mères.
 
 
 

@@ -10,7 +10,7 @@ Une question statistique posée en français contient souvent les mêmes éléme
 
 | Dans la phrase… | Idée | Verbe R |
 |---|---|---|
-| « **dans** le Nord », « **à** Paris », « **parmi** les mères de moins de 25 ans », « **seulement** les garçons », « **dont** le père a plus de 46 ans » | je restreins la population | `filter()` |
+| « **dans** le Nord », « **à** Paris », « **parmi** les mères de moins de 25 ans », « **seulement** les garçons », « **dont** le père a 46 ans ou plus » | je restreins la population | `filter()` |
 | « **par** région », « **selon** le sexe », « **pour chaque** département », « **en fonction de** l'âge » | je compare des groupes | `group_by()` |
 | « **moyenne** de », « âge **moyen** », « **médiane** », « **minimum** », « **écart-type** » | je calcule un indicateur | `summarise(mean())`, `median()`… |
 | « **nombre de** naissances », « **combien** », « **effectif** » | je compte des lignes | `count()` ou `summarise(n())` |

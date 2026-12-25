@@ -77,7 +77,7 @@ Je reprends ici le terme de "statactivisme" (Bruno, Didier, Prévieux, 2014)
 
 ## Logiciel utilisé
 
-Le logiciel R est aujourd'hui massivement utilisé pour réaliser de l'analyse de données, en entreprise, en institut de statistique publique. Vous pourrez l'avoir sur votre propre PC, mais il est également chargé dans l'atelier, ainsi vous pourrez découvrir et programmer ici directement.
+Le logiciel R est aujourd'hui massivement utilisé pour réaliser de l'analyse de données, en entreprise comme dans les instituts de statistique publique. Vous pourrez l'avoir sur votre propre PC, mais il est également chargé dans l'atelier, ainsi vous pourrez découvrir et programmer ici directement.
 
 ---
 
@@ -91,13 +91,13 @@ Le logiciel R est aujourd'hui massivement utilisé pour réaliser de l'analyse d
 
 ## Plan du cours, partie 1
 
-Nous commencerons la formation par apprendre comment **lire une base de données** (partie 1). Après l'avoir importée sur R, il s'agit de comprendre comment filtrer, sélectionner, faire des calculs par groupe, pivoter, trier. Cette partie donnera beaucoup d'explications techniques sur l'exploration de données, sans viser l'analyse. Cette partie servira de socle pour les manipulations techniques des autres parties.
+Nous commencerons la formation en apprenant comment **lire une base de données** (partie 1). Après l'avoir importée sur R, il s'agit de comprendre comment filtrer, sélectionner, faire des calculs par groupe, pivoter, trier. Cette partie donnera beaucoup d'explications techniques sur l'exploration de données, sans viser l'analyse. Cette partie servira de socle pour les manipulations techniques des autres parties.
 
 ---
 
 ## Plan du cours, partie 2
 
-Nous continuerons la formation par apprendre comment **lire une stat** (partie 2). Cela implique déjà de savoir où la chercher, où la récupérer. Nous verrons alors les fournisseurs de données statistiques en France, en Belgique et en Europe, et aussi les différents types de statistiques disponibles : sondage, recensement, registre. Concernant la programmation informatique, nous verrons comment automatiser une récupération, filtrer les données nécessaires et mettre en forme les chiffres voulus.
+Nous continuerons la formation en apprenant comment **lire une stat** (partie 2). Cela implique déjà de savoir où la chercher, où la récupérer. Nous verrons alors les fournisseurs de données statistiques en France, en Belgique et en Europe, et aussi les différents types de statistiques disponibles : sondage, recensement, registre. Concernant la programmation informatique, nous verrons comment automatiser une récupération, filtrer les données nécessaires et mettre en forme les chiffres voulus.
 
 ---
 
@@ -115,4 +115,4 @@ Pour produire une stat, il faut avoir les micro-données déjà accessibles. La 
 
 ## Plan du cours, partie 5
 
-Une fois lues, créées, produites, il faut encore **mettre en forme une stat** pour qu'elle soit diffusable et qu'elle ait un impact sur le débat public. Nous verrons comment produire des tableaux de synthèse, des graphiques et des cartes. Il sera question de graphisme et de réseaux sociaux, d'autonomie de ces visuels.
+Une fois les données lues, créées, produites, il faut encore **mettre en forme une stat** pour qu'elle soit diffusable et qu'elle ait un impact sur le débat public. Nous verrons comment produire des tableaux de synthèse, des graphiques et des cartes. Il sera question de graphisme et de réseaux sociaux, d'autonomie de ces visuels.
