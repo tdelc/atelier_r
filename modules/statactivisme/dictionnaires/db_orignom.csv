@@ -1,0 +1,47 @@
+# La base préparée dans la leçon « Construire ses indicateurs », prête à l'emploi. Une ligne = une naissance de 2021.
+# Elle contient toutes les colonnes de db_nais, sans les 761 naissances dont l'origine du nom est inconnue (jugements déclaratifs), plus 11 variables créées, placées ici en premier.
+# Source : INSEE, fichier détail de l'état civil, 2021 ; variables créées pour la formation.
+variable,libelle,type,modalites
+NOM,"Origine du nom de l'enfant, en toutes lettres",Catégorielle (facteur),Père ; Mère ; Père-Mère ; Mère-Père ; Autre. Créée à partir de ORIGINOM
+NOM_MERE_SEUL,L'enfant porte le seul nom de sa mère,VRAI / FAUX,TRUE = ORIGINOM vaut 2
+NOM_MERE_PREMIER,L'enfant porte le nom de sa mère seul ou en premier,VRAI / FAUX,TRUE = ORIGINOM vaut 2 ou 4
+NOM_MERE_TRANSMIS,"L'enfant porte le nom de sa mère, seul ou accolé à celui du père",VRAI / FAUX,"TRUE = ORIGINOM vaut 2, 3 ou 4"
+MARIAGE,Les parents sont mariés,VRAI / FAUX,"TRUE = AMAR différent de ""0000"""
+RECONNU_PERE,"Une reconnaissance par le père, seul ou conjointe, est enregistrée",VRAI / FAUX,"TRUE = ARECP ou ARECC différent de ""0000"". Toujours FALSE pour les parents mariés. FALSE ne veut pas dire que le père est absent"
+FILIATION,Situation de filiation avec le père,Texte (catégorielle),"1_Parents mariés ; 2_Reconnu par le père ; 3_Sans reconnaissance enregistrée. Attention : dans le groupe 3, plus de la moitié des enfants portent le nom du père"
+DEUX_PARENTS,"Filiation établie avec les deux parents, d'après la règle de l'INSEE",VRAI / FAUX,"TRUE = parents mariés, ou reconnaissance enregistrée, ou enfant qui porte le nom du père. Ne pas s'en servir pour expliquer le nom : le nom est dans la définition"
+AGEMERE_CAT,"Âge de la mère, en tranches",Catégorielle (facteur),19 ans ou moins ; 20-24 ; 25-29 ; 30-34 ; 35-39 ; 40 ans ou plus
+NATIO_MERE,"Nationalité de la mère, en toutes lettres",Texte (catégorielle),Française ; Étrangère. Créée à partir de INDNATM
+SIT_MERE,"Situation professionnelle de la mère, en toutes lettres",Texte (catégorielle),Salariée ; Non salariée ; Non déclarée ; Sans activité (les NA de SITUATMR)
+ANAIS,Année de naissance de l'enfant,Numérique,2021 (une seule valeur)
+ACCOUCHR,Conditions de l'accouchement,Texte (catégorielle),ES = établissement spécialisé ; AU = autre
+AGEMERE,Âge de la mère (atteint dans l'année),Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+AGEPERE,Âge du père (atteint dans l'année),Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+AGEXACTM,Âge exact de la mère à la naissance,Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+AGEXACTP,Âge exact du père à la naissance,Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+AMAR,Année du mariage des parents,Texte,"""0000"" = parents non mariés ; sinon l'année"
+ARECC,Année de la reconnaissance conjointe,Texte,"""0000"" = sans objet ; sinon l'année"
+ARECM,Année de la reconnaissance par la mère,Texte,"""0000"" = sans objet ; sinon l'année"
+ARECP,Année de la reconnaissance par le père,Texte,"""0000"" = sans objet ; sinon l'année"
+DEPDOM,Département de domicile de la mère,Texte,"""59"", ""2A""… ; 971 à 976 = outre-mer ; ""99"" = étranger"
+DEPNAIS,Département de naissance de l'enfant,Texte,"""01"" à ""95"", ""2A"", ""2B"", 971 à 976"
+DMARNAIS,Naissance avant ou après l'anniversaire de mariage,Numérique,NA = parents non mariés ; 1 = avant ; 2 = le jour même ou après ; 9 = date absente
+DURECEVP,Années écoulées depuis l'événement précédent (mariage ou naissance précédente),Texte,"NA = hors mariage, ou premier enfant ; ""00"", ""01""… = nombre d'années"
+INDLNM,Lieu de naissance de la mère,Numérique,1 = France métropolitaine ; 2 = DOM ; 3 = COM ; 4 = étranger
+INDLNP,Lieu de naissance du père,Numérique,1 = France métropolitaine ; 2 = DOM ; 3 = COM ; 4 = étranger
+INDNATM,Nationalité de la mère,Numérique,1 = française ; 2 = étrangère
+INDNATP,Nationalité du père,Numérique,1 = française ; 2 = étrangère
+JRECC,Jour de la reconnaissance conjointe,Texte,"""00"" = sans objet ; ""01"" à ""31"""
+JRECM,Jour de la reconnaissance par la mère,Texte,"""00"" = sans objet ; ""01"" à ""31"""
+JRECP,Jour de la reconnaissance par le père,Texte,"""00"" = sans objet ; ""01"" à ""31"""
+MNAIS,Mois de naissance,Texte,"""01"" à ""12"""
+MRECC,Mois de la reconnaissance conjointe,Texte,"""00"" = sans objet ; ""01"" à ""12"""
+MRECM,Mois de la reconnaissance par la mère,Texte,"""00"" = sans objet ; ""01"" à ""12"""
+MRECP,Mois de la reconnaissance par le père,Texte,"""00"" = sans objet ; ""01"" à ""12"""
+NBENF,Nombre d'enfants issus de l'accouchement,Numérique,1 ; 2 = jumeaux ; 3 = trois ou plus
+ORIGINOM,Origine du nom de famille de l'enfant,Numérique,1 = père ; 2 = mère ; 3 = père-mère ; 4 = mère-père ; 5 = autre
+SEXE,Sexe de l'enfant,Numérique,1 = garçon ; 2 = fille
+SITUATMR,Situation professionnelle de la mère,Texte,S = salariée ; NS = non salariée ; ND = non déclarée ; NA = sans activité ou retraitée
+SITUATPR,Situation professionnelle du père,Texte,S = salarié ; NS = non salarié ; ND = non déclarée ; NA = sans activité ou retraité
+TUCOM,Taille de la commune de domicile,Texte,P = 10 000 habitants ou plus ; M = moins de 10 000 ; NA = indéterminée ou étranger
+TUDOM,Tranche d'unité urbaine du domicile (2017),Numérique,0 = rural ; 1 = 2 000 à 4 999 hab. ; 2 = 5 000 à 9 999 ; 3 = 10 000 à 19 999 ; 4 = 20 000 à 49 999 ; 5 = 50 000 à 99 999 ; 6 = 100 000 à 199 999 ; 7 = 200 000 à 1 999 999 ; 8 = agglomération de Paris ; 9 = COM ou étranger

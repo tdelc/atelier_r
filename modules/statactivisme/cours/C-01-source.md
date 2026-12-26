@@ -19,11 +19,9 @@ Les instituts de statistique publique, les ONG et de nombreuses associations dif
 
 En utilisant les données ou les indicateurs d'un·e autre, vous êtes limité·e :
 
-::: incremental
 - à ce qu'il ou elle **veut bien vous transmettre** ;
 - à ses **définitions** : qui est compté, et comment ;
 - à la **qualité** et aux **limites** de sa collecte.
-:::
 
 Nous allons surtout voir ici des sources fiables : des instituts qui n'ont pas d'intérêt direct à vous tromper dans leur diffusion de chiffres.
 
@@ -59,11 +57,9 @@ Un **réseau**, et non une administration unique. Il réunit :
 
 ## Un exemple : le taux de pauvreté
 
-::: incremental
 1. Un cadre **européen** commun fixe les variables et les définitions : c'est l'enquête **EU-SILC**.
 2. Chaque pays réalise **sa propre enquête** : SILC pour Statbel, SRCV pour l'INSEE.
 3. **Eurostat** rassemble et publie les résultats, comparables d'un pays à l'autre.
-:::
 
 | Risque de pauvreté ou d'exclusion sociale, 2025 | |
 |---|---|
@@ -87,7 +83,9 @@ L'**INSEE** coordonne le **service statistique public**, qui comprend aussi **16
 | **SSMSI** | sécurité intérieure |
 | **Sdes** | logement, énergie, transport, environnement |
 
-Une **Autorité de la statistique publique**, créée en 2008, veille à leur indépendance professionnelle.
+Une **Autorité de la statistique publique** veille à leur indépendance professionnelle.
+
+Plus d'info : https://www.insee.fr/fr/information/1302192
 
 ---
 
@@ -124,7 +122,7 @@ L'**Institut interfédéral de statistique** (IIS) organise leur collaboration.
 
 ---
 
-## Indépendants, mais pas hors du monde
+## Indépendants, mais pas totalement
 
 ::: colonnes
 **Ce qui est protégé**
@@ -142,7 +140,7 @@ L'**Institut interfédéral de statistique** (IIS) organise leur collaboration.
 :::
 
 ::: centre
-Un chiffre officiel peut être **juste** et laisser votre sujet **dans l'ombre**.
+Les statistiques officielles sont également dépendantes des régimes politiques dans lesquelles elles sont produites.
 :::
 
 # Quelles données sont disponibles ?
@@ -163,12 +161,10 @@ Une personne ? Une commune ? Un pays pour une année ? La réponse vous dit à q
 Une ligne = **une unité observée** : une personne, un ménage, une entreprise, une naissance.
 
 ```r
-db_nais |>
-  select(DEPNAIS, MNAIS, SEXE, AGEMERE, NBENF) |>
-  head(4)
+db_nais |>  select(DEPNAIS, MNAIS, SEXE, AGEMERE, NBENF)
 ```
 
-C'est la base de la partie 1 : 742 052 lignes, une par naissance. **C'est à vous de calculer** les statistiques, avec les croisements que vous voulez.
+742 052 lignes, une par naissance. **C'est à vous de calculer** les statistiques, avec les croisements que vous voulez.
 
 ---
 
@@ -246,25 +242,11 @@ Micro-données → données agrégées → indicateurs
 Des données sans métadonnées ne sont pas utilisables : vous ne savez pas ce que vous lisez.
 :::
 
----
-
-## D'où viennent les données ?
-
-| Origine | Principe | Exemple |
-|---|---|---|
-| **Enquête par sondage** | on interroge un échantillon, puis on extrapole | la pauvreté (EU-SILC) |
-| **Recensement** | on vise toute la population | le recensement de la population |
-| **Registre, fichier administratif** | on réutilise des données collectées pour gérer autre chose | les naissances (état civil) |
-
----
-
-## Ce que chaque origine laisse de côté
-
-::: incremental
-- **Sondage** : marge d'erreur, petits groupes mal mesurés, personnes jamais interrogées. EU-SILC ne couvre que les ménages privés : ni les prisons, ni les maisons de repos, ni la rue.
-- **Recensement** : peu de questions, lourd et coûteux.
-- **Registre** : ne voit que ce que l'administration enregistre. Un registre des plaintes compte des plaintes, pas des violences.
+::: note
+La type de collecte (enquête par sondage, recensement, registre) influence également le traitement et l'extrapolation possible des données. Nous traitons cela dans la partie 4 du cours
 :::
+
+
 
 ---
 

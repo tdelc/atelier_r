@@ -6,7 +6,9 @@ partie: Lire une base de données
 
 # La base de données et la question de recherche
 
-Cette section du cours s'appuie sur une base de données `db_nais` mise à jour annuellement par l'INSEE : les naissances en France. Cette base de données recense toutes les naissances, avec des caractéristiques sur celles-ci et sur les parents. Nous travaillerons ici sur le millésime 2021. Pour ce premier cours, nous nous poserons la question suivante :
+Cette section du cours s'appuie sur une base de données `db_nais` mise à jour annuellement par l'INSEE : les naissances en France. Cette base de données recense toutes les naissances, avec des caractéristiques sur celles-ci et sur les parents. Nous travaillerons ici sur le millésime 2021.
+
+Depuis 2005, les parents peuvent choisir le nom de leur enfant : celui du père, celui de la mère, ou les deux. S'ils ne déclarent rien, c'est en général le nom du père qui s'applique. La loi a changé, mais les pratiques ? Dans toute cette partie, nous garderons la même question :
 
 ::: centre
 Combien de mères transmettent leur nom de famille lors de la naissance de leur enfant ? 
@@ -28,6 +30,7 @@ Les colonnes que nous utiliserons le plus :
 | `NBENF` | Nombre d'enfants issus de l'accouchement (2 ou plus = naissance multiple) |
 | `AMAR` | Année du mariage des parents (`"0000"` si non mariés) |
 | `ORIGINOM` | Origine du nom de famille donné à l'enfant |
+| `ARECP`, `ARECC` | Année de la reconnaissance par le père, ou conjointe (`"0000"` si aucune n'est enregistrée) |
 | `SITUATMR`, `SITUATPR` | Situation professionnelle de la mère, du père |
 | `INDNATM` | Nationalité de la mère (1 = française, 2 = étrangère) |
 
@@ -52,6 +55,33 @@ Les dernières données disponibles portent sur l'année 2025.
 Pour chaque base de données, on trouve aussi le dictionnaire des variables. Voici la liste des variables (source : https://www.insee.fr/fr/statistiques/6652024)
 
 ![Dictionnaire des données](images/bdd_nais_dico.png "Dictionnaire des données"){width=80%}
+
+# Ce que la base compte, et ce qu'elle ne compte pas
+
+Une base de données est faite de choix : quelqu'un a décidé des colonnes, et des réponses possibles dans chaque colonne. Avant de compter, regardons ce que `db_nais` peut dire de notre question.
+
+| La base dit… | La base ne dit pas… |
+|---|---|
+| quel nom l'enfant a reçu (`ORIGINOM`) | pourquoi ce nom, ni qui l'a décidé |
+| si les parents sont mariés (`AMAR`) | s'ils vivent ensemble |
+| si une reconnaissance du père est enregistrée (`ARECP`, `ARECC`) | si le père est présent ou non |
+
+::: note
+Les colonnes parlent d'une « mère » et d'un « père ». Où sont les enfants qui ont deux mères ? Gardez ce réflexe pour toutes les bases : qui n'entre pas dans les cases ?
+:::
+
+::: etape
+**Notre question, leçon après leçon :**
+
+1. **Filtrer** : de quels enfants parle-t-on ?
+2. **Compter** : combien portent le nom de leur mère ?
+3. **Grouper** : que donne le calcul pour chaque origine du nom ?
+4. **Trier et pivoter** : où ce nom est-il le plus transmis ?
+5. **Créer des variables** : comment coder « la mère transmet son nom » ?
+6. **Traduire une phrase** : comment passer d'une question politique à du code ?
+
+Nous nous arrêterons aux chiffres. Les expliquer, c'est l'objet de la partie « Produire une statistique ».
+:::
 
 # Charger le tidyverse et la base
 
@@ -136,7 +166,7 @@ db_nais$AGEMERE |> head()   # les 6 premières valeurs de la colonne
 ```
 
 ::: usage
-`BDD$COLONNE` extrait **une colonne** du tableau, sous forme de vecteur. On s'en sert pour donner une colonne à une fonction de R base : `summary()`, `hist()`, `table()`, `mean()`…
+`BDD$COLONNE` extrait **une colonne** du tableau, sous forme de vecteur. On s'en sert pour donner une colonne à une fonction de R base, par exemple `mean(db_nais$AGEMERE)`.
 :::
 
 # <- : conserver un résultat

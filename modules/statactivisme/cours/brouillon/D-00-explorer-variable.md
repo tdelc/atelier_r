@@ -1,14 +1,14 @@
 ---
 titre: Explorer une variable
 resume: Les fonctions de R base pour regarder une colonne - summary(), hist(), table(), mean(), quantile().
-partie: Lire une base de données
+partie: Produire une statistique
 ---
 
 # Les fonctions de R base
 
 Chaque variable peut (et doit) être analysée séparément en premier lieu, pour vérifier sa définition, si elle a bien été renseignée et s'il y a des incohérences. Cette leçon présente quelques fonctions simples à utiliser directement sur les colonnes.
 
-Ces fonctions existent sans charger de paquet. La plupart travaillent sur **une colonne** (un vecteur), qu'on désigne avec `$`, et non sur un tableau entier : on ne les enchaîne pas avec les verbes du tidyverse, que nous verrons à partir de la leçon suivante.
+Ces fonctions existent sans charger de paquet. La plupart travaillent sur **une colonne** (un vecteur), qu'on désigne avec `$`, et non sur un tableau entier : on ne les enchaîne pas avec les verbes du tidyverse, vus dans la partie « Lire une base de données ».
 
 | Je veux… | Fonction |
 |---|---|
@@ -38,7 +38,7 @@ Ici, on ne parle pas de l'âge de la mère lors de la première naissance, mais 
 :::
 
 ::: piege
-`summary()` porte sur **toute** la colonne : impossible de filtrer avant. Pour la médiane de l'âge des mères en Loire-Atlantique, il faut passer par les verbes `filter()` puis `summarise()`, présentés dans les leçons suivantes.
+`summary()` porte sur **toute** la colonne : impossible de filtrer avant. Pour la médiane de l'âge des mères en Loire-Atlantique, il faut passer par les verbes `filter()` puis `summarise()`.
 :::
 
 # hist() : la distribution

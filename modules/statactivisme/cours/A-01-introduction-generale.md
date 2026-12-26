@@ -58,9 +58,9 @@ Je reprends ici le terme de "statactivisme" (Bruno, Didier, Prévieux, 2014)
 
 ## Pour qui ?
 
-- Comme association ou collectif militant pour traiter vos bases de données
-- Comme ASBL voulant répondre par des arguments chiffrés à des contre-vérités circulant sur les réseaux sociaux
-- Comme individu cherchant un travail où la statistique peut être mobilisée
+- Association ou collectif militant pour traiter vos bases de données
+- ASBL voulant répondre par des arguments chiffrés à des contre-vérités circulant sur les réseaux sociaux
+- Individu cherchant un travail où la statistique peut être mobilisée
 
 ---
 

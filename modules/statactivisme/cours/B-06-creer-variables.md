@@ -28,13 +28,20 @@ N'oubliez pas le `db_nais <-` au début : sans lui, la colonne est calculée, af
 
 # Toujours vérifier une variable créée
 
+On sélectionne les colonnes de départ et la nouvelle colonne, puis on regarde quelques lignes tirées au hasard.
+
 ```r
-summary(db_nais$DIFF_AGE)
-hist(db_nais$DIFF_AGE)
+db_nais |>
+  select(AGEMERE, AGEPERE, DIFF_AGE) |>
+  sample_n(10)
 ```
 
+::: usage
+`sample_n(10)` tire **10 lignes au hasard**. Relancez le code : les lignes changent. C'est mieux que `head()`, qui montre toujours le début de la base.
+:::
+
 ::: note
-**Lecture :** le père est en moyenne 2,7 ans plus âgé que la mère, et dans la moitié des cas l'écart est compris entre 0 et 5 ans. Les écarts extrêmes sont rares — et un peu sous-estimés, puisque les âges sont plafonnés à 46 ans.
+Refaites le calcul à la main sur deux ou trois lignes : `AGEPERE` moins `AGEMERE` donne-t-il bien `DIFF_AGE` ? Si oui, le code fait ce que vous vouliez.
 :::
 
 # Une variable VRAI / FAUX
@@ -54,8 +61,14 @@ db_nais <- db_nais |>
 db_nais <- db_nais |>
   mutate(RECON_PERE = AMAR != "0000" | JRECC != "00" | JRECP != "00")
 
-table(db_nais$MARIAGE)
-table(db_nais$MEME_PROF, useNA = "ifany")
+# Vérification
+db_nais |>
+  select(AMAR, MARIAGE) |>
+  sample_n(10)
+
+db_nais |>
+  select(SITUATMR, SITUATPR, MEME_PROF) |>
+  sample_n(10)
 ```
 
 ::: piege
@@ -106,18 +119,19 @@ case_when(
 :::
 
 ```r
-# Qui est le parent le plus âgé ?
+# L'origine du nom, en toutes lettres
 db_nais <- db_nais |>
-  mutate(DIFF_AGE_DETAIL = case_when(
-    DIFF_AGE > 0 ~ "Père plus âgé",
-    DIFF_AGE < 0 ~ "Mère plus âgée",
-    .default = "Parents du même âge"
+  mutate(NOM = case_when(
+    ORIGINOM == 1 ~ "Père",
+    ORIGINOM == 2 ~ "Mère",
+    ORIGINOM == 3 ~ "Père-Mère",
+    ORIGINOM == 4 ~ "Mère-Père",
+    ORIGINOM == 5 ~ "Autre",
+    .default = "Non connu"
   ))
 
-# Vérification
-db_nais |>
-  group_by(DIFF_AGE_DETAIL) |>
-  summarise(MIN = min(DIFF_AGE), MAX = max(DIFF_AGE))
+# Vérification : chaque code correspond à un seul libellé
+db_nais |> group_by(ORIGINOM, NOM) |> count()
 ```
 
 # case_when() : la saison de naissance
@@ -156,7 +170,10 @@ db_nais <- db_nais |>
                            breaks = c(0, 20, 30, 40, 50),
                            labels = c("20 ans ou moins", "21-30", "31-40", "41-50")))
 
-table(db_nais$AGEMERE_CAT)
+# Vérification
+db_nais |>
+  select(AGEMERE, AGEMERE_CAT) |>
+  sample_n(10)
 
 # Utilisation : même part (mariage ou reconnaissance enregistrée), par tranche d'âge de la mère
 db_nais |>
@@ -183,4 +200,21 @@ db_nais |>
 
 ::: piege
 Ajoutez toujours `ungroup()` après un calcul groupé : sinon, les calculs suivants resteront découpés par groupe, sans que vous le voyiez.
+:::
+
+# Où en est notre question ?
+
+On peut maintenant coder « la mère transmet son nom » dans une variable VRAI / FAUX, et la croiser avec `MARIAGE`.
+
+```r
+db_nais |>
+  filter(!is.na(ORIGINOM)) |>
+  mutate(NOM_MERE = ORIGINOM %in% c(2, 3, 4)) |>
+  group_by(MARIAGE) |>
+  summarise(NB = n(),
+            PART_NOM_MERE = mean(NOM_MERE))
+```
+
+::: note
+**Lecture :** 7 % des enfants de parents mariés portent le nom de leur mère, seul ou accolé, contre 26 % des enfants de parents non mariés. L'écart est net, mais ce n'est pas encore une explication. Nous la chercherons dans la partie « Produire une statistique ».
 :::

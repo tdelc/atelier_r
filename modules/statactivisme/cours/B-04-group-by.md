@@ -67,18 +67,21 @@ db_nais |>
 **Lecture :** `ORIGINOM` = 1 (nom du père) concerne l'immense majorité des naissances. Quand l'enfant porte le nom de sa mère (2), les parents sont en moyenne plus jeunes d'environ 1,5 an.
 :::
 
-En ajoutant une ligne, on peut sélectionner une partie de la base de données et ainsi comprendre s'il y a une spécificité pour une zone géographique ou pour une population.
+En ajoutant une ligne, on peut sélectionner une partie de la base de données et ainsi voir s'il y a une spécificité pour une zone géographique ou pour une population. Ici, les parents non mariés :
 
 ```r
-# Dans le Nord, âge moyen des parents selon l'origine du nom de famille de l'enfant
+# Parents non mariés : âge moyen selon l'origine du nom de famille de l'enfant
 db_nais |>
-  filter(DEPNAIS == "59") |>
+  filter(AMAR == "0000") |>
   group_by(ORIGINOM) |>
   summarise(NB       = n(),
             AGE_PERE = mean(AGEPERE),
             AGE_MERE = mean(AGEMERE))
 ```
 
+::: note
+Regardez la colonne `NB` à la ligne `ORIGINOM` = 2 : 45 615 des 46 789 enfants qui portent le seul nom de leur mère ont des parents non mariés. La base montre l'écart, elle ne dit pas d'où il vient.
+:::
 
 # Regrouper selon deux variables
 
@@ -90,7 +93,7 @@ db_nais |>
   count()
 ```
 
-On obtient **une ligne par croisement** : 6 modalités × 4 modalités = 24 lignes. Ce tableau de sortie n'est pas très lisible, on doit regarder les deux colonnes de regroupement avant d'analyser la variable de comptage. Habituellement, on va *pivoter* le tableau, de sorte à avoir l'origine du nom de famille en ligne, le lieu de naissance de la mère en colonne, et le comptage des naissances en valeur dans le tableau. C'est le sujet d'une leçon plus loin, mais voici déjà un aperçu du résultat :
+On obtient **une ligne par croisement** : 6 modalités × 4 modalités = 24 lignes. Ce tableau de sortie n'est pas très lisible, on doit regarder les deux colonnes de regroupement avant d'analyser la variable de comptage. Habituellement, on va *pivoter* le tableau, de sorte à avoir l'origine du nom de famille en ligne, le lieu de naissance de la mère en colonne, et le comptage des naissances en valeur dans le tableau. C'est le sujet de la leçon suivante, mais voici déjà un aperçu du résultat :
 
 ```r
 db_nais |>

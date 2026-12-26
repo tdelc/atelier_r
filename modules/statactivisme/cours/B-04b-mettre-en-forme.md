@@ -69,36 +69,41 @@ db_nais |>
 `count(DEPNAIS)` est un raccourci pour `group_by(DEPNAIS) |> count()`.
 :::
 
-# Tout combiner : le pic de septembre
+# Tout combiner : où transmet-on le nom de la mère ?
 
-« Nombre de naissances par département et par mois, avec une colonne par mois. Quel département a le plus fort pic en septembre ? »
+« Nombre de naissances par département et par origine du nom, avec une colonne par origine. Dans quel département le nom de la mère est-il le plus transmis seul ? »
 
 ```r
 db_nais |>
-  group_by(DEPNAIS, MNAIS) |>
+  group_by(DEPNAIS, ORIGINOM) |>
   count() |>
-  pivot_wider(names_from = MNAIS, names_prefix = "MOIS_", values_from = n) |>
-  arrange(desc(MOIS_09))
+  pivot_wider(names_from = ORIGINOM, names_prefix = "NOM_", values_from = n) |>
+  arrange(desc(NOM_2))
 ```
 
 ::: piege
-Ce tableau répond à « quel département a le **plus de naissances** en septembre » : Paris arrive en tête… parce que c'est le département qui a le plus de naissances tout court ! Pour parler d'un **pic**, il faudrait comparer septembre aux autres mois du même département, par exemple avec la **part** de septembre dans le total annuel.
+Ce tableau répond à « quel département a le **plus d'enfants** qui portent le seul nom de leur mère ». Le Nord (`59`) et Paris (`75`) arrivent 5e et 6e… parce que ce sont les départements qui ont le plus de naissances tout court ! Pour savoir où ce nom est **le plus transmis**, il faut le rapporter au total des naissances du département.
 :::
 
-# Pour aller plus loin : la part de septembre
+# Pour aller plus loin : la part plutôt que le nombre
 
-On remplace le **nombre** par une **part** : la proportion des naissances de l'année qui ont lieu en septembre, dans chaque département.
+On remplace le **nombre** par une **part** : la proportion des enfants qui portent le seul nom de leur mère, dans chaque département.
 
 ```r
 db_nais |>
+  filter(!is.na(ORIGINOM)) |>
   group_by(DEPNAIS) |>
   summarise(NB_NAISSANCES = n(),
-            PART_SEPTEMBRE = mean(MNAIS == "09")) |>
-  arrange(desc(PART_SEPTEMBRE))
+            PART_NOM_MERE = mean(ORIGINOM == 2)) |>
+  arrange(desc(PART_NOM_MERE))
 ```
 
 ::: note
-`mean(MNAIS == "09")` : la condition donne `TRUE` / `FALSE` pour chaque naissance, et la moyenne en donne la proportion. Si les naissances étaient réparties uniformément, la part de septembre serait d'environ 30 / 365 = 8,2 %. Le classement n'a plus rien à voir avec le précédent : comparer des **effectifs** ou des **proportions** ne répond pas à la même question.
+`mean(ORIGINOM == 2)` : la condition donne `TRUE` / `FALSE` pour chaque naissance, et la moyenne en donne la proportion. Le classement change : Paris passe de la 6e à la 75e place. Comparer des **effectifs** ou des **proportions** ne répond pas à la même question.
+:::
+
+::: piege
+Quatre départements d'outre-mer sont en tête : la Guadeloupe (`971`), la Guyane (`973`), la Martinique (`972`) et La Réunion (`974`). La base ne dit pas pourquoi. Avant de publier un classement comme celui-ci, demandez-vous ce que le public va en conclure à votre place.
 :::
 
 # distinct() : supprimer les doublons

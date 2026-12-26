@@ -1,0 +1,13 @@
+# La population des leçons sur les sondages (« Extrapoler » et les suivantes), prête à l'emploi. Une ligne = une naissance de 2021.
+# Ce sont les 741 291 naissances de db_orignom, avec seulement les 9 colonnes utiles pour simuler un sondage.
+# Source : INSEE, fichier détail de l'état civil, 2021 ; variables créées pour la formation.
+variable,libelle,type,modalites
+DEPNAIS,Département de naissance de l'enfant,Texte,"""01"" à ""95"", ""2A"", ""2B"", 971 à 976"
+OUTRE_MER,L'enfant est né en outre-mer,VRAI / FAUX,"TRUE = DEPNAIS vaut 971, 972, 973, 974 ou 976"
+AGEMERE,Âge de la mère (atteint dans l'année),Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+AGEMERE_CAT,"Âge de la mère, en tranches",Catégorielle (facteur),19 ans ou moins ; 20-24 ; 25-29 ; 30-34 ; 35-39 ; 40 ans ou plus
+AGEPERE,Âge du père (atteint dans l'année),Numérique,17 = 17 ans ou moins ; 46 = 46 ans ou plus
+NATIO_MERE,"Nationalité de la mère, en toutes lettres",Texte (catégorielle),Française ; Étrangère
+SEXE,Sexe de l'enfant,Numérique,1 = garçon ; 2 = fille
+MARIAGE,Les parents sont mariés,VRAI / FAUX,TRUE = parents mariés
+NOM_MERE_TRANSMIS,"L'enfant porte le nom de sa mère, seul ou accolé à celui du père",VRAI / FAUX,"TRUE dans 19,2 % des cas : c'est la vraie valeur que les sondages cherchent à retrouver"

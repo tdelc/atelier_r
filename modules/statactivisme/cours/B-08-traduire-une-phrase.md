@@ -96,6 +96,30 @@ db_nais |>
 **Lecture :** la part des naissances issues de parents mariés est quasiment identique d'une saison à l'autre (environ 36 à 37 %). Une absence de différence est aussi un résultat !
 :::
 
+# Exemple 4 : notre question
+
+**« Parmi les parents non mariés, part des enfants qui portent le nom de leur mère, seul ou accolé, par département, du plus élevé au moins élevé »**
+
+| Morceau de phrase | Verbe |
+|---|---|
+| parmi les parents non mariés | `filter(AMAR == "0000")` |
+| par département | `group_by(DEPNAIS)` |
+| part des enfants qui portent le nom de leur mère, seul ou accolé | `summarise(mean(ORIGINOM %in% c(2, 3, 4)))` |
+| du plus élevé au moins élevé | `arrange(desc())` |
+
+```r
+db_nais |>
+  filter(AMAR == "0000" & !is.na(ORIGINOM)) |>
+  group_by(DEPNAIS) |>
+  summarise(NB = n(),
+            PART_NOM_MERE = mean(ORIGINOM %in% c(2, 3, 4))) |>
+  arrange(desc(PART_NOM_MERE))
+```
+
+::: note
+La phrase ne parlait pas des noms non connus : c'est à vous de penser au `!is.na(ORIGINOM)`. Une question politique ne donne jamais tout le code. Il reste des choix à faire, et à écrire à côté du résultat.
+:::
+
 # Récapitulatif
 
 | Je veux… | Tidyverse | R base |
@@ -103,13 +127,12 @@ db_nais |>
 | garder des lignes | `filter()` | |
 | garder des colonnes | `select()` | |
 | calculer un indicateur | `summarise()` | `mean()`, `median()`, `sd()`… sur `BDD$COL` |
-| compter | `count()`, `summarise(n())` | `table(BDD$COL)` |
+| compter | `count()`, `summarise(n())` | |
 | calculer par groupe | `group_by()` + `summarise()` / `count()` | |
 | créer une colonne | `mutate()` + `if_else()`, `case_when()` | `cut()` |
 | mettre en colonnes | `pivot_wider()` | |
 | trier | `arrange()`, `desc()` | |
 | enlever les doublons | `distinct()` | |
-| résumer une variable numérique | | `summary(BDD$COL)` |
-| voir une distribution | | `hist(BDD$COL)` |
+| regarder quelques lignes au hasard | `sample_n()` | |
 | tester l'appartenance à une liste | | `%in%`, `c()` |
 | repérer les manquants | | `is.na()` |

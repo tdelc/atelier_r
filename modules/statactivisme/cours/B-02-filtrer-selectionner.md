@@ -66,32 +66,40 @@ db_nais |> filter(AMAR != "0000")
 # Plusieurs conditions
 
 ```r
-# Garçons nés dans le Nord
-db_nais |> filter(DEPNAIS == "59" & SEXE == 1)
+# Enfants de parents mariés qui portent le seul nom de leur mère
+db_nais |> filter(AMAR != "0000" & ORIGINOM == 2)
 ```
 
 On obtient le même résultat en enchaînant deux filtres :
 
 ```r
 db_nais |>
-  filter(DEPNAIS == "59") |>
-  filter(SEXE == 1)
+  filter(AMAR != "0000") |>
+  filter(ORIGINOM == 2)
 ```
 
+Il reste 1 174 lignes, sur plus de 270 000 naissances de parents mariés.
+
 ::: note
-`SEXE` est un nombre : pas de guillemets. `DEPNAIS` est du texte : guillemets obligatoires. En cas de doute, `glimpse()` donne le type de chaque colonne.
+`ORIGINOM` est un nombre : pas de guillemets. `AMAR` est du texte : guillemets obligatoires. En cas de doute, `glimpse()` donne le type de chaque colonne.
 :::
 
 # %in% : une liste de valeurs
 
 ```r
-# Les départements des Hauts-de-France
-db_nais |> filter(DEPNAIS %in% c("59", "62", "02", "60", "80"))
+# La mère transmet son nom : seul (2), en second (3) ou en premier (4)
+db_nais |> filter(ORIGINOM %in% c(2, 3, 4))
 ```
 
 ::: usage
 `%in%` teste si une valeur fait partie d'une liste créée avec `c()`. C'est beaucoup plus court qu'une suite de `|` :
-`DEPNAIS == "59" | DEPNAIS == "62" | DEPNAIS == "02" | …`
+`ORIGINOM == 2 | ORIGINOM == 3 | ORIGINOM == 4`
+
+Avec du texte, on garde les guillemets : `DEPNAIS %in% c("59", "62", "02", "60", "80")` pour les Hauts-de-France.
+:::
+
+::: note
+Avec `ORIGINOM == 2`, on garde 46 789 enfants. Avec `ORIGINOM %in% c(2, 3, 4)`, on en garde 142 368. Les deux filtres parlent pourtant de mères qui transmettent leur nom. Écrire un filtre, c'est déjà choisir une définition.
 :::
 
 # is.na() : les valeurs manquantes
@@ -121,12 +129,12 @@ On n'écrit jamais `ORIGINOM == NA` : le résultat est toujours `NA`, et `filter
 :::
 
 ```r
-# Enfants nés dans le Rhône : on ne garde que 3 colonnes
-BDD_NAIS_RHONE <- db_nais |>
-  filter(DEPNAIS == "69") |>
-  select(DEPNAIS, SEXE, AGEMERE)
+# Une petite base pour notre question : nom connu, et 5 colonnes
+BDD_NOM <- db_nais |>
+  filter(!is.na(ORIGINOM)) |>
+  select(ORIGINOM, AMAR, ARECP, ARECC, AGEMERE)
 
-BDD_NAIS_RHONE
+BDD_NOM
 ```
 
 ::: note

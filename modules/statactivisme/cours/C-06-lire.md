@@ -127,7 +127,7 @@ Le chiffre n'est pas faux : il répond à une autre question que celle qu'on lui
 
 Que se passe-t-il si l'on mesure la pauvreté **à partir des revenus propres de chaque personne**, sans supposer de partage dans le ménage ?
 
-C'est ce qu'a fait Statbel, l'office belge de statistique, à partir de l'enquête SILC : chaque adulte est comparé à un seuil fixé à 60 % du revenu individuel médian. L'écart entre femmes et hommes, presque nul avec la mesure par ménage, devient **considérable** : pour 2017, environ 28 % des femmes adultes sont en situation de dépendance financière, contre 13 % des hommes : elles sont hors de la pauvreté tant qu'elles sont en couple.
+C'est ce qu'a fait Statbel, l'office belge de statistique, à partir de l'enquête SILC : chaque adulte est comparé à un seuil fixé à 60 % du revenu individuel médian. L'écart entre femmes et hommes, presque nul avec la mesure par ménage, devient **considérable** : pour 2017, environ 28 % des femmes adultes sont en situation de dépendance financière, contre 13 % des hommes. Elles sont souvent hors de la pauvreté tant qu'elles sont en couple.
 
 ::: usage
 **Statbel (2019)**, T. Delclite et L. Geenens, *Inégalités de revenus entre femmes et hommes et pauvreté individuelle*, Analyse n° 7, disponible sur le site de Statbel (statbel.fgov.be).
@@ -143,6 +143,52 @@ C'est le constat de l'économiste **Irène Berthonnet**, qui a fait le bilan des
 Pour une première approche, en audio : [Mesurer la pauvreté des femmes, avec Irène Berthonnet](https://smartlink.ausha.co/sciencespo-presage-genre-etc/mesurer-la-pauvrete-des-femmes) (podcast *Genre, etc.*, Sciences Po – PRESAGE).
 :::
 
+# Peut-on comparer toutes les années ?
+
+Une enquête évolue avec le temps : le questionnaire, l'échantillon ou la population couverte peuvent changer. Quand un changement empêche de comparer directement les années avant et après, on parle de **rupture de série**.
+
+Eurostat le signale par une lettre à côté du chiffre, un *flag*. Par défaut, `get_eurostat()` ne garde pas cette information. Il faut la demander avec `keepFlags = TRUE` :
+
+```r
+bdd_flags <- get_eurostat("ilc_peps01n", keepFlags = TRUE)
+
+# Les femmes en France, avec les signalements d'Eurostat
+bdd_flags |>
+  filter(geo == "FR",
+         sex == "F",
+         age == "TOTAL",
+         unit == "PC",
+         TIME_PERIOD >= as.Date("2015-01-01")) |>
+  select(TIME_PERIOD, values, flags) |>
+  print(n = 15)
+```
+
+::: usage
+La colonne `flags` vaut `NA` quand il n'y a rien à signaler. Sinon, les lettres les plus courantes sont `b` (*break*, rupture de série), `e` (valeur estimée), `p` (valeur provisoire) et `u` (valeur peu fiable).
+:::
+
+Il y a donc deux ruptures en France, en 2020 et en 2022. La lettre dit **qu'il y a** un changement, mais pas lequel. Pour le savoir, il faut lire les métadonnées :
+
+::: etape
+1. Ouvrez la page du tableau sur le site d'Eurostat : cherchez son code, `ilc_peps01n`.
+2. Cliquez sur **Métadonnées**, en haut de la page.
+3. Dans **National metadata**, choisissez **France**.
+4. Cherchez les années concernées dans la page (`Ctrl + F`, puis `2020` et `2022`).
+:::
+
+On y apprend deux choses :
+
+- en **2020**, l'enquête a été refondue pour suivre un nouveau règlement européen. L'INSEE précise que les ménages sont suivis pendant quatre ans au lieu de neuf, et que les traitements statistiques ont été revus ;
+- en **2022**, la Guadeloupe, la Martinique, la Guyane et La Réunion sont entrées dans l'enquête.
+
+::: usage
+**Sources :** [métadonnées de l'enquête française](https://ec.europa.eu/eurostat/cache/metadata/en/ilc_simsilc_fr.htm) (Eurostat, en anglais) et [Privations matérielles et sociales en 2022](https://www.insee.fr/fr/statistiques/7651550?sommaire=7738980) (INSEE).
+:::
+
+::: piege
+Une rupture ne rend pas les chiffres faux. Mais si une valeur change l'année d'une rupture, on ne sait pas quelle part vient de la réalité, et quelle part vient de la mesure.
+:::
+
 # À retenir
 
 ::: incremental
@@ -154,4 +200,40 @@ Pour une première approche, en audio : [Mesurer la pauvreté des femmes, avec I
 
 ::: note
 **Pour aller plus loin :** dans la base `ilc_li02`, comparez le taux de pauvreté monétaire des femmes et des hommes **de 65 ans et plus** (`age == "Y_GE65"`). L'écart est-il le même qu'au total ? Avec la définition en tête, comment l'expliquez-vous ?
+:::
+
+# Conclusion : retour à la question de départ
+
+La pauvreté des femmes a-t-elle diminué au fil des années en France et en Europe ? Nous avons maintenant tous les outils pour répondre : filtrer les femmes, garder la France et l'Union européenne (`EU27_2020`), puis pivoter pour avoir une colonne par zone.
+
+```r
+# Le risque de pauvreté ou d'exclusion sociale des femmes, en France et en Europe
+bdd_poverty |>
+  filter(geo %in% c("FR", "EU27_2020"),
+         sex == "F",
+         age == "TOTAL",
+         unit == "PC",
+         TIME_PERIOD >= as.Date("2015-01-01")) |>
+  select(TIME_PERIOD, geo, values) |>
+  pivot_wider(names_from = geo, values_from = values) |>
+  select(TIME_PERIOD, FR, EU27_2020) |>
+  print(n = 15)
+```
+
+::: note
+**Lecture :** entre 2015 et 2025, la part des femmes en risque de pauvreté ou d'exclusion sociale est passée de 19,6 % à 22,1 % en France, et de 24,9 % à 21,9 % dans l'Union européenne.
+:::
+
+La réponse est donc **non en France, oui en Europe**, d'après cet indicateur. En 2015, la France était bien en dessous de la moyenne européenne ; en 2025, elle l'a rejointe.
+
+Attention toutefois aux ruptures de série : en France, l'essentiel de la hausse apparaît en 2022 (de 20,0 % à 21,8 %), l'année où les départements d'outre-mer entrent dans l'enquête. On peut écrire que la pauvreté des femmes **n'a pas diminué** en France. Il est plus risqué d'écrire qu'elle a augmenté de 2,5 points.
+
+Et cette réponse garde les limites vues dans cette leçon : on compte des femmes qui vivent dans un ménage en difficulté, sans rien savoir du partage des revenus dans leur couple.
+
+::: usage
+**À vous !** Modifiez ce code dans Découverte pour ajouter la Belgique (`"BE"`), dans le filtre puis dans le `select()`. La pauvreté des femmes y a-t-elle diminué ? Y a-t-il une rupture de série ?
+:::
+
+::: note cache Réponse
+Oui, elle a diminué : de 22,8 % en 2015 à 16,7 % en 2025, soit une baisse deux fois plus forte que dans l'Union européenne. Avec `keepFlags = TRUE`, on trouve une rupture de série en 2019. Mais la baisse se poursuit après cette date, de 20,7 % en 2019 à 16,7 % en 2025.
 :::

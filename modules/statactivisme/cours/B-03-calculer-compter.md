@@ -47,9 +47,9 @@ Nommer les colonnes (`AGE_MERE_MOYEN = ...`) évite des noms illisibles comme ``
 # Filtrer avant de calculer
 
 ```r
-# Âge moyen des mères dans le Nord : on filtre AVANT de calculer
+# Âge moyen des mères dont l'enfant porte le seul nom : on filtre AVANT de calculer
 db_nais |>
-  filter(DEPNAIS == "59") |>
+  filter(ORIGINOM == 2) |>
   summarise(AGE_MERE_MOYEN = mean(AGEMERE))
 ```
 
@@ -74,9 +74,14 @@ db_nais |> summarise(NB = n())
 # Compter une sous-population
 
 ```r
-# Nombre de naissances à Paris
+# Nombre d'enfants qui portent le seul nom de leur mère
 db_nais |>
-  filter(DEPNAIS == "75") |>
+  filter(ORIGINOM == 2) |>
+  count()
+
+# Nombre d'enfants qui portent le nom de leur mère, seul ou avec celui du père
+db_nais |>
+  filter(ORIGINOM %in% c(2, 3, 4)) |>
   count()
 
 # Nombre de naissances multiples (jumeaux ou plus)
@@ -87,4 +92,14 @@ db_nais |>
 
 ::: note
 Attention à l'interprétation : une ligne est **un enfant**, et `NBENF` est recopié sur chaque enfant. Des jumeaux nés vivants font donc en général deux lignes, avec chacune `NBENF = 2`. Les 22 687 lignes sont des **enfants** nés d'un accouchement multiple, pas des accouchements.
+:::
+
+# Où en est notre question ?
+
+« Combien de mères transmettent leur nom ? » On a maintenant deux réponses : 46 789 si le nom est transmis **seul**, 142 368 s'il l'est **seul ou accolé** à celui du père.
+
+::: note
+- Les deux chiffres sont justes. Dans un tract ou un article, dites toujours lequel vous utilisez.
+- On compte ici des **enfants**, pas des mères : des jumeaux comptent deux fois.
+- Un nombre seul ne dit pas si c'est beaucoup ou peu. Il faut le comparer : c'est la leçon suivante.
 :::

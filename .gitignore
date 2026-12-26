@@ -11,3 +11,8 @@ modules/*/fichiers/sortie/
 __pycache__/
 *.pyc
 node_modules/
+
+# bases de naissances de l'INSEE (trop lourdes pour GitHub)
+data-raw/[Nn]ais20*.dbf
+data-raw/[Nn]ais20*.csv
+data-raw/FD_NAIS_*

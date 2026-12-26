@@ -133,3 +133,65 @@ db_nais |>
 - Écrivez d'abord votre question **en français**, puis traduisez-la avec le dictionnaire de la leçon « Traduire une phrase en R ».
 - Ouvrez le **Dictionnaire** (en haut de l'écran) pour trouver d'autres variables.
 - Pensez à vérifier chaque variable créée avec `count()` ou `summary()`.
+
+# Qui transmet son nom ?
+
+La base `db_orignom` est celle de la partie « Produire une statistique ». Elle contient déjà les indicateurs sur le nom de la mère et les variables explicatives, sans calcul préparatoire à refaire. Ses variables sont décrites dans le **Dictionnaire**, onglet `db_orignom`.
+
+```r
+db_orignom |>
+  group_by(FILIATION) |>
+  summarise(NB = n(),
+            NOM_MERE_SEUL     = mean(NOM_MERE_SEUL),
+            NOM_MERE_TRANSMIS = mean(NOM_MERE_TRANSMIS))
+```
+
+## À essayer
+
+- Remplacez `FILIATION` par `AGEMERE_CAT`, `NATIO_MERE` ou `SIT_MERE`.
+- Ajoutez l'indicateur `NOM_MERE_PREMIER` : raconte-t-il la même chose que les deux autres ?
+- Regroupez selon **deux** variables, par exemple `group_by(MARIAGE, NATIO_MERE)`, pour comparer à situation égale.
+- Affichez toute la répartition des noms avec `count(MARIAGE, NOM)`, puis calculez les pourcentages.
+
+# Simuler un sondage
+
+La fonction `tirer_echantillon()` de la partie « Collecter des données » est déjà prête, et la base `POPULATION` aussi. Le code tire 200 échantillons de 1 000 naissances, calcule une estimation dans chacun, puis compare leur moyenne à la vraie valeur.
+
+```r setup
+tirer_echantillon <- function(base, n, replication = 1,
+                              couverture = TRUE, tirage = 1,
+                              volontariat = 1, reponse = 1) {
+  base |>
+    filter({{ couverture }}) |>
+    mutate(TIRAGE = {{ tirage }},
+           POIDS  = sum(TIRAGE) / (n * TIRAGE)) |>
+    filter(sample(1000, n(), replace = TRUE) <= 1000 * TIRAGE * {{ volontariat }}) |>
+    slice_sample(n = n * replication) |>
+    mutate(NUMERO = (row_number() - 1) %/% n + 1,
+           REPOND = sample(1000, n(), replace = TRUE) <= 1000 * {{ reponse }}) |>
+    select(NUMERO, REPOND, POIDS, everything(), -TIRAGE)
+}
+```
+
+```r
+SONDAGES <- tirer_echantillon(POPULATION, n = 1000, replication = 200,
+                              reponse = if_else(MARIAGE, 0.7, 0.4))
+
+SONDAGES |>
+  filter(REPOND) |>
+  group_by(NUMERO) |>
+  summarise(ESTIMATION = 100 * weighted.mean(NOM_MERE_TRANSMIS, POIDS)) |>
+  summarise(MOYENNE = mean(ESTIMATION), ECART_TYPE = sd(ESTIMATION),
+            MIN = min(ESTIMATION), MAX = max(ESTIMATION))
+
+100 * mean(POPULATION$NOM_MERE_TRANSMIS)   # la vraie valeur
+```
+
+## À essayer
+
+- Supprimez l'argument `reponse` (et la virgule qui le précède) : tout le monde répond. Que devient le biais ?
+- Changez la taille `n`, sans que `n * replication` dépasse 741 291. Qu'est-ce qui bouge : la moyenne ou l'écart-type ?
+- Remplacez `POPULATION` par `POPULATION |> filter(DEPNAIS == "59")`, avec `replication = 25` : la précision change-t-elle beaucoup ?
+- Remplacez `reponse = …` par `couverture = !OUTRE_MER`, puis par `volontariat = if_else(NOM_MERE_TRANSMIS, 0.06, 0.04)` avec `replication = 30`.
+- Corrigez la non-réponse : ajoutez `group_by(NUMERO, MARIAGE) |> mutate(POIDS = POIDS / mean(REPOND)) |>` avant le `filter(REPOND)`. Et avec `AGEMERE_CAT` à la place de `MARIAGE` ?
+- Remplacez `NOM_MERE_TRANSMIS` par `MARIAGE` dans l'estimation et dans la vraie valeur : le biais est-il plus fort ?

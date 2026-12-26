@@ -44,6 +44,10 @@ bdd_poverty |>
 - Pour choisir la colonne à pivoter, prenez celle qui a **le moins de modalités**, ou celle qui a le plus de sens pour vous.
 :::
 
+::: usage
+**À vous !** Modifiez ce premier pivot dans Découverte pour mettre les années en colonnes et le sexe en lignes. Lequel des deux tableaux est le plus facile à lire ?
+:::
+
 Ici, par coup de chance, les trois modalités de la variable `sex` s'ordonnent proprement et nous n'avons pas besoin de réordonner les colonnes. Néanmoins, c'est rarement le cas, et le verbe `select()` permet autant de sélectionner les colonnes que de les ordonner. La fonction `print()` permet ensuite d'afficher tout le tableau.
 
 ```r
