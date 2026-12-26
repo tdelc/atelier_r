@@ -223,5 +223,5 @@ ggplot(AGE_NATIO, aes(x = PCT, y = fct_rev(AGEMERE_CAT))) +
 :::
 
 ::: note cache Réponse
-Par exemple : « Hors mariage, les mères les plus jeunes et les plus âgées transmettent le plus leur nom ». La forme en U existe dans les deux groupes. On voit aussi que l'écart entre françaises et étrangères se concentre chez les plus jeunes (49 % contre 35 % à 19 ans ou moins), alors qu'il est faible entre 25 et 39 ans. C'est un autre message, donc un autre titre.
+Par exemple : « Hors mariage, les mères les plus jeunes et les plus âgées transmettent le plus leur nom ». La forme en U existe dans les deux groupes. On voit aussi que l'écart entre Françaises et étrangères se concentre chez les plus jeunes (49 % contre 35 % à 19 ans ou moins), alors qu'il est faible entre 25 et 39 ans. C'est un autre message, donc un autre titre.
 :::

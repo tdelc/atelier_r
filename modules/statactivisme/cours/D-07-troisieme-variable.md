@@ -4,7 +4,7 @@ resume: Comparer à situation égale, voir un écart disparaître ou s'inverser,
 partie: Produire une statistique
 ---
 
-# Un écart entre françaises et étrangères
+# Un écart entre Françaises et étrangères
 
 ```r setup
 db_orignom <- db_nais |>
@@ -62,7 +62,7 @@ db_orignom |>
 
 # Comparer à situation égale
 
-On compare donc les françaises et les étrangères **séparément** chez les parents mariés, puis chez les parents non mariés. Avant d'exécuter, pariez sur le résultat.
+On compare donc les Françaises et les étrangères **séparément** chez les parents mariés, puis chez les parents non mariés. Avant d'exécuter, pariez sur le résultat.
 
 ```r
 db_orignom |>

@@ -141,6 +141,7 @@ Un sondage d'opinion classique combine les deux premières : des quotas dans un 
 
 | Leçon | Question |
 |---|---|
+| **Créer sa propre base** | Comment collecter soi-même, en protégeant les personnes ? |
 | **Extrapoler** | Comment 1 000 personnes peuvent-elles parler pour 740 000 ? |
 | **Les biais** | Pourquoi un grand échantillon peut-il se tromper ? |
 | **Corriger** | Que peut-on réparer, et à quel prix ? |

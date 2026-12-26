@@ -73,7 +73,7 @@ Le chiffre de 28,5 ans est l'âge des mères à leur **première** naissance. Ic
 :::
 
 ::: usage
-Avant de continuer, modifier ce code dans Découverte et tracez la distribution de l'âge des pères. Qu'observez vous et pourquoi ?
+Avant de continuer, modifiez ce code dans Découverte et tracez la distribution de l'âge des pères. Qu'observez-vous et pourquoi ?
 :::
 # hist() pour détecter les anomalies
 

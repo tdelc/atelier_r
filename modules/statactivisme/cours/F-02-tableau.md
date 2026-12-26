@@ -43,7 +43,7 @@ Chaque **ligne** fait 100 %, à 0,4 point près : il manque la modalité « Autr
 
 # Ajouter une ligne « Ensemble »
 
-Votre lectorat a besoin d'un point de repère. R ne gère pas très bien nativement les lignes ou les colonnes de totaux. Pour palier, on calcule la même chose sans le `group_by()`, puis on colle les deux tableaux avec `bind_rows()`.
+Votre lectorat a besoin d'un point de repère. R ne gère pas très bien nativement les lignes ou les colonnes de totaux. Pour pallier, on calcule la même chose sans le `group_by()`, puis on colle les deux tableaux avec `bind_rows()`.
 
 ```r
 ENSEMBLE <- db_orignom |>

@@ -243,7 +243,7 @@ Des données sans métadonnées ne sont pas utilisables : vous ne savez pas ce q
 :::
 
 ::: note
-La type de collecte (enquête par sondage, recensement, registre) influence également le traitement et l'extrapolation possible des données. Nous traitons cela dans la partie 4 du cours
+Le type de collecte (enquête par sondage, recensement, registre) influence également le traitement et l'extrapolation possible des données. Nous traitons cela dans la partie 4 du cours
 :::
 
 

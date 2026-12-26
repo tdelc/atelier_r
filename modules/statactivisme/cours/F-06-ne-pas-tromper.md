@@ -1,5 +1,5 @@
 ---
-titre: Ne pas tromper
+titre: Ne pas manipuler
 resume: Les façons les plus courantes de faire mentir un graphique, pour les repérer chez les autres et les éviter chez soi.
 partie: Mettre en forme une statistique
 ---
@@ -150,7 +150,7 @@ Souvent, le graphique est correct et c'est le titre qui va un peu trop loin. Que
 | « 86 % des enfants portent le nom de leur père » | il manque la **population** et le mot « seul » |
 
 ::: usage
-Ce sont des choix a assumer. Personnellement, je vais avoir tendance à écrire cela dans le texte qui accompagne l'image. Le titre du graphique, lui, doit pouvoir être vérifié en regardant le graphique.
+Ce sont des choix à assumer. Personnellement, je vais avoir tendance à écrire cela dans le texte qui accompagne l'image. Le titre du graphique, lui, doit pouvoir être vérifié en regardant le graphique.
 :::
 
 # Les autres pièges à connaître

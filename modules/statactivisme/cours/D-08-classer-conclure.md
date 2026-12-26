@@ -48,7 +48,7 @@ Au fil des leçons, nous avons trouvé beaucoup d'écarts. Mettons-les côte à 
 
 1. **La taille de l'écart**, en points.
 2. **La taille des groupes.** L'outre-mer a le plus grand écart, mais compte 5 % des naissances. Le mariage partage toute la population, 37 % d'un côté et 63 % de l'autre : il pèse bien plus dans le chiffre national.
-3. **La solidité.** L'écart résiste-t-il quand on contrôle une autre variable ? Celui entre françaises et étrangères disparaît à mariage égal.
+3. **La solidité.** L'écart résiste-t-il quand on contrôle une autre variable ? Celui entre Françaises et étrangères disparaît à mariage égal.
 :::
 
 # Tester la solidité avec un échantillon
